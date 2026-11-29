@@ -18,6 +18,12 @@
     el.addEventListener('click',fn);
     return el;
   }
+  function shareButton(action) {
+    const control = button('Share','شیئر کیجیے',action);
+    const icon = '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>';
+    control.innerHTML = icon + '<span class="share-accessible-label" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">' + control.innerHTML + '</span>';
+    return control;
+  }
   function launch(id, heading) {
     const url = new URL(location.pathname, location.origin);
     url.hash = id;
@@ -64,10 +70,10 @@
   const topics = document.querySelectorAll('details.topic[id], details.lesson, .imam-card[id], [data-share-page]');
   for (const topic of topics) {
     const heading = topic.querySelector('summary, h2, h1');
-    if (heading) topic.append(button('Share','شیئر کیجیے',() => launch(topic.id,heading)));
+    if (heading) topic.append(shareButton(() => launch(topic.id,heading)));
   }
   const mobile = document.querySelector('.mobile-lesson-heading');
-  if (mobile) mobile.append(button('Share','شیئر کیجیے',() => {
+  if (mobile) mobile.append(shareButton(() => {
     const id = location.hash.slice(1);
     const heading = mobile.querySelector('h1');
     if (id) launch(id,heading);
