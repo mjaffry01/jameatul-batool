@@ -340,14 +340,14 @@ window.addEventListener('hashchange', openLinkedLecture);
 openLinkedLecture();
 
 function configureNarration() {
-  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
   const speech = window.speechSynthesis;
   let active = null;
   function stopNarration() {
     if (!active) return;
-    const { controls } = active;
+    const { controls, audio } = active;
     active = null;
-    speech.cancel();
+    if (audio) audio.pause();
+    else speech?.cancel();
     controls.classList.remove('is-playing');
     controls.querySelector('.speech-status').textContent = '';
   }
@@ -373,12 +373,30 @@ function configureNarration() {
       document.querySelectorAll('.speech-status').forEach(message => { message.textContent = ''; });
       const lang = document.documentElement.lang;
       const urdu = lang === 'ur';
-      const voice = speech.getVoices().find(candidate => candidate.lang.toLowerCase().split(/[-_]/)[0] === lang);
-      if (urdu && !voice) {
-        status.textContent = 'اس براؤزر میں اردو آواز دستیاب نہیں ہے۔';
+      if (urdu) {
+        const audio = new Audio('urdu-audio/' + lesson.id + '.mp3');
+        const playback = { controls, audio };
+        active = playback;
+        controls.classList.add('is-playing');
+        status.textContent = 'درس چل رہا ہے';
+        function audioError() {
+          if (active !== playback) return;
+          stopNarration();
+          status.textContent = 'آواز نہیں چل سکی۔ دوبارہ کوشش کیجیے۔';
+        }
+        audio.addEventListener('ended', () => {
+          if (active === playback) stopNarration();
+        }, { once: true });
+        audio.addEventListener('error', audioError, { once: true });
+        audio.play().catch(audioError);
         return;
       }
-      const selector = urdu ? '.ur-copy' : '.en-copy';
+      if (!speech || !('SpeechSynthesisUtterance' in window)) {
+        status.textContent = 'English narration is unavailable in this browser.';
+        return;
+      }
+      const voice = speech.getVoices().find(candidate => /^en(?:[-_]|$)/i.test(candidate.lang));
+      const selector = '.en-copy';
       const passages = [...lesson.querySelectorAll('summary ' + selector + ', .lecture-body ' + selector)]
         .filter(part => !part.closest('a') && !part.querySelector('a'))
         .map(part => part.textContent.trim())
