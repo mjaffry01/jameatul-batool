@@ -374,7 +374,7 @@ function configureNarration() {
       const lang = document.documentElement.lang;
       const urdu = lang === 'ur';
       if (urdu) {
-        const audio = new Audio('urdu-audio/' + lesson.id + '.mp3');
+        const audio = new Audio('urdu-audio/' + lesson.id + '.mp3?v=neural-1');
         const playback = { controls, audio };
         active = playback;
         controls.classList.add('is-playing');

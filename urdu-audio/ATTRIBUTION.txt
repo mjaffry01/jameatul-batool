@@ -1,0 +1,3 @@
+Urdu lecture audio generated locally using Meta Massively Multilingual Speech (MMS) Urdu Arabic-script TTS.
+Model: https://huggingface.co/facebook/mms-tts-urd-script_arabic
+Model license: CC BY-NC 4.0.
