@@ -1,0 +1,9 @@
+.share-dialog{width:min(30rem,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:1px solid #b9c8bd;border-radius:12px;background:#fffdf7;color:#173d33}
+.share-dialog::backdrop{background:#102f285e}
+.share-dialog h2{margin:0 0 12px;font-size:1.25rem}
+.share-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.share-dialog :is(a,button),details.topic>button,details.lesson>button,.imam-card>button,[data-share-page]>button,.mobile-lesson-heading>button:last-child{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 9px;color:inherit;background:#e7eee7;border:1px solid #b9c8bd;border-radius:6px;font:inherit;font-size:.9rem;cursor:pointer}
+.share-dialog input{box-sizing:border-box;width:100%;margin-top:12px;padding:8px;direction:ltr}
+.share-dialog p{margin:6px 0;min-height:1.5em}
+.mobile-lesson-heading>button:last-child{margin-inline-start:auto;flex:none}
+details.topic>button,details.lesson>button,.imam-card>button,[data-share-page]>button{margin-block-start:10px}
