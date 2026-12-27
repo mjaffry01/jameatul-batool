@@ -330,6 +330,42 @@ h2 .bi>[lang=en],h3 .bi>[lang=en]{font-size:16px;color:var(--leaf)}
 #modal:has(.speechPanel){width:min(560px,96vw)}
 #modal:has(.speechPanel) .dialoghead{position:sticky;top:-22px;background:white;z-index:2;padding-block:5px}
 @media(max-width:520px){#modal:has(.speechPanel) .dialoghead{top:-16px}.speechPanel{padding:11px}}
+#lessonAI{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 24px;background:#fff9eb;border:1px solid #e2ce9e;color:var(--deep);border-radius:17px;margin:0 0 16px;padding:14px 20px}
+#checkTitle{font-size:19px;line-height:1.3}
+#checkTitle .bi>[lang=en]{font-weight:600;font-size:15px;color:#77511b}
+#checkSteps{border-left:1px solid #e2ce9e;padding-left:24px;font-size:16px}
+#checkSteps .bi{gap:4px}
+.checkAction{display:grid;text-align:center;gap:5px}
+#checkNow{background:var(--deep);color:white;padding:8px 20px;gap:11px;line-height:1.35}
+#checkNow:hover{background:var(--leaf)}
+#checkNow svg{width:23px;height:23px;color:var(--gold)}
+#downloadSize{color:#65512c;font-size:13px;line-height:1.3}
+#modal:has(.speechPanel) .dialoghead{margin-bottom:6px}
+#panel #analysisStatus:not(:empty){margin:0 0 12px;padding:0 0 12px;border-top:none}
+#panel .speechPanel .between{flex-wrap:wrap}
+#panel .speechPanel #enableSpeech[aria-pressed=true]{background:white;color:var(--leaf)}
+#status:empty{display:none}
+@media(max-width:880px){
+ #lessonAI{grid-template-columns:1fr auto;gap:8px 14px;padding:12px 15px}
+ #checkSteps{grid-column:1;grid-row:2;border:0;padding:0;font-size:15px}
+ .checkAction{grid-column:2;grid-row:1/3}
+}
+@media(max-width:600px){
+ #lessonAI{gap:9px 6px;padding:12px;margin-bottom:12px}
+ #checkTitle{font-size:16px}
+ #checkTitle .bi>[lang=en]{font-size:13px}
+ #checkNow{padding:6px 10px;gap:6px;font-size:15px}
+ #checkNow svg{width:19px;height:19px}
+ #downloadSize{font-size:11px}
+ .checkAction{grid-row:1}
+ #checkSteps{grid-column:1/-1;border-top:1px solid #ebdbbb;padding-top:8px;font-size:14px}
+ #checkSteps .bi{gap:2px}
+}
+@media(max-width:360px){
+ #checkTitle{font-size:15px}
+ #checkNow{padding:6px 8px}
+ .checkAction{max-width:118px}
+}
 .siteback{background:var(--deep);color:#fff;font:14px/2.4 "Segoe UI","Nirmala UI",sans-serif}.siteback .wrap{display:flex;justify-content:space-between}.siteback a{color:inherit;text-decoration:none}.siteback a:hover{text-decoration:underline}</style>
 <body>
 <div class="siteback"><div class="wrap"><a href="../">‹ Jameatul Batool</a><span>हिंदी · English</span></div></div><header><div class="wrap topline">
@@ -787,6 +823,7 @@ function go(m,i=state.at[m],scroll=true,showGuide=false){
  $('rate').textContent=state.rate+'×';drawDetail();restore();drawGrid();
  $('mk').hidden=!state.guide;$('normal').hidden=state.guide;
  if(state.guide)drawGuide(state.hamza?28:i);
+ lessonCheck();
  if(scroll&&window.scrollY>160)window.scrollTo(0,0)
 }
 $('rate').onclick=()=>{state.rate=state.rate===1?.8:state.rate===.8?1.2:1;audio.playbackRate=state.rate;$('rate').textContent=state.rate+'×';save()};
@@ -802,7 +839,12 @@ function popup(title,html){
  modal.scrollTop=0;
 }
 $('close').onclick=()=>modal.close();
-modal.onclose=()=>{stop();release?.();release=null;if(state.phase>1)drawPhase();else go(state.m,state.at[state.m],false,state.guide)};
+modal.onclose=()=>{
+ stop();
+ const recorded=release?.();release=null;
+ if(recorded){lessonCheck(recorded);return}
+ if(state.phase>1)drawPhase();else go(state.m,state.at[state.m],false,state.guide)
+};
 $('credits').onclick=credits;
 $('credits').innerHTML=bi('आवाज़ के स्रोत','Audio sources');
 $('about').innerHTML=bi('कोर्स के बारे में','About the course');
@@ -951,13 +993,45 @@ function quiz(keys,listening=false){
  }
  question()
 }
-function record(custom){
+function foundationTarget(){
  const m=state.m,i=state.at[m];
- const example=custom?.word?custom:state.guide?makhraj.entries[state.hamza?28:i]:m?{word:sets[m][i],audio:models[modes[m]+i]||foundationAudio(m,i)}:{word:L[i].ar,nameIndex:i};
- popup(bi('अपनी आवाज़ सुनें','Listen to yourself'),'<div class="question">'+ar(example?.word||sets[m][i],example?.verse?'recVerse':'')+'</div>'+(example?btn('listenModel',icon('sound')+bi('अरबी सुनें','Hear the Arabic model'),'outline'):'')+'<p>'+bi('इसे बोलिए और अपनी आवाज़ सुनिए। रिकॉर्डिंग इस खिड़की को बंद करते ही हट जाएगी।','Say it aloud, then listen to your voice. Closing this window deletes the recording.')+'</p>'+
+ return state.guide?makhraj.entries[state.hamza?28:i]:m?{word:sets[m][i],audio:models[modes[m]+i]||foundationAudio(m,i),short:m===1}:{word:L[i].ar,nameIndex:i}
+}
+function verseTarget(key){
+ return {word:library.verses[key].words.join(' '),audio:bank[key],verse:true,key}
+}
+function speechPrompt(ex){
+ if(ex.verse)return bi('रिकॉर्ड दबाएँ, पूरी आयत पढ़ें और रोकें दबाएँ।','Tap Record, read the whole verse, then tap Stop.');
+ if(ex.nameIndex!=null)return bi('रिकॉर्ड दबाएँ, हर्फ़ का नाम बोलें और रोकें दबाएँ।','Tap Record, say the letter name, then tap Stop.');
+ if(ex.short)return bi('रिकॉर्ड दबाएँ, ज़बर की छोटी आवाज़ बोलें और रोकें दबाएँ।','Tap Record, say the short Zabar sound, then tap Stop.');
+ return bi('रिकॉर्ड दबाएँ, पूरा शब्द बोलें और रोकें दबाएँ।','Tap Record, say the whole word, then tap Stop.')
+}
+function checkTitle(){return bi('एआई से उच्चारण की जाँच','AI pronunciation check')}
+function lessonCheck(example=foundationTarget()){
+ const parent=state.phase===1?$('foundation'):activity;
+ let strip=$('lessonAI');
+ if(!strip){strip=document.createElement('section');strip.id='lessonAI';strip.setAttribute('aria-labelledby','checkTitle')}
+ parent.querySelector('.heading').after(strip);
+ const on=state.speechEnabled===true;
+ const download=!on&&location.protocol!=='file:';
+ const ref=state.phase===6?' · '+refText(example.key):'';
+ strip.innerHTML='<h2 id="checkTitle">'+checkTitle()+ref+'</h2>'+
+  '<div id="checkSteps">'+speechPrompt(example)+'</div>'+
+  '<div class="checkAction"><button id="checkNow" aria-haspopup="dialog" aria-describedby="checkSteps'+(download?' downloadSize':'')+'">'+icon('mic')+
+  (on?bi('जाँच शुरू करें','Start check'):bi('एआई चालू करें','Enable AI'))+'</button>'+
+  (download?'<small id="downloadSize">पहली बार / First use · 144 MB</small>':'')+'</div>';
+ $('checkNow').onclick=()=>{
+  state.speechEnabled=true;save();
+  record(example,true)
+ }
+}
+function record(custom,ai=false){
+ const example=custom?.word?custom:foundationTarget();
+ popup(ai?checkTitle():bi('अपनी आवाज़ सुनें','Listen to yourself'),'<div class="question">'+ar(example.word,example.verse?'recVerse':'')+'</div>'+btn('listenModel',icon('sound')+bi('अरबी सुनें','Hear the Arabic model'),'outline')+
+  '<p>'+speechPrompt(example)+'</p>'+
   '<div class="row">'+btn('startRec',icon('mic')+bi('रिकॉर्ड करें','Record'),'primary')+btn('endRec',bi('रोकें','Stop'),'outline')+'</div>'+
-  '<audio controls hidden id="recording"></audio><p id="status" role="status">'+bi('उच्चारण की जाँच अपने शिक्षक से कराएँ।','Ask your teacher to check your pronunciation.')+'</p>');
- panel.insertAdjacentHTML('beforeend','<section class="speechPanel"><div class="between"><h3>'+bi('उच्चारण की जाँच','AI pronunciation check')+'</h3><button type="button" id="enableSpeech" class="outline"></button></div><p id="speechInfo"></p><div id="analysisStatus" role="status"></div><small>'+bi('यह शुरुआती सुझाव है। छोटी आवाज़ों पर गलती हो सकती है। तजवीद के लिए शिक्षक से पूछें।','Practice feedback can be wrong, especially on short sounds. Ask a teacher to check Tajweed.')+'</small></section>');
+  '<audio controls hidden id="recording"></audio><p id="status" role="status"></p>');
+ panel.insertAdjacentHTML('beforeend','<section class="speechPanel"><div id="analysisStatus" role="status"></div><div class="between"><h3>'+ (ai?bi('आवाज़ की जाँच','Speech checks'):checkTitle())+'</h3><button type="button" id="enableSpeech" class="outline"></button></div><p id="speechInfo"></p><small>'+bi('खिड़की बंद करते ही रिकॉर्डिंग हट जाएगी। छोटी आवाज़ों पर जाँच ग़लत हो सकती है। तजवीद के लिए शिक्षक से पूछें।','Closing this window deletes the recording. Feedback can be wrong on short sounds. Ask a teacher about Tajweed.')+'</small></section>');
  let stream,rec,url,timer,closed=false;
  const start=$('startRec'),end=$('endRec'),status=$('status'),listen=$('recording');
  function replay(index){
@@ -967,10 +1041,10 @@ function record(custom){
   if(index!=null&&example.key)audio.currentTime=Math.max(0,library.verses[example.key].times[index][2]/1000-.18)
  }
  $('listenModel').onclick=()=>replay();listen.onplay=stop;
- const checker=speechControls(example,listen,replay);
+ const checker=speechControls(example,listen,replay,ai);
  const drop=()=>{clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop())};
  end.disabled=true;
- release=()=>{closed=true;checker.close();listen.pause();if(rec?.state==='recording')rec.stop();drop();if(url)URL.revokeObjectURL(url)};
+ release=()=>{closed=true;checker.close();listen.pause();if(rec?.state==='recording')rec.stop();drop();if(url)URL.revokeObjectURL(url);return example};
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){start.disabled=true;status.innerHTML=bi('रिकॉर्डिंग यहाँ उपलब्ध नहीं है। आप बिना रिकॉर्ड किए भी पढ़ सकते हैं।','Recording is unavailable here. You can still read aloud.');return}
  start.onclick=async()=>{
   stop();checker.clear();listen.hidden=true;$('listenModel').disabled=true;
@@ -1166,6 +1240,7 @@ function showUnit(){
  bind('coach',()=>playCourse('coach',bank['coach-'+u.coach]));
  bind('model',()=>playCourse('model',x.audio,null,x.verse?t=>follow(x.key,t):null));
  bind('copyVoice',()=>record(x));
+ lessonCheck(x);
  $('prevEx').disabled=!n&&u.id===0;
  bind('prevEx',()=>n?jumpUnit(u.id,n-1):jumpUnit(u.id-1));
  bind('nextEx',()=>next?jumpUnit(u.id,n+1):units[u.id+1]?jumpUnit(u.id+1,0):openPhase(5));
@@ -1255,7 +1330,8 @@ function reader(autoPlay=false){
  bind('coach',()=>playCourse('coach',bank[alone?'coach-24':'coach-23']));
  bind('basmala',()=>playCourse('basmala',bank['001_001']));
  bind('slow',()=>{state.rate=state.rate===1?.8:state.rate===.8?1.2:1;audio.playbackRate=state.rate;$('slow').textContent=state.rate+'×';save()});
- bind('readMic',()=>record({word:v.words.join(' '),audio:bank[k],verse:true,key:k}));
+ bind('readMic',()=>record(verseTarget(k)));
+ lessonCheck(verseTarget(k));
  bind('guided',()=>verseOpen(n,i,false));bind('solo',()=>verseOpen(n,i,true));
  bind('lastVerse',()=>verseOpen(n,i-1));$('lastVerse').disabled=!i;
  bind('nextVerse',()=>i+1<keys.length?verseOpen(n,i+1):next?verseOpen(next[0]):openPhase(6));
@@ -1330,7 +1406,12 @@ function mastery(){
   const all=Object.keys(library.verses),fresh=shuffle(all.filter(t=>!ps.reads[t]&&!ps.reports.some(r=>r.k===t)));
   read(fresh[0]||sample(all))
  });
- $('reviewVerse').onchange=()=>{$('testVerse').innerHTML=ayahHTML($('reviewVerse').value)};
+ $('reviewVerse').onchange=()=>{
+  const key=$('reviewVerse').value;
+  $('testVerse').innerHTML=ayahHTML(key);
+  lessonCheck(verseTarget(key))
+ };
+ lessonCheck(verseTarget(k));
  bind('testRead',()=>read($('reviewVerse').value));
  bind('teacher',()=>assessment($('reviewVerse').value));
  bind('teacherHi',()=>playCourse('teacherHi',bank['coach-29']))
@@ -1546,7 +1627,7 @@ const pronunciation=(()=>{
  return {compare,render}
 })();
 // Only the public model files are cached. Learner audio never leaves this dialog.
-function speechControls(ex,listen,replay){
+function speechControls(ex,listen,replay,prepare){
  const enabled=()=>state.speechEnabled===true;
  const toggle=$('enableSpeech'),output=$('analysisStatus');
  let version=0,recording=null,closed=false,running=false;
@@ -1554,7 +1635,7 @@ function speechControls(ex,listen,replay){
  function draw(){
   toggle.innerHTML=enabled()?bi('जाँच बंद करें','Turn off checks'):bi('जाँच चालू करें','Enable checks');
   toggle.setAttribute('aria-pressed',enabled());
-  $('speechInfo').innerHTML=enabled()?bi('रिकॉर्डिंग के बाद इसी डिवाइस पर जाँच होगी।','Checks run on this device after recording.'):location.protocol==='file:'?bi('इसी फ़ोल्डर की आवाज़ पहचानने वाली फ़ाइलें इस्तेमाल होंगी।','Uses the speech files in this course folder.'):bi('पहली बार लगभग १४४ एमबी। आपकी आवाज़ इस डिवाइस पर रहती है।','About 144 MB on first use. Your voice stays on this device.')
+  $('speechInfo').innerHTML=enabled()?bi('रोकें दबाने के बाद सुझाव यहीं दिखेंगे। आपकी आवाज़ इसी डिवाइस पर रहती है।','After you tap Stop, feedback appears here. Your voice stays on this device.'):location.protocol==='file:'?bi('इसी फ़ोल्डर की आवाज़ पहचानने वाली फ़ाइलें इस्तेमाल होंगी।','Uses the speech files in this course folder.'):bi('पहली बार लगभग १४४ एमबी। आपकी आवाज़ इस डिवाइस पर रहती है।','About 144 MB on first use. Your voice stays on this device.')
  }
  async function analyze(){
   if(!enabled()||closed)return;
@@ -1585,12 +1666,14 @@ function speechControls(ex,listen,replay){
   else{output.replaceChildren();running=false}
  };
  draw();
+ if(prepare&&navigator.mediaDevices?.getUserMedia&&window.MediaRecorder)analyze();
  return {
   clear(){version++;output.replaceChildren();delete output.dataset.kind;recording=null},
   run(b){recording=b;analyze()},
   close(){closed=true;version++;recording=null;if(running&&speechAI.active())speechAI.reset()}
  }
 }
+
 </script>
 <script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});

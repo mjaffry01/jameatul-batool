@@ -131,7 +131,7 @@ const pronunciation=(()=>{
  return {compare,render}
 })();
 // Only the public model files are cached. Learner audio never leaves this dialog.
-function speechControls(ex,listen,replay){
+function speechControls(ex,listen,replay,prepare){
  const enabled=()=>state.speechEnabled===true;
  const toggle=$('enableSpeech'),output=$('analysisStatus');
  let version=0,recording=null,closed=false,running=false;
@@ -139,7 +139,7 @@ function speechControls(ex,listen,replay){
  function draw(){
   toggle.innerHTML=enabled()?bi('जाँच बंद करें','Turn off checks'):bi('जाँच चालू करें','Enable checks');
   toggle.setAttribute('aria-pressed',enabled());
-  $('speechInfo').innerHTML=enabled()?bi('रिकॉर्डिंग के बाद इसी डिवाइस पर जाँच होगी।','Checks run on this device after recording.'):location.protocol==='file:'?bi('इसी फ़ोल्डर की आवाज़ पहचानने वाली फ़ाइलें इस्तेमाल होंगी।','Uses the speech files in this course folder.'):bi('पहली बार लगभग १४४ एमबी। आपकी आवाज़ इस डिवाइस पर रहती है।','About 144 MB on first use. Your voice stays on this device.')
+  $('speechInfo').innerHTML=enabled()?bi('रोकें दबाने के बाद सुझाव यहीं दिखेंगे। आपकी आवाज़ इसी डिवाइस पर रहती है।','After you tap Stop, feedback appears here. Your voice stays on this device.'):location.protocol==='file:'?bi('इसी फ़ोल्डर की आवाज़ पहचानने वाली फ़ाइलें इस्तेमाल होंगी।','Uses the speech files in this course folder.'):bi('पहली बार लगभग १४४ एमबी। आपकी आवाज़ इस डिवाइस पर रहती है।','About 144 MB on first use. Your voice stays on this device.')
  }
  async function analyze(){
   if(!enabled()||closed)return;
@@ -170,6 +170,7 @@ function speechControls(ex,listen,replay){
   else{output.replaceChildren();running=false}
  };
  draw();
+ if(prepare&&navigator.mediaDevices?.getUserMedia&&window.MediaRecorder)analyze();
  return {
   clear(){version++;output.replaceChildren();delete output.dataset.kind;recording=null},
   run(b){recording=b;analyze()},

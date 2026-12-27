@@ -1,6 +1,10 @@
 # Optional speech practice
 
-Use Record & compare, Enable checks, Record and Stop. A compatible browser with a microphone, WebAssembly SIMD and enough free memory is required. The browser decodes the recording to mono 16 kHz and runs recognition locally in a worker. No speech service, API key, user account or learner audio upload is involved. Recordings are temporary. Practice progress and preferences live in browser storage.
+Find **AI pronunciation check** below the lesson title. Tap **Enable AI** on first use or **Start check** on later visits. Listen to the Arabic example. Tap **Record**, allow microphone access, say the example and tap **Stop**. Read the feedback and compare the two recordings. In Mastery, choose the verse under **With a teacher** before checking it. The ordinary recording buttons also work with checks turned off.
+
+पाठ के शीर्षक के नीचे **एआई से उच्चारण की जाँच** देखें। पहली बार **एआई चालू करें** दबाएँ। अगली बार **जाँच शुरू करें** दबाएँ। अरबी मिसाल सुनें। **रिकॉर्ड करें** दबाएँ, माइक की अनुमति दें और मिसाल बोलें। **रोकें** दबाकर सुझाव पढ़ें। अपनी आवाज़ और मिसाल सुनकर तुलना करें।
+
+A compatible browser with a microphone, WebAssembly SIMD and enough free memory is required. The browser decodes the recording to mono 16 kHz and runs recognition locally in a worker. No speech service, API key, user account or learner audio upload is involved. Recordings are temporary. Practice progress and preferences live in browser storage.
 
 The website downloads around 144 MB of speech files on opt-in. A service worker caches the lesson and downloads when storage permits. Each complete verse plays from [EveryAyah](https://everyayah.com/data/Husary_64kbps/) and is cached separately on first use. Clearing site data also clears progress. The standalone offline edition includes verse audio inside index.html. Keep course/speech/ with that file for optional checks.
 
