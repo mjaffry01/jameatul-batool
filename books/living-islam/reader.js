@@ -1,7 +1,7 @@
 (() => {
   const one = s => document.querySelector(s)
   const chapter = one('#chapter'), question = one('#question'), size = one('#size')
-  const player = one('audio'), resume = one('#resume')
+  const player = one('#listen audio'), resume = one('#resume')
   const storage = 'jb-living-islam-1'
   const items = [...document.querySelectorAll('h2,article')]
   let chapterId = 'top'

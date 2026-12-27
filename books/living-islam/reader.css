@@ -34,3 +34,11 @@ p{margin:0 0 .8em}.reference{font-size:.79em;line-height:1.55;color:#52685e}.pra
  summary{display:block;font-size:13pt}.contents a{font-size:10.5pt;padding:2pt}.contents div{margin-top:4pt;columns:2}
  h2{break-before:page;margin:0 0 .5em;font-size:24pt}h2,h3,.minor{break-after:avoid}h3{font-size:13pt}article{padding:12pt 0 3pt}p{widows:2;orphans:2;margin:0 0 6pt}.reference{font-size:9.8pt;break-before:avoid}
 }
+
+.li-demos{border-top:1px solid #d3dacd;padding-top:14px;margin:16px 0 6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.li-demos .li-label{grid-column:1/-1;color:#72501e;font:600 15px/1.55 'Segoe UI',sans-serif}
+.li-demos .ur-copy{font:20px/1.6 'Urdu Typesetting',serif}
+.li-demos label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0;color:#16493c;font:600 16px/1.4 'Segoe UI',sans-serif}
+.li-demos label span[lang=ur]{font:22px/1.5 'Urdu Typesetting',serif}
+.li-demos audio{width:100%;flex:1 1 225px;min-width:0;height:40px}
+@media(max-width:1050px){.li-demos{grid-template-columns:1fr}.li-demos label span{min-width:43px}}
