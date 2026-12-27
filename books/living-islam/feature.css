@@ -34,3 +34,8 @@ html[lang=ur] .books .li-info p{line-height:1.9}
 }
 @media(max-width:370px){.li-feature{padding:10px;column-gap:10px}.li-actions a{font-size:13px;padding-inline:4px}}
 @media(max-width:700px){header.site-header .site-nav{gap:4px}}
+
+.li-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1 1 100%}
+.li-actions a{height:100%;padding-inline:5px;gap:5px;text-align:center}
+@media(max-width:1050px){.li-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:370px){.li-actions a{font-size:13px;padding-inline:2px;gap:2px}}

@@ -34,3 +34,5 @@ p{margin:0 0 .8em}.reference{font-size:.79em;line-height:1.55;color:#52685e}.pra
  summary{display:block;font-size:13pt}.contents a{font-size:10.5pt;padding:2pt}.contents div{margin-top:4pt;columns:2}
  h2{break-before:page;margin:0 0 .5em;font-size:24pt}h2,h3,.minor{break-after:avoid}h3{font-size:13pt}article{padding:12pt 0 3pt}p{widows:2;orphans:2;margin:0 0 6pt}.reference{font-size:9.8pt;break-before:avoid}
 }
+
+header .editions{flex-wrap:wrap;gap:6px 18px}header .editions a{white-space:nowrap}header .editions [lang=ur]{font:21px/1.5 "Urdu Typesetting",serif}
