@@ -12,10 +12,6 @@
 .lv-track audio{height:42px;width:100%;min-width:0}
 .lv-track button{font:600 14px/1.5 'Segoe UI',sans-serif;color:#16493c;text-decoration:underline;border:none;background:transparent;padding:4px;cursor:pointer}
 .lv-track [hidden]{display:none}
-.lv-notes{font:14px/1.5 'Segoe UI',sans-serif;color:#475b50;margin:0;padding:0;border:0}
-.lv-notes summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.lv-notes div{margin-top:7px}
-.lv-notes [lang=ur]{font:19px/1.65 'Urdu Typesetting',serif}
 .lv-track button{grid-column:3}
 @container (min-width:700px){.lv-track b{min-width:43px;text-align:left}}
 @container (max-width:640px){
