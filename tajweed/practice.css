@@ -1,0 +1,88 @@
+#lessonAI,#voiceDialog{--voice-accent:light-dark(#164b50,#a6e7df);--voice-bg:light-dark(#fffaf0,#253a39);--voice-line:light-dark(#e7ce9e,#79684b);color:var(--ink);font-size:15px}
+#lessonAI{margin:0 auto 28px;padding:18px 22px;border:1px solid var(--voice-line);border-radius:18px;background:var(--voice-bg)}
+#app .top:has(+.band #lessonAI){padding-bottom:24px}
+#app .top+.band:has(#lessonAI){padding-top:22px}
+.bi{display:inline-flex;flex-direction:column;line-height:1.45;gap:2px;vertical-align:middle}
+.bi>[lang=hi]{font-family:"Nirmala UI","Noto Sans Devanagari",sans-serif;font-size:1.08em}
+.bi>[lang=en]{font-size:.92em}
+button .bi{line-height:1.3}
+.voiceIntro,.voiceFoot,.voiceHead,.voiceSettings{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.voiceIntro h2,.voiceHead h2{color:var(--voice-accent);margin:0;font-size:20px}
+.voiceIntro h2 .bi>[lang=en],.voiceHead h2 .bi>[lang=en]{font-size:16px}
+.voiceIntro>div{flex-shrink:0;text-align:center}
+#sizeNote{display:block;margin-top:4px;font:12px/1.4 system-ui;color:var(--mut)}
+#lessonAI [hidden],#voiceDialog [hidden]{display:none}
+#checkNow{width:100%}
+#lessonAI button,#voiceDialog button,#rec button{font-size:14px;border-width:1px;padding:8px 14px}
+#lessonAI .primary,#voiceDialog .primary,#rec .primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+#lessonAI .primary:hover,#voiceDialog .primary:hover,#rec .primary:hover{filter:brightness(1.1)}
+.voiceChooser{display:flex;gap:12px;align-items:center;margin:14px 0 8px}
+.voiceChooser label{font-weight:500;font-size:13px}
+#voiceTarget{flex:1;color:var(--ink);background:var(--bg);padding:5px 12px;border-radius:10px;min-height:44px;max-width:100%;border:1px solid var(--line);font:22px/1.5 "Scheherazade New",serif}
+#voiceTarget optgroup{font:15px system-ui}
+#voiceTarget option{font:23px "Scheherazade New",serif}
+.voiceStrip{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;text-align:center}
+#lessonAI .voiceStrip button{border-radius:50%;padding:0;font:28px/1 system-ui;min-height:44px}
+#lessonAI button:disabled,#voiceDialog button:disabled{opacity:.48}
+#voiceRef,.voiceFoot small,#voiceDialog small{color:var(--mut);font-size:13px;line-height:1.5}
+#voicePreview,.ar{font:400 clamp(30px,4vw,40px)/1.7 "Scheherazade New","Noto Naskh Arabic",serif;unicode-bidi:isolate;overflow-wrap:anywhere}
+#lessonAI p,#voiceDialog p{margin:12px 0}
+.voiceFoot{border-top:1px solid var(--voice-line);padding-top:12px}
+#rec{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#atPractice{flex-wrap:wrap;max-width:100%}
+#atPractice .ar{font-size:24px}
+.checkItem{font:600 13px/1.3 system-ui;padding:4px 10px;border-width:1px;display:flex;margin:4px auto;min-height:38px}
+.checkItem[aria-pressed=true]{background:var(--teal);color:white}
+#voiceDialog{margin:auto;background:var(--bg);width:min(548px,96vw);padding:0 20px 20px;max-height:92dvh;border:1px solid var(--line);border-radius:20px;overscroll-behavior:contain}
+#voiceDialog::backdrop{background:#051c20ac;backdrop-filter:blur(3px)}
+.voiceHead{padding:14px 0;background:var(--bg);position:sticky;top:0;z-index:1}
+#voiceDialog #closeVoice{width:44px;min-height:44px;font:26px/1 system-ui;border-radius:50%;flex-shrink:0}
+#voiceDialog .question,.soundFocus{border-radius:12px;background:var(--voice-bg);text-align:center;padding:10px}
+#voiceDialog .row{justify-content:center;gap:9px;margin:12px 0}
+#voiceDialog .row button{flex:1}
+#listenModel{margin:10px auto;display:flex}
+#recording{width:100%}
+#analysisStatus:not(:empty){background:var(--soft);border-radius:14px;padding:14px;margin:12px 0;scroll-margin-top:92px}
+#analysisStatus strong{color:var(--voice-accent)}
+#analysisStatus .row:last-child{margin-bottom:0}
+#voiceDialog .soundMark{font:inherit;color:#872d17;background:#ffe29e;text-decoration:underline solid #a23d18 3px;text-underline-offset:.16em;border-radius:4px}
+.soundFocus{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:10px}
+.soundFocus .focusWord{font-size:42px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.comparison>div{background:var(--bg);text-align:center;padding:8px;border-radius:10px}
+.comparison>div:first-child{border:1px solid var(--link)}
+.comparison .ar{display:block;font-size:35px}
+.voiceSettings{border-top:1px solid var(--line);font-size:14px}
+#voiceDialog #enableSpeech{flex-shrink:0;font-size:13px}
+#recStatus:not(:empty){padding:10px;border-radius:10px;background:var(--soft)}
+#voiceDialog .noModel{color:var(--mut)}
+@media(max-width:600px){
+ #lessonAI{padding:13px;margin-bottom:18px}
+ .voiceIntro,.voiceFoot,.voiceSettings{gap:8px}
+ .voiceIntro h2,.voiceHead h2{font-size:16px}
+ .voiceIntro h2 .bi>[lang=en],.voiceHead h2 .bi>[lang=en]{font-size:14px}
+ #lessonAI button,#voiceDialog button{padding:7px 10px;font-size:13px}
+ #sizeNote{max-width:120px;font-size:11px}
+ .voiceChooser{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:12px}
+ .voiceStrip{gap:4px;padding:8px 5px}
+ #voiceTarget{width:100%}
+ #voicePreview{font-size:29px}
+ #voiceDialog{padding:0 13px 14px}
+ .voiceFoot small,#voiceRef{font-size:12px}
+ #analysisStatus:not(:empty){padding:10px}
+ #voiceDialog .row{gap:6px}
+ #lessonAI,#voiceDialog{font-size:14px}
+ .voiceFoot button{flex-shrink:0}
+}
+@media(max-width:365px){.voiceSettings,.voiceFoot{flex-wrap:wrap}.voiceIntro>div{max-width:108px}.voiceIntro h2{font-size:15px}.voiceFoot button{width:100%}#voiceDialog #enableSpeech{margin-bottom:10px}}
+
+#voiceDialog .voiceSettings:has([aria-pressed=false]){background:var(--voice-bg);border:1px solid var(--voice-line);border-radius:12px;padding:0 10px;margin-top:8px}
+#voiceDialog #enableSpeech[aria-pressed=false]{background:var(--teal);color:white}
+#voiceDialog #enableSpeech[aria-pressed=true]{color:var(--link)}
+#voiceDialog .question mark{font-family:inherit}
+#voiceDialog .question .ar{display:inline;overflow-wrap:normal}
+#voiceDialog .question{overflow-wrap:anywhere}
+#voicePreview{overflow-wrap:normal}
+@media(max-width:520px){.voiceStrip:has(#voicePreview[data-long]){grid-template-columns:1fr 1fr}.voiceStrip:has(#voicePreview[data-long])>div{grid-column:1/-1;grid-row:1}.voiceStrip:has(#voicePreview[data-long]) button{border-radius:12px!important}}
+
+#voiceNote{display:block;margin-top:8px;color:var(--mut)}

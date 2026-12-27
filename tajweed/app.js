@@ -19,9 +19,10 @@ const TT = s => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(RUN, tap);
 let ctx = null, node = null, turn = 0; const bufs = {}, bar = $("#now");
 const hush = () => { turn++; if (node) { try { node.stop(); } catch {} node = null; } bar.hidden = true; };
 const packs = {}, bundle = n => packs[n] = packs[n] || fetch("audio/" + n + ".mp3").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { delete packs[n]; throw e; });
-const play = async v => {
+const play = async (v, preview=false) => {
+  if (!preview) TajPractice.follow(v);
   hush(); const me = turn, [s, a, from, to, stops, txt] = v, id = String(s).padStart(3, "0") + String(a).padStart(3, "0"), say = $("span", bar);
-  bar.hidden = false; say.textContent = "Loading the recitation…";
+  bar.hidden = preview; say.textContent = "Loading the recitation…";
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== "running") ctx.resume().catch(() => {});
     bufs[id] = bufs[id] || bundle(PACK[id][0]).then(b => b.slice(PACK[id][1], PACK[id][1] + PACK[id][2])).then(b => new Promise((y, n) => ctx.decodeAudioData(b, y, n)));
@@ -29,7 +30,7 @@ const play = async v => {
     const t0 = Math.max(0, from / 1000 - .04), t1 = to ? Math.min(b.duration, to / 1000 + .05) : b.duration, g = ctx.createGain(), n = ctx.createBufferSource(), at = ctx.currentTime + .03;
     n.buffer = b; n.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + .02); g.gain.setValueAtTime(1, at + t1 - t0 - .04); g.gain.linearRampToValueAtTime(0, at + t1 - t0);
     say.innerHTML = `${txt ? A(txt) + " " : ""}Al-Husary, ${s}:${a}.${stops ? " He stops here, so the last vowel changes." : ""}`; n.onended = () => { if (me === turn) { node = null; bar.hidden = true; } }; node = n; n.start(at, t0, t1 - t0);
-  } catch { delete bufs[id]; if (me === turn) say.textContent = "The sound didn't load. Check your connection and tap again."; }
+  } catch { delete bufs[id]; if (me === turn && preview) throw Error("Audio unavailable"); if (me === turn) say.textContent = "The sound didn't load. Check your connection and tap again."; }
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-h],[data-v],[data-letter]"); if (!b) return; if (b.dataset.h) play(AUD[b.dataset.h]); else if (b.dataset.letter) play(HEARD[b.dataset.letter]); else play([...b.dataset.v.split(",").map(Number), b.dataset.txt || ""]); });
 $("button", bar).onclick = hush;
@@ -243,16 +244,6 @@ const quiz = (el, Q, key, pass, after) => {
     if (n === Q.length) { score(key, got); const w = got >= pass; $(".res", el).innerHTML = `<div class="rule"><h3>${got} of ${Q.length}. ${w ? "Passed" : `You need ${pass} to pass`}</h3><p class="row" style="margin-top:12px"><button data-re>Try again</button>${w && after ? after : ""}</p></div>`; $("[data-re]", el).onclick = () => { quiz(el, mix(Q), key, pass, after); el.scrollIntoView({ block: "start" }); }; }
   }));
 };
-let rec = null, urls = []; const endRec = () => { if (rec) { rec.s.getTracks().forEach(t => t.stop()); rec = null; } };
-const recorder = el => {
-  el.innerHTML = `<div class="row"><button class="main">Record yourself</button><audio controls hidden style="max-width:100%"></audio></div><p class="small mut" style="margin:8px 0 0" aria-live="polite">The recording stays on this page and is gone when you leave the lesson. It isn't graded.</p>`; const b = $("button", el), m = $("p", el), au = $("audio", el);
-  b.onclick = async () => {
-    if (rec) { rec.m.stop(); return; } try {
-      const s = await navigator.mediaDevices.getUserMedia({ audio: true }), r = new MediaRecorder(s), c = []; if (!el.isConnected) { s.getTracks().forEach(t => t.stop()); return; } hush(); rec = { s, m: r }; r.ondataavailable = e => c.push(e.data); r.onstop = () => { endRec(); b.textContent = "Record again"; const u = URL.createObjectURL(new Blob(c, { type: r.mimeType })); urls.push(u); au.src = u; au.hidden = false; m.textContent = "Play it back and compare it with the reciter."; }; r.start(); b.textContent = "Stop recording"; m.textContent = "Recording now. Read the words above slowly.";
-    } catch (e) { m.textContent = e && e.name === "NotFoundError" ? "No microphone was found on this device." : "The microphone isn't available here. If you just allowed it, press the button once more. Otherwise, use your phone's voice recorder and compare by ear."; }
-  };
-};
-
 /* ---------- pages ---------- */
 const B = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ", SAL = "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ";
 const FATIHA = [["Salawat", [SAL]], ["Surah al-Fatihah", [B, "الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ", "الرَّحْمٰنِ الرَّحِيمِ", "مَالِكِ يَوْمِ الدِّينِ", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"]], ["Surah al-Ikhlas, three times", [B, "قُلْ هُوَ اللّٰهُ أَحَدٌ", "اللّٰهُ الصَّمَدُ", "لَمْ يَلِدْ وَلَمْ يُولَدْ", "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ"]], ["Dua", ["اَللّٰهُمَّ اغْفِرْ لَهُمَا وَارْحَمْهُمَا وَاحْشُرْهُمَا مَعَ مُحَمَّدٍ وَآلِ مُحَمَّدٍ"]]];
@@ -268,11 +259,11 @@ const pw = s => has(s) ? `<button class="hear" data-h="${esc(clean(s))}">${A(s)}
 const block = b => `<section>${b.h ? `<h2>${T(b.h)}</h2>` : ""}${b.p ? `<p>${TT(b.p)}</p>` : ""}${b.w ? `<div class="wid" data-w="${b.w}"></div>` : ""}${b.after ? `<p class="after">${A(b.after)}</p>` : ""}${b.list ? `<ul>${b.list.map(x => `<li>${TT(x)}</li>`).join("")}</ul>` : ""}${b.pairs ? b.pairs.map(p => `<div class="pair" dir="rtl">${pw(p[0])}${pw(p[1])}<small dir="ltr">${T(p[2])}</small></div>`).join("") + `<p class="small mut">Read each pair from right to left.</p>` : ""}${b.ex ? `<div class="exs" dir="rtl">${b.ex.map(e => `<div>${pw(e[0])}${e[1] ? `<small dir="ltr">${T(e[1])}</small>` : ""}</div>`).join("")}</div>` : ""}${b.note ? `<div class="note"><p>${T(b.note)}</p></div>` : ""}${b.extra ? `<div class="note"><p><b>Beyond the book:</b> ${T(b.extra)}</p></div>` : ""}</section>`;
 const lesson = n => {
   const l = LESSONS[n - 1], nx = LESSONS[n]; document.title = `Lesson ${n}: ${l.t}`;
-  app.innerHTML = `<div class="top band"><div class="col"><span>Lesson ${n} of 18</span><h1>${l.t}</h1><span class="a" lang="ur" dir="rtl">${l.ar}</span><p>${T(l.goal)}</p><p class="by">From the book by Maulana Dr. Syed Rizwan Haider Rizvi</p></div></div><div class="band"><div class="col">${l.blocks.map(block).join("")}
-  <section><h2>Say it aloud</h2><p>Tap a word with a speaker to hear Sheikh al-Husary recite it, then record yourself.</p><div class="exs" dir="rtl">${l.read.map(x => `<div>${pw(x)}</div>`).join("")}</div><p class="row">${l.listen.map(x => `<span class="row"><button data-v="${x[0].replace(":", ",")},0,0,0">${ICON}Hear verse ${x[0]}</button><span class="small mut">${T(x[1])}</span></span>`).join("")}</p><div class="wid" id="rec"></div></section>${MORE[n] ? `<section><h2>More words from the book</h2><div class="chips" dir="rtl">${MORE[n].map(v => word(v)).join("")}${(TYPED[n] || []).map(x => `<span class="chip">${A(x)}</span>`).join("")}</div></section>` : ""}${PRACTICE[n] ? `<section><h2>Practice verses from the book</h2><p>${T(PTASK[n])} Then listen and check.</p><div class="chips" dir="rtl">${PRACTICE[n].map(v => word(v, 1)).join("")}</div></section>` : ""}
+  app.innerHTML = `<div class="top band"><div class="col"><span>Lesson ${n} of 18</span><h1>${l.t}</h1><span class="a" lang="ur" dir="rtl">${l.ar}</span><p>${T(l.goal)}</p><p class="by">From the book by Maulana Dr. Syed Rizwan Haider Rizvi</p></div></div><div class="band"><div class="col"><div id="lessonAI"></div>${l.blocks.map(block).join("")}
+  <section><h2>Say it aloud</h2><p>Choose a practice item below. Tap a speaker to hear the reciter, then check your pronunciation.</p><div class="exs" dir="rtl">${l.read.map((x,i) => `<div>${pw(x)}<button class="checkItem" data-check="${i}">जाँचें · Check</button></div>`).join("")}</div><p class="row">${l.listen.map(x => `<span class="row"><button data-v="${x[0].replace(":", ",")},0,0,0">${ICON}Hear verse ${x[0]}</button><span class="small mut">${T(x[1])}</span></span>`).join("")}</p><div class="wid" id="rec"></div></section>${MORE[n] ? `<section><h2>More words from the book</h2><div class="chips" dir="rtl">${MORE[n].map(v => word(v)).join("")}${(TYPED[n] || []).map(x => `<span class="chip">${A(x)}</span>`).join("")}</div></section>` : ""}${PRACTICE[n] ? `<section><h2>Practice verses from the book</h2><p>${T(PTASK[n])} Then listen and check.</p><div class="chips" dir="rtl">${PRACTICE[n].map(v => word(v, 1)).join("")}</div></section>` : ""}
   <section><h2>Practise</h2><div class="wid" id="sort"></div></section><section><h2>Check yourself</h2><p>Get 4 of 5 right to pass the lesson.</p><div id="quiz"></div></section><section><h2>The book's review questions</h2><p>Answer these aloud or in a notebook, without looking back.</p><ol>${ASK[n].map(q => `<li>${T(q)}</li>`).join("")}</ol></section>
   <div class="row" style="justify-content:space-between">${n > 1 ? `<a class="btn" href="#lesson-${n - 1}">Previous lesson</a>` : "<span></span>"}<a class="btn" href="${nx ? "#lesson-" + (n + 1) : "#final-test"}">${nx ? "Next: " + nx.t : "Final test"}</a></div></div></div>`;
-  $$("[data-w]").forEach(e => W[e.dataset.w](e, n === 2 ? "ع" : n === 3 ? "ض" : undefined)); recorder($("#rec")); sorter($("#sort"), l.sort); quiz($("#quiz"), l.quiz, "l" + n, 4, nx ? `<a class="btn main" href="#lesson-${n + 1}">Next lesson</a>` : `<a class="btn main" href="#final-test">Final test</a>`);
+  $$("[data-w]").forEach(e => W[e.dataset.w](e, n === 2 ? "ع" : n === 3 ? "ض" : undefined)); TajPractice.attach(l,play,hush); sorter($("#sort"), l.sort); quiz($("#quiz"), l.quiz, "l" + n, 4, nx ? `<a class="btn main" href="#lesson-${n + 1}">Next lesson</a>` : `<a class="btn main" href="#final-test">Final test</a>`);
 };
 const page = (t, p, id) => { app.innerHTML = `<div class="top band"><div class="col"><h1>${t}</h1><p>${p}</p></div></div><div class="band"><div class="col" id="${id}"></div></div>`; return $("#" + id); };
 const final = () => { const best = P.s.final; const el = page("Final test", `20 questions drawn from all 18 lessons, different each time. 16 correct is a pass.${best ? ` Your best so far is ${best} of 20.` : ""}`, "ft"); const by = mix(LESSONS).map(l => allQ().filter(q => q.n === l.n)), Q = by.map(a => mix(a)[0]); const rest = mix(allQ().filter(q => !Q.some(x => x[0] === q[0]))).slice(0, 2); quiz(el, mix([...Q, ...rest]), "final", 16, `<a class="btn main" href="#home">Back to the lessons</a>`); };
@@ -281,7 +272,7 @@ const facts = () => { flip(page("Quran facts", "The questions from the end of th
 const about = () => { page("About the book", `${A("تجوید قرآن کریم")} by Hujjat al-Islam Maulana Dr. Syed Rizwan Haider Rizvi`, "ab").innerHTML = ABOUT.map(block).join(""); };
 const route = () => {
   hush();
-  endRec(); live.clear(); urls.forEach(u => URL.revokeObjectURL(u)); urls = []; const h = location.hash.slice(1), m = /^lesson-(\d+)$/.exec(h); document.title = "Quran tajweed course";
+  TajPractice.detach(); live.clear(); const h = location.hash.slice(1), m = /^lesson-(\d+)$/.exec(h); document.title = "Quran tajweed course";
   if (m && LESSONS[m[1] - 1]) lesson(+m[1]); else if (h === "final-test") final(); else if (h === "glossary") gloss(); else if (h === "quran-facts") facts(); else if (h === "about-the-book") about(); else home(); scrollTo(0, 0);
 };
 addEventListener("hashchange", route); route();

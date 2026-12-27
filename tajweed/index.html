@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-speech="../quran/speech/"><head><meta charset="utf-8">
 <title>Quran tajweed course</title>
 <meta name="claude:search" content="An interactive tajweed course in English with 18 lessons on reciting the Quran correctly. Learners tap Arabic letters on a drawing of the mouth, explore rules for noon, meem, ra, madd and stopping, hear every rule recited, record themselves and take quizzes with saved progress. Turquoise and white, with large Arabic script. Also: Quran recitation lessons, makharij chart, tajweed quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,7 +17,7 @@ button:hover,.btn:hover{background:var(--soft)}:focus-visible{outline:3px solid 
 .main{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#2b0a04)}.main:hover{background:var(--hot);filter:brightness(1.08)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mut{color:var(--mut)}.small{font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="practice.css"></head><body>
 <style>
 .hero{background:var(--teal);color:var(--on)}.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero p{font-size:18px}.hero .mut{color:#cdeceb}.bar{height:10px;border-radius:5px;background:#ffffff38;overflow:hidden;margin:0 0 8px}.bar b{display:block;height:100%;background:#fff}
@@ -54,10 +54,15 @@ footer{border-top:2px solid var(--line);font-size:14px;color:var(--mut)}
 </style>
 <nav><div class="in"><a href="../">‹ Jameatul Batool</a><a href="#home">All lessons</a><a href="#final-test">Final test</a><a href="#glossary">Glossary</a><a href="#quran-facts">Quran facts</a><a href="#about-the-book">About the book</a></div></nav>
 <main id="app"><div class="hero band"><div class="in"><div><h1>Learn to recite with tajweed</h1><p>18 short lessons in plain English. Loading…</p></div></div></div></main>
-<footer class="band"><div class="in"><p><b>The book.</b> <span class="a" lang="ur" dir="rtl">تجوید قرآن کریم</span> by Hujjat al-Islam Maulana Dr. Syed Rizwan Haider Rizvi, published by Idara Riyaz-ul-Quran, Lucknow and Hyderabad (2nd edition, 2021). The lessons, order and examples are his, and the publisher holds all rights. The English wording, figures and activities were made for this course. Notes marked "Beyond the book" are additions.</p><p><b>The recitation.</b> Sheikh Mahmoud Khalil al-Husary, from <a href="https://everyayah.com/">everyayah.com</a>, by way of <a href="https://github.com/Abdalla-Eldoumani/maqra/blob/main/RIGHTS.md">Maqra</a>. The recordings are unaltered and for non-commercial learning. Word timings come from <a href="https://github.com/cpfair/quran-align">quran-align</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), with only the needed words kept. They were made by software, so a clip may start or end slightly early or late.</p><p>Tajweed is learned by ear. Have a qualified teacher listen to your recitation.</p></div></footer>
+<footer class="band"><div class="in"><p><b>The book.</b> <span class="a" lang="ur" dir="rtl">تجوید قرآن کریم</span> by Hujjat al-Islam Maulana Dr. Syed Rizwan Haider Rizvi, published by Idara Riyaz-ul-Quran, Lucknow and Hyderabad (2nd edition, 2021). The lessons, order and examples are his, and the publisher holds all rights. The English wording, figures and activities were made for this course. Notes marked "Beyond the book" are additions.</p><p><b>The recitation.</b> Sheikh Mahmoud Khalil al-Husary, from <a href="https://everyayah.com/">everyayah.com</a>, by way of <a href="https://github.com/Abdalla-Eldoumani/maqra/blob/main/RIGHTS.md">Maqra</a>. The recordings are unaltered and for non-commercial learning. Word timings come from <a href="https://github.com/cpfair/quran-align">quran-align</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), with only the needed words kept. They were made by software, so a clip may start or end slightly early or late.</p><p>Tajweed is learned by ear. Have a qualified teacher listen to your recitation.</p></div><div class="in"><p>Optional on-device checks · Noncommercial education · <a href="https://github.com/mjaffry01/jameatul-batool/blob/main/tajweed/SPEECH.md">Speech software, audio and text credits</a></p></div></footer>
 <div id="now" role="status" hidden><span></span><button>Stop</button></div>
 <script src="course.js"></script>
 <script src="audio.js"></script>
 <script src="extra.js"></script>
+<dialog id="voiceDialog" aria-labelledby="voiceTitle"><div class="voiceHead"><h2 id="voiceTitle"></h2><button type="button" aria-label="बंद करें / Close" id="closeVoice">×</button></div><div id="panel"></div></dialog>
+<script src="speech-data.js"></script>
+<script src="../quran/source/speech.js"></script>
+<script src="../quran/source/feedback.js"></script>
+<script src="practice.js"></script>
 <script src="app.js"></script>
 </body></html>
