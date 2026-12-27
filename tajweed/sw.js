@@ -1,8 +1,8 @@
 // Only lesson assets, public audio and the shared on-device model are cached.
 const root=self.registration.scope;
-const version='jb-tajweed-page-v2',audio='jb-tajweed-audio-v1',model='jb-quran-model-v1';
+const version='jb-tajweed-page-v3',audio='jb-tajweed-audio-v1',model='jb-quran-model-v1';
 const shared=new URL('../quran/',root).href;
-const assets=['','app.js','audio.js','course.js','extra.js','practice.js','practice.css','speech-data.js','../quran/source/speech.js','../quran/source/feedback.js'].map(s=>new URL(s,root).href);
+const assets=['','app.js','hindi.js','audio.js','course.js','extra.js','practice.js','practice.css','speech-data.js','../quran/source/speech.js','../quran/source/feedback.js'].map(s=>new URL(s,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const pages=await caches.open(version);
  await pages.addAll(assets.map(url=>new Request(url,{cache:'reload'})));
@@ -20,12 +20,28 @@ async function stored(name,key,request){
  if(response.status===200&&cache)await cache.put(key,response.clone()).catch(()=>{});
  return response
 }
+// Media elements request byte ranges. Cache a whole short explanation for offline replay.
+async function hindiTrack(req,path) {
+ const full = await stored(version,path,new Request(path));
+ const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('Range')||'');
+ if(!range || !full.ok)return full;
+ const bytes=await full.arrayBuffer(),start=Number(range[1]);
+ const end=range[2]?Math.min(Number(range[2]),bytes.byteLength-1):bytes.byteLength-1;
+ if(start>end)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+bytes.byteLength}});
+ return new Response(bytes.slice(start,end+1),{status:206,headers:{
+   'Content-Type':'audio/mpeg','Accept-Ranges':'bytes','Content-Length':String(end-start+1),
+   'Content-Range':'bytes '+start+'-'+end+'/'+bytes.byteLength
+ }});
+}
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET')return;
  const url=new URL(req.url),path=url.origin+url.pathname;
  if(req.mode==='navigate'&&(path===root||path===root+'index.html')){
   event.respondWith(stored(version,root,req));return
+ }
+ if(path.startsWith(root+'audio/hi-')&&path.endsWith('.mp3')){
+  event.respondWith(hindiTrack(req,path));return
  }
  if(assets.includes(req.url))event.respondWith(stored(version,req.url,req));
  else if(path.startsWith(root+'audio/')&&path.endsWith('.mp3'))event.respondWith(stored(audio,req.url,req));
