@@ -1,5 +1,5 @@
 const scope=self.registration.scope;
-const current='jb-quran-page-02ccb36d69e4f3',media='jb-quran-ayah-v1',model='jb-quran-model-v1';
+const current='jb-quran-page-0cbf3d185bc0f1',media='jb-quran-ayah-v1',model='jb-quran-model-v1';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const page=await fetch(scope,{cache:'reload'});
  if(!page.ok)throw Error('Course unavailable');
