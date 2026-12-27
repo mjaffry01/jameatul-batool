@@ -1,0 +1,110 @@
+/* The three featured destinations occupy one row above the original directory. */
+.directory{grid-template-columns:repeat(12,minmax(0,1fr))}
+.directory a{grid-column:span 3}
+.directory a:is([href="quran/"],[href="tajweed/"],.pr-entry){
+ grid-row:1;grid-column:span 4!important;flex-direction:row;min-height:112px!important;padding:18px 10px!important;
+ gap:14px!important;text-align:start
+}
+.directory a[href="quran/"]{grid-column:1/span 4!important}
+.directory a[href="tajweed/"]{grid-column:5/span 4!important}
+.directory a.pr-entry{grid-column:9/span 4!important;background:#eef2eb}
+.directory a:is([href="quran/"],[href="tajweed/"],.pr-entry):is(:hover,:focus-visible){background:#dceae1!important}
+.directory a:is([href="quran/"],[href="tajweed/"],.pr-entry) svg{flex:none;margin:0}
+.directory .pr-entry small{display:inline}
+@media(max-width:1040px){
+ .directory a:is([href="quran/"],[href="tajweed/"],.pr-entry){text-align:center;flex-direction:column!important;gap:6px!important;padding:11px 6px!important}
+}
+@media(max-width:780px){
+ .directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .directory a{grid-column:auto}
+ .directory a[href="quran/"]{grid-column:1!important}
+ .directory a[href="tajweed/"]{grid-column:2!important}
+ .directory a.pr-entry{grid-row:2;grid-column:1/-1!important;flex-direction:row!important;min-height:74px!important;gap:16px!important}
+ .directory a:is([href="quran/"],[href="tajweed/"],.pr-entry) small{line-height:1.35}
+}
+#prayer{--muted:#536b60;--border:#d4dbcf;--accent:#915f1d;font-size:16px}
+.pr-jump{display:none}
+#prayer h2,#prayer h3{margin:0;font:normal 26px/1.25 Georgia,serif}
+#prayer h2{font-size:clamp(28px,3.1vw,40px);letter-spacing:-.025em}
+#prayer :is(button,select,input){font:inherit;color:inherit;min-width:0;min-height:40px;border:1px solid var(--border);border-radius:8px;background:#fffef9;padding:6px 14px}
+#prayer :is(button,select,summary){cursor:pointer}
+#prayer :is(button,select):hover{background:#e3efe6}
+#prayer :focus-visible{outline:3px solid #b57924;outline-offset:2px}
+#prayer :disabled{cursor:default;opacity:.45}
+#prayer p{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.55}
+.pr-head,.pr-line,#pr-place{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pr-head{margin-bottom:20px;flex-wrap:wrap}
+#prayer #pr-place{max-width:100%;min-height:46px;background:#144b3c;color:white;border:0;gap:10px}
+#pr-place bdi{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#pr-place svg{flex:none}
+#pr-place span{font-size:22px;line-height:1;margin-top:-6px;color:#f8d994}
+.pr-layout{display:grid;grid-template-columns: .94fr .94fr 1.2fr;align-items:stretch;isolation:isolate;background:#fffef9;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #14352408;overflow:hidden}
+.pr-layout>div{min-width:0;padding:clamp(18px,2.1vw,30px)}
+.pr-layout>div+div{border-inline-start:1px solid var(--border)}
+.pr-kicker{font:600 12px/1.6 'Segoe UI',sans-serif;color:var(--accent);text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px}
+#pr-gdate,#pr-north{color:var(--muted);font-size:14px;margin-top:4px}
+#pr-rows{margin-top:16px}
+#pr-rows>div{padding:9px 6px;border-bottom:1px solid #e4e8df}
+#pr-rows bdi{font:600 16px 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+#pr-rows .pr-soft,#pr-rows .pr-soft bdi{color:var(--muted);font-size:14px;font-weight:400}
+#prayer #pr-rows .pr-up{background:#e5efe5;color:#0e4b36;border-radius:8px;border-color:transparent;font-weight:600}
+.pr-up small{margin-inline-start:8px;color:#346349;font-size:12px}
+#pr-message:empty,#pr-status:empty{display:none}
+.pr-qibla{text-align:center;background:linear-gradient(180deg,#f5f7ef,#fcfbf5)}
+#pr-face{max-width:259px;margin:12px auto 5px;aspect-ratio:1}
+#pr-face svg{width:100%;display:block}
+#pr-deg{font:normal 31px Georgia,serif}
+#prayer #pr-sensor{margin-top:16px;background:var(--forest);color:#fff;border:0}
+#pr-sensor[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--gold)}
+#pr-help{max-width:29ch;margin-inline:auto!important}
+#prayer #pr-today{font-size:14px;border-radius:20px;padding:3px 12px;min-height:36px}
+.pr-month{margin:12px 0 8px}
+#prayer .pr-month button,#prayer #pr-close{font:25px/1 Georgia;width:40px;padding:0}
+.pr-month b{text-align:center;font-weight:600}
+#pr-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:3px}
+#pr-days>span{color:var(--muted);font-size:12px;padding-block:4px}
+#prayer #pr-days button{font:600 16px/1.25 'Segoe UI',sans-serif;padding:4px 0;border-color:transparent;background:transparent;min-height:46px}
+#pr-days small{display:block;font-weight:400;font-size:11px;color:var(--muted);white-space:nowrap}
+#prayer #pr-days button:hover{background:#edf2e8}
+#prayer #pr-days [aria-current=date]{border-color:#bd934d}
+#prayer #pr-days [aria-pressed=true]{background:#124b3a;color:#fff}
+#pr-days [aria-pressed=true] small{color:#fae5b9}
+.pr-adjust{font-size:14px;padding-top:12px;margin-top:12px;border-top:1px solid var(--border)}
+#prayer #pr-offset{padding:3px 7px;min-height:36px}
+#prayer #pr-info{margin:12px 0;color:#345346;font-size:15px}
+#pr-info summary{width:fit-content;padding:8px 0}
+#pr-info a{text-underline-offset:3px}
+#prayer dialog{width:min(420px,94vw);max-height:88dvh;color:var(--forest);padding:24px;border:0;border-radius:16px;background:#fffef9}
+#pr-dialog::backdrop{background:#061d17a6}
+#prayer #pr-locate,#prayer #pr-search button{background:var(--forest);color:#fff}
+#pr-locate{width:100%;margin-top:18px}
+#pr-search{border-top:1px solid var(--border);padding-top:14px;margin-top:16px}
+#pr-search div{display:flex;gap:6px;margin-top:6px}
+#pr-query{width:100%}
+#prayer #pr-results button{display:block;width:100%;text-align:start;margin-top:8px}
+#prayer:lang(ur) :is(h2,h3,.pr-kicker){font-family:inherit;letter-spacing:normal;line-height:1.7}
+#prayer:lang(ur) .pr-kicker,#prayer:lang(ur) p,#prayer:lang(ur) #pr-gdate,#prayer:lang(ur) #pr-north,#prayer:lang(ur) #pr-days>span{font-size:16px;line-height:1.9}
+#prayer:lang(ur) .pr-month button{transform:scaleX(-1)}
+@media(max-width:1000px){
+ .pr-layout{grid-template-columns:1fr 1fr}
+ .pr-layout .pr-calendar{grid-column:1/-1;border:0;border-top:1px solid var(--border)}
+}
+@media(max-width:620px){
+ .pr-jump{display:flex;justify-content:space-around;align-items:center;margin:-6px 0 6px}
+ #prayer .pr-jump button{background:none;color:#1a5743;font-size:15px;border:none;padding:2px 5px;text-decoration:underline;text-underline-offset:4px}
+ #prayer:lang(ur) #pr-days>span{font-size:13px;white-space:nowrap}
+ #prayer:lang(ur) #pr-days small{font-size:9px}
+ .directory a:is([href="quran/"],[href="tajweed/"])>span{display:flex;flex-direction:column;gap:4px}
+ .directory a:is([href="quran/"],[href="tajweed/"]) br{display:none}
+ .directory a:is([href="quran/"],[href="tajweed/"]) small{display:block!important}
+ .pr-head{margin:0 0 12px}
+ #prayer #pr-place{width:100%}
+ .pr-layout{display:block}
+ .pr-layout>div+div{border:0;border-top:1px solid var(--border)}
+ #prayer h3{font-size:23px}
+ #pr-rows>div{padding-block:7px}
+ #pr-face{max-width:224px}
+ #pr-days{gap:1px}
+ #pr-days small{font-size:10px}
+ .pr-layout>div{padding:18px 14px}
+}
