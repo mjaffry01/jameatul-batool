@@ -1,0 +1,42 @@
+﻿output,practice,source,source word,in ms after silence trim,out ms after silence trim,use
+z-0.mp3,أَ,026_089_003,أَتَى,0,218,"initial sound excerpt, softened tail"
+z-1.mp3,بَ,006_028_002,بَدَا,0,242,"initial sound excerpt, softened tail"
+z-2.mp3,تَ,003_060_005,تَكُن,0,214,"initial sound excerpt, softened tail"
+z-3.mp3,ثَ,007_008_005,ثَقُلَتْ,0,256,"initial sound excerpt, softened tail"
+z-4.mp3,جَ,018_054_014,جَدَلًا,0,346,"initial sound excerpt, softened tail"
+z-5.mp3,حَ,040_048_010,حَكَمَ,0,290,"initial sound excerpt, softened tail"
+z-6.mp3,خَ,002_007_001,خَتَمَ,0,263,"initial sound excerpt, softened tail"
+z-7.mp3,دَ,012_047_005,دَأَبًا,0,242,"initial sound excerpt, softened tail"
+z-8.mp3,ذَ,003_195_011,ذَكَرٍ,0,255,"initial sound excerpt, softened tail"
+z-9.mp3,رَ,005_028_015,رَبَّ,0,228,"initial sound excerpt, softened tail"
+z-10.mp3,زَ,013_017_010,زَبَدًا,0,386,"initial sound excerpt, softened tail"
+z-11.mp3,سَ,006_013_003,سَكَنَ,0,352,"initial sound excerpt, softened tail"
+z-12.mp3,شَ,027_040_029,شَكَرَ,0,393,"initial sound excerpt, softened tail"
+z-13.mp3,صَ,003_095_002,صَدَقَ,0,337,"initial sound excerpt, softened tail"
+z-14.mp3,ضَ,100_001_002,ضَبْحًا,0,357,"initial sound excerpt, softened tail"
+z-15.mp3,طَ,004_155_015,طَبَعَ,0,225,"initial sound excerpt, softened tail"
+z-16.mp3,ظَ,006_151_026,ظَهَرَ,0,282,"initial sound excerpt, softened tail"
+z-17.mp3,عَ,010_005_011,عَدَدَ,0,300,"initial sound excerpt, softened tail"
+z-18.mp3,غَ,072_016_007,غَدَقًا,0,334,"initial sound excerpt, softened tail"
+z-19.mp3,فَ,002_076_015,فَتَحَ,0,224,"initial sound excerpt, softened tail"
+z-20.mp3,قَ,004_092_010,قَتَلَ,0,383,"initial sound excerpt, softened tail"
+z-21.mp3,كَ,002_187_028,كَتَبَ,0,258,"initial sound excerpt, softened tail"
+z-22.mp3,لَ,002_029_004,لَكُم,0,284,"initial sound excerpt, softened tail"
+z-23.mp3,مَ,013_042_002,مَكَرَ,0,259,"initial sound excerpt, softened tail"
+z-24.mp3,نَ,002_101_010,نَبَذَ,0,235,"initial sound excerpt, softened tail"
+z-25.mp3,وَ,007_004_001,وَكَم,0,229,"initial sound excerpt, softened tail"
+z-26.mp3,هَ,003_038_007,هَبْ,0,219,"initial sound excerpt, softened tail"
+z-27.mp3,يَ,004_011_036,يَكُن,0,208,"initial sound excerpt, softened tail"
+read-6.mp3,خَرَجَ,019_011_001,فَخَرَجَ,207,end,prefix removed
+read-10.mp3,حَشَرَ,079_023_001,فَحَشَرَ,279,end,prefix removed
+read-13.mp3,خَسَفَ,075_008_001,وَخَسَفَ,181,end,prefix removed
+read-18.mp3,زَهَقَ,017_081_004,وَزَهَقَ,215,end,prefix removed
+read-25.mp3,وَجَدَكَ,093_007_001,وَوَجَدَكَ,184,end,prefix removed
+read-33.mp3,عَبَدَ,005_060_019,وَعَبَدَ,202,end,prefix removed
+read-37.mp3,عَقَبَةَ,090_011_003,ٱلْعَقَبَةَ,531,end,prefix removed
+read-39.mp3,شَجَرَةَ,044_043_002,شَجَرَتَ,0,end,connected reading pronunciation
+read-41.mp3,قَذَفَ,033_026_009,وَقَذَفَ,244,end,prefix removed
+read-56.mp3,يَذَرَكَ,007_127_012,وَيَذَرَكَ,193,end,prefix removed
+read-60.mp3,نَزَعَ,007_108_001,وَنَزَعَ,272,end,prefix removed
+taraka.mp3,تَرَكَ,EveryAyah Husary 64 004012,4:12:4,3400,4400,absolute offset in source verse with fades
+qul.mp3,قُلْ,EveryAyah Husary 64 112001,112:1:1,725,1410,absolute offset in source verse with fades
