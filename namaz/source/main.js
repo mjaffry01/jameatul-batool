@@ -1,11 +1,11 @@
-import { LINES, EXPLAIN, GUIDE, PRAYERS, SURAHS, QARIS, buildSteps } from './content.js'
+import { LINES, EXPLAIN, GUIDE, PRAYERS, SURAHS, WHOLE, QARIS, buildSteps } from './content.js'
 import { Studio, words, light, unlight, qariFor, quranUrl, startAt as offset } from './studio.js'
 import { Stage } from './stage.js'
 import { route } from './poses.js'
 const $=id=>document.getElementById(id), KEY='jameatul-batool-language'
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}}
 const params=new URLSearchParams(location.search)
-const S={ prayer:PRAYERS[params.get('namaz')]?params.get('namaz'):'fajr', woman:store.get('namaz-person')==='woman', voice:store.get('namaz-voice')||'m', lang:store.get(KEY)==='ur'?'ur':'en', mode:store.get('namaz-mode')||'learn', speed:Math.min(1.5,Math.max(.5,+store.get('namaz-speed')||1)), i:0, playing:false, qari:QARIS[store.get('namaz-qari')]?store.get('namaz-qari'):'parhizgar', s1:SURAHS[store.get('namaz-s1')]?store.get('namaz-s1'):'qadr', s2:SURAHS[store.get('namaz-s2')]?store.get('namaz-s2'):'ikhlas' }
+const S={ prayer:PRAYERS[params.get('namaz')]?params.get('namaz'):'fajr', woman:store.get('namaz-person')==='woman', voice:store.get('namaz-voice')||'m', lang:store.get(KEY)==='ur'?'ur':'en', mode:store.get('namaz-mode')||'learn', speed:Math.min(1.5,Math.max(.5,+store.get('namaz-speed')||1)), i:0, playing:false, qari:QARIS[store.get('namaz-qari')]?store.get('namaz-qari'):'parhizgar', s1:WHOLE.some(x=>x[0]===store.get('namaz-s1'))?store.get('namaz-s1'):'qadr', s2:WHOLE.some(x=>x[0]===store.get('namaz-s2'))?store.get('namaz-s2'):'ikhlas' }
 const li=()=>S.lang==='ur'?1:0
 const UI={
  back:['Jameatul Batool','جامعۃ البتول'], title:['Learn Namaz','نماز سیکھیے'], sub:['Shia (Jafari) namaz, step by step','شیعہ (جعفری) نماز، قدم بہ قدم'],
@@ -15,7 +15,8 @@ const UI={
  rakat:['Rakat','رکعت'], rukn:['Rukn','رکن'], wajib:['Wajib','واجب'], precaution:['Wajib by precaution','احتیاطِ واجب'], mustahab:['Mustahab','مستحب'], done:['After namaz','نماز کے بعد'],
  guide:['Arkan and wajibat','ارکان اور واجبات'], steps:['All steps','تمام مراحل'], close:['Close','بند کریں'], arkan:['The five arkan','پانچ ارکان'], others:['The other wajibat','باقی واجبات'], listen:['Listen','سنیں'], show:['Show me','دکھائیں'],
  view:['View','زاویہ'], auto:['Auto','خودکار'], side:['Side','پہلو'], front:['Front','سامنے'], rear:['Behind','پیچھے'], left:['Turn left','بائیں گھمائیں'], right:['Turn right','دائیں گھمائیں'], zin:['Zoom in','قریب'], zout:['Zoom out','دور'],
- loud:['Men recite aloud, women may recite quietly','مرد بلند آواز سے پڑھیں، عورت آہستہ پڑھ سکتی ہے'], nafl:['A recommended namaz. Say Bismillah at the start of each repetition.','یہ مستحب نماز ہے۔ ہر بار سورہ بسم اللہ سے شروع کریں۔'], quietB:['Recite quietly. Men are recommended to say Bismillah aloud.','آہستہ پڑھیں۔ مرد کے لیے بسم اللہ بلند آواز سے کہنا مستحب ہے۔'], quiet:['Recite quietly','آہستہ پڑھیں'], times:['times','مرتبہ'],
+ loud:['Men recite aloud, women may recite quietly','مرد بلند آواز سے پڑھیں، عورت آہستہ پڑھ سکتی ہے'], theName:['(their name)','(مرحوم کا نام)'], sayName:['Now say their name','اب مرحوم کا نام لیں'], nameL:['Name of the person who has died (optional)','مرحوم یا مرحومہ کا نام (اختیاری)'], nameN:['Shown in the dua after salam. It stays on this page and is not saved or sent.','سلام کے بعد کی دعا میں دکھائی دے گا۔ یہ نام محفوظ یا ارسال نہیں ہوتا۔'],
+ nafl:['A recommended namaz. Say Bismillah at the start of each repetition.','یہ مستحب نماز ہے۔ ہر بار سورہ بسم اللہ سے شروع کریں۔'], quietB:['Recite quietly. Men are recommended to say Bismillah aloud.','آہستہ پڑھیں۔ مرد کے لیے بسم اللہ بلند آواز سے کہنا مستحب ہے۔'], quiet:['Recite quietly','آہستہ پڑھیں'], times:['times','مرتبہ'],
  sound:['Tap Play to start with sound','آواز کے ساتھ شروع کرنے کے لیے چلائیں دبائیں'], noaudio:['This recording could not be loaded. The text continues.','یہ آواز نہیں چل سکی۔ متن جاری ہے۔'],
  with:['Pray with me','میرے ساتھ نماز پڑھیں'], choose:['Which namaz are you praying?','آپ کون سی نماز پڑھ رہے ہیں؟'], pace:['How we recite','پڑھنے کا انداز'], together:['Together','ساتھ ساتھ'], repeat:['I repeat after each line','ہر جملے کے بعد دہراؤں'],
  dhikrs:['Dhikr in ruku and sajdah','رکوع اور سجدے کا ذکر'], once:['Once','ایک بار'], thrice:['Three times','تین بار'], explainGo:['Explain, then pray','پہلے وضاحت، پھر نماز'], prayGo:['Start the namaz','نماز شروع کریں'], skip:['Skip to the namaz','سیدھا نماز پر جائیں'], exit:['Leave','باہر آئیں'],
@@ -98,6 +99,7 @@ async function withMe(startAt=0){
       const times=s.exp==='zahra'?(L.n||1):(s.exp==='ruku'||s.exp.startsWith('sajdah'))?+W.dhikr:(l.times||1)
       for(let n=0;n<times;n++){
         mark(k,times>1?n+1:0,false,times); const t0=performance.now(); await sound(clipUrl('ar',l.id),my,readTime(L.tr),offset(L)); if(!ok())return
+        if(L.named){await sayName(my);if(!ok())return}
         const heard=player.duration>0&&S.mode!=='silent'?(player.duration-offset(L))*1000:performance.now()-t0
         if(W.pace==='repeat'&&s.exp!=='zahra'){ $('turn').hidden=false; await wait(heard*1.1+500,my); $('turn').hidden=true; if(!ok())return }
         else { await wait(s.exp==='zahra'?60:650,my); if(!ok())return }
@@ -120,14 +122,19 @@ const warm=[]
 function pick(k,v){S[k]=v;store.set('namaz-'+k,v);const i=S.i;rebuild();go(i,false)}
 function leaveWith(){ run++; W.on=false; W.phase=''; delete document.body.dataset.phase; document.body.classList.remove('with'); warm.length=0; S.mode=W.mode||S.mode; lock?.release?.().catch(()=>{}); lock=null
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{}); $('countdown').hidden=$('turn').hidden=true; $('status').hidden=false; if(S.playing)setPlaying(false); player.pause(); started=false; settings(); go(0,false) }
+// the name is kept only while this page is open
+let who=''
+const fits=()=>{for(const id of ['wS1','wS2'])$(id).parentNode.hidden=!!PRAYERS[S.prayer].plan;$('nameBox').hidden=!PRAYERS[S.prayer].gift}
 function drawWith(){
-  for(const id of ['wS1','wS2'])$(id).parentNode.hidden=!!PRAYERS[S.prayer].surah
-  radios('wPrayer',Object.entries(PRAYERS).map(([k,v])=>[k,v.t.map((x,i)=>`${x} · ${v.n} ${UI.rakat[i]}`)]),()=>S.prayer,v=>{S.prayer=v;stage?.setTime(v);rebuild();go(0,false);settings();for(const id of ['wS1','wS2'])$(id).parentNode.hidden=!!PRAYERS[v].surah})
+  fits()
+  $('wName').value=who; $('wName').oninput=e=>{who=e.target.value.trim().slice(0,80);draw()}
+  radios('wPrayer',Object.entries(PRAYERS).map(([k,v])=>[k,v.t.map((x,i)=>`${x} · ${v.n} ${UI.rakat[i]}`)]),()=>S.prayer,v=>{S.prayer=v;stage?.setTime(v);rebuild();go(0,false);settings();fits()})
   radios('wPerson',[['man','man'],['woman','woman']],()=>S.woman?'woman':'man',v=>{setPerson(v);radios('wVoice',VOICES,()=>S.voice,setVoice)})
   radios('wVoice',VOICES,()=>S.voice,setVoice)
   radios('wPace',[['together','together'],['repeat','repeat']],()=>W.pace,v=>{W.pace=v;store.set('namaz-pace',v)})
-  radios('wS1',Object.entries(SURAHS).map(([k,v])=>[k,v.t]),()=>S.s1,v=>pick('s1',v)); radios('wS2',Object.entries(SURAHS).map(([k,v])=>[k,v.t]),()=>S.s2,v=>pick('s2',v)); radios('wQari',Object.entries(QARIS).map(([k,v])=>[k,v.t]),()=>S.qari,v=>{S.qari=v;store.set('namaz-qari',v)})
+  radios('wS1',WHOLE,()=>S.s1,v=>pick('s1',v)); radios('wS2',WHOLE,()=>S.s2,v=>pick('s2',v)); radios('wQari',Object.entries(QARIS).map(([k,v])=>[k,v.t]),()=>S.qari,v=>{S.qari=v;store.set('namaz-qari',v)})
   radios('wDhikr',[['1','once'],['3','thrice']],()=>W.dhikr,v=>{W.dhikr=v;store.set('namaz-dhikr',v)}) }
+async function sayName(my){ $('turn').textContent=t('sayName'); $('turn').hidden=false; await wait(5000,my); $('turn').hidden=true; $('turn').textContent=t('yourTurn') }
 // ---------- one step after another
 async function play(){
   if(W.on)return withMe(W.at||0)
@@ -143,7 +150,7 @@ async function play(){
       const l=s.lines[k], L=LINES[l.id]; if(!ok())return
       if(l.pose) await wait(moveTo(l.pose)*.75,my)
       const times=l.times||1
-      for(let n=0;n<times;n++){ mark(k,times>1?n+1:0); await sound(clipUrl('ar',l.id),my,readTime(L.tr),offset(L)); if(!ok())return; await wait(260,my) }
+      for(let n=0;n<times;n++){ mark(k,times>1?n+1:0); await sound(clipUrl('ar',l.id),my,readTime(L.tr),offset(L)); if(!ok())return; if(L.named)await sayName(my); await wait(260,my) }
       if(S.mode==='learn'&&(l.first||jumped)){ mark(k,0,true); await sound(clipUrl('m',l.id),my,readTime(L[S.lang])); if(!ok())return; await wait(320,my) }
     }
     mark(-1)
@@ -180,15 +187,15 @@ function draw(){
   $('name').textContent=nameOf(s); $('arname').textContent=E.a
   const x=$('explain'); x.textContent=E[S.lang]; x.dataset.line='x'
   const box=$('lines'); box.replaceChildren()
-  if(['hamd','surah','zilzal15','tasbihat'].includes(s.exp)) box.append(el('p','voice-note',t(s.exp==='tasbihat'?'quiet':PRAYERS[S.prayer].nafl?'nafl':PRAYERS[S.prayer].loud?'loud':'quietB')))
+  if(['hamd','surah','zilzal15','qadr10','tasbihat'].includes(s.exp)) box.append(el('p','voice-note',t(s.exp==='tasbihat'?'quiet':PRAYERS[S.prayer].nafl?'nafl':PRAYERS[S.prayer].loud?'loud':'quietB')))
   s.lines.forEach((l,k)=>{ const L=LINES[l.id], d=el('div','line'); d.dataset.line=k
-    d.append(words(L)); if(L.q)d.dataset.q=l.id
+    const ap=words(L); if(L.named)ap.append(' ',el('span','who',who||'فُلَانِ بْنِ فُلَانٍ')); d.append(ap); if(L.q)d.dataset.q=l.id
     if(S.lang==='en')d.append(el('p','tr',L.tr))
-    d.append(el('p','me',(S.woman&&S.lang==='ur'&&L.urf)||L[S.lang]))
+    d.append(el('p','me',((S.woman&&S.lang==='ur'&&L.urf)||L[S.lang]).replace('…',L.named?(who||t('theName')):'…')))
     const m=el('p','meta'), tag=l.tag||L.tag; if(tag)m.append(el('span','tag '+tag,t(tag)))
     const n=l.times||L.n; if(n){const c=el('span','count',`${n} ${t('times')}`);c.dataset.n=n;m.append(c)}
     if(m.children.length)d.append(m); box.append(d) })
-  if((s.exp==='hamd'||s.exp==='surah'||s.rounds)&&!W.on){const b=el('button','practise',t('practise'));b.onclick=()=>{if(S.playing)setPlaying(false);studio.open(s.exp==='hamd'?'fatiha':s.rounds?PRAYERS[S.prayer].surah:s.rak===1?S.s1:S.s2)};box.prepend(b)}
+  if((s.exp==='hamd'||s.open)&&!W.on){const b=el('button','practise',t('practise'));b.onclick=()=>{if(S.playing)setPlaying(false);studio.open(s.open||'fatiha')};box.prepend(b)}
   if(s.rounds){const r=el('p','round');r.id='round';box.prepend(r);showRound(s,W.on&&W.phase==='pray'?1:0)}
   $('seven').hidden=!s.exp.startsWith('sajdah'); $('scroll').scrollTop=0
   document.querySelectorAll('#bar button').forEach((b,i)=>{b.classList.toggle('past',i<S.i);if(i===S.i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})

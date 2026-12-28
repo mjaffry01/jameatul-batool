@@ -14,6 +14,7 @@ Changing words in `content.js` does not change the recordings in `../audio/`; re
 Based on the English *Islamic Laws* of Ayatollah Sayyid Ali al-Sistani: https://www.sistani.org/english/book/48/ (obligatory components 2229, ruku 2234, sajdah 2235 and 2237, tashahhud 2239, qunut 2243). The page has not been reviewed by a scholar.
 
 Namaz-e-Fishar-e-Qabr: Shaykh Abbas Qummi, *Manazil al-Akhirah* (from Shaykh Tusi, *Misbah al-Mutahajjid*): https://al-islam.org/last-journey-translation-manazil-al-akhirah-shaykh-abbas-qummi/grave-qabr
+Namaz-e-Wahshat: Ayatollah Sistani, *Islamic Laws*, rulings 627-629: https://www.sistani.org/english/book/48/8296/
 
 ## Sound
 - Quran verses: real qaris only, streamed from https://everyayah.com and Quran.com (Parhizgar, Mansoori, al-Husary, al-Minshawi). Never an AI voice. The qunut starts partway into 2:201, at Rabbana.

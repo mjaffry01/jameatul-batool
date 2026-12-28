@@ -48,6 +48,19 @@ export const LINES = {
  zl6:{q:'099006',ar:'يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِيُرَوْا أَعْمَالَهُمْ',tr:'Yawma’idhin yasdurun nasu ashtatan li yuraw a‘malahum',en:'On that day people will come forward in separate groups, to be shown their deeds.',ur:'اس دن لوگ گروہ گروہ ہو کر نکلیں گے تاکہ انہیں ان کے اعمال دکھائے جائیں۔',hi:'उस दिन लोग गिरोह गिरोह होकर निकलेंगे, ताकि उन्हें उनके आमाल दिखाए जाएँ।'},
  zl7:{q:'099007',ar:'فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ',tr:'Faman ya‘mal mithqala dharratin khayran yarah',en:'Whoever does an atom’s weight of good will see it,',ur:'پس جس نے ذرہ برابر نیکی کی ہوگی، وہ اسے دیکھ لے گا،',hi:'पस जिसने ज़र्रा बराबर नेकी की होगी, वो उसे देख लेगा,'},
  zl8:{q:'099008',ar:'وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ',tr:'Wa man ya‘mal mithqala dharratin sharran yarah',en:'and whoever does an atom’s weight of evil will see it.',ur:'اور جس نے ذرہ برابر برائی کی ہوگی، وہ اسے دیکھ لے گا۔',hi:'और जिसने ज़र्रा बराबर बुराई की होगी, वो उसे देख लेगा।'},
+ ak1:{q:'002255',ar:'اللهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ',tr:'Allahu la ilaha illa huwal hayyul qayyum. La ta’khudhuhu sinatun wa la nawm. Lahu ma fis samawati wa ma fil ard. Man dhal ladhi yashfa‘u ‘indahu illa bi idhnih. Ya‘lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bi shay’in min ‘ilmihi illa bima sha’. Wasi‘a kursiyyuhus samawati wal ard, wa la ya’uduhu hifzuhuma, wa huwal ‘aliyyul ‘azim',
+  en:'Allah: there is no god but Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. All that is in the heavens and the earth is His. Who could intercede with Him except by His leave? He knows what is before them and what is behind them, and they grasp nothing of His knowledge except what He wills. His Throne embraces the heavens and the earth, and guarding them does not tire Him. He is the Most High, the Magnificent.',
+  ur:'اللہ، اس کے سوا کوئی معبود نہیں، وہ زندہ ہے، سب کو قائم رکھنے والا ہے۔ نہ اسے اونگھ آتی ہے نہ نیند۔ جو کچھ آسمانوں اور زمین میں ہے، اسی کا ہے۔ کون ہے جو اس کی اجازت کے بغیر اس کے حضور شفاعت کر سکے؟ جو کچھ ان کے سامنے ہے اور جو پیچھے ہے، وہ سب جانتا ہے۔ اور وہ اس کے علم میں سے کچھ نہیں پا سکتے مگر جتنا وہ چاہے۔ اس کی کرسی آسمانوں اور زمین پر چھائی ہوئی ہے، اور ان کی حفاظت اسے نہیں تھکاتی۔ وہ بلند و برتر اور عظیم ہے۔',
+  hi:'अल्लाह, उसके सिवा कोई माबूद नहीं, वो ज़िंदा है, सबको क़ायम रखने वाला है। न उसे ऊँघ आती है, न नींद। जो कुछ आसमानों और ज़मीन में है, उसी का है। कौन है जो उसकी इजाज़त के बग़ैर उसके हुज़ूर शफ़ाअत कर सके? जो कुछ उनके सामने है और जो पीछे है, वो सब जानता है। और वो उसके इल्म में से कुछ नहीं पा सकते, मगर जितना वो चाहे। उसकी कुर्सी आसमानों और ज़मीन पर छाई हुई है, और उनकी हिफ़ाज़त उसे नहीं थकाती। वो बुलंद ओ बरतर और अज़ीम है।'},
+ ak2:{q:'002256',ar:'لَا إِكْرَاهَ فِي الدِّينِ قَدْ تَبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ فَمَنْ يَكْفُرْ بِالطَّاغُوتِ وَيُؤْمِنْ بِاللهِ فَقَدِ اسْتَمْسَكَ بِالْعُرْوَةِ الْوُثْقَىٰ لَا انْفِصَامَ لَهَا وَاللهُ سَمِيعٌ عَلِيمٌ',tr:'La ikraha fid din. Qad tabayyanar rushdu minal ghayy. Faman yakfur bit taghuti wa yu’min billahi faqadis tamsaka bil ‘urwatil wuthqa lan fisama laha. Wallahu sami‘un ‘alim',
+  en:'There is no compulsion in religion. Right guidance has become clear from error. Whoever rejects false gods and believes in Allah has taken hold of the firmest handle, which never breaks. Allah hears all and knows all.',
+  ur:'دین میں کوئی زبردستی نہیں۔ ہدایت گمراہی سے واضح ہو چکی ہے۔ پس جو طاغوت کا انکار کرے اور اللہ پر ایمان لائے، اس نے وہ مضبوط سہارا تھام لیا جو کبھی ٹوٹنے والا نہیں۔ اور اللہ سب کچھ سننے والا، جاننے والا ہے۔',
+  hi:'दीन में कोई ज़बरदस्ती नहीं। हिदायत गुमराही से वाज़ेह हो चुकी है। पस जो ताग़ूत का इनकार करे और अल्लाह पर ईमान लाए, उसने वो मज़बूत सहारा थाम लिया जो कभी टूटने वाला नहीं। और अल्लाह सब कुछ सुनने वाला, जानने वाला है।'},
+ ak3:{q:'002257',ar:'اللهُ وَلِيُّ الَّذِينَ آمَنُوا يُخْرِجُهُمْ مِنَ الظُّلُمَاتِ إِلَى النُّورِ وَالَّذِينَ كَفَرُوا أَوْلِيَاؤُهُمُ الطَّاغُوتُ يُخْرِجُونَهُمْ مِنَ النُّورِ إِلَى الظُّلُمَاتِ أُولٰئِكَ أَصْحَابُ النَّارِ هُمْ فِيهَا خَالِدُونَ',tr:'Allahu waliyyul ladhina amanu yukhrijuhum minaz zulumati ilan nur. Walladhina kafaru awliya’uhumut taghutu yukhrijunahum minan nuri ilaz zulumat. Ula’ika ashabun nari hum fiha khalidun',
+  en:'Allah is the guardian of those who believe: He brings them out of the darkness into the light. As for those who disbelieve, their guardians are false gods, who bring them out of the light into the darkness. Those are the people of the Fire, and they will remain in it.',
+  ur:'اللہ ایمان والوں کا سرپرست ہے، وہ انہیں تاریکیوں سے نکال کر نور کی طرف لاتا ہے۔ اور جنہوں نے کفر کیا، ان کے سرپرست طاغوت ہیں، جو انہیں نور سے نکال کر تاریکیوں کی طرف لے جاتے ہیں۔ وہی آگ والے ہیں، وہ اس میں ہمیشہ رہیں گے۔',
+  hi:'अल्लाह ईमान वालों का सरपरस्त है, वो उन्हें तारीकियों से निकालकर नूर की तरफ़ लाता है। और जिन्होंने कुफ़्र किया, उनके सरपरस्त ताग़ूत हैं, जो उन्हें नूर से निकालकर तारीकियों की तरफ़ ले जाते हैं। वही आग वाले हैं, वो उसमें हमेशा रहेंगे।'},
+ hadiya:{named:true,ar:'اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَابْعَثْ ثَوَابَهَا إِلَىٰ قَبْرِ',say:'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَابْعَثْ ثَوَابَهَا إِلَى قَبْرِ',tr:'Allahumma salli ala Muhammadin wa ali Muhammadin wab‘ath thawabaha ila qabri …',en:'O Allah, bless Muhammad and the family of Muhammad, and send the reward of this namaz to the grave of …',sayEn:'O Allah, bless Muhammad and the family of Muhammad, and send the reward of this namaz to the grave of this person.',ur:'اے اللہ! محمدؐ اور آلِ محمدؐ پر رحمت نازل فرما، اور اس نماز کا ثواب … کی قبر تک پہنچا دے۔',hi:'ऐ अल्लाह! मोहम्मद और आले मोहम्मद पर रहमत नाज़िल फ़रमा, और इस नमाज़ का सवाब इस मरहूम की क़ब्र तक पहुँचा दे।'},
  qunutA:{q:'002201',dua:true,ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',tr:'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar',en:'Our Lord, give us good in this world and good in the next, and save us from the punishment of the Fire.',ur:'اے ہمارے رب! ہمیں دنیا میں بھی بھلائی دے اور آخرت میں بھی، اور ہمیں آگ کے عذاب سے بچا۔',hi:'ऐ हमारे रब! हमें दुनिया में भी भलाई दे, और आख़िरत में भी, और हमें आग के अज़ाब से बचा।',clip:'ayah'},
  salawat:{ar:'اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ',say:'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدْ',tr:'Allahumma salli ala Muhammadin wa ali Muhammad',en:'O Allah, bless Muhammad and the family of Muhammad.',ur:'اے اللہ! محمدؐ اور آلِ محمدؐ پر رحمت نازل فرما۔',hi:'ऐ अल्लाह! मोहम्मद और आले मोहम्मद पर रहमत नाज़िल फ़रमा।'},
  ruku:{ar:'سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ',say:'سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهْ',tr:'Subhana Rabbiyal Azimi wa bihamdih',en:'Glory be to my Lord, the Magnificent, and I praise Him.',ur:'پاک ہے میرا عظیم رب، اور میں اس کی حمد کرتا ہوں۔',hi:'पाक है मेरा अज़ीम रब, और मैं उसकी हम्द करता हूँ।',hif:'पाक है मेरा अज़ीम रब, और मैं उसकी हम्द करती हूँ।',urf:'پاک ہے میرا عظیم رب، اور میں اس کی حمد کرتی ہوں۔'},
@@ -152,7 +165,23 @@ export const EXPLAIN = {
   en:'In this namaz, after al-Fatiha, recite Surah az-Zilzal fifteen times in each rakat, with Bismillah each time. Remain standing and still, and keep count.',
   ur:'اس نماز کی ہر رکعت میں سورۂ حمد کے بعد سورۂ زلزال پندرہ مرتبہ پڑھیں، ہر بار بسم اللہ کے ساتھ۔ سکون سے کھڑے رہیں اور گنتی کا خیال رکھیں۔',
   hi:'इस नमाज़ की हर रकत में सूरा ए हम्द के बाद सूरा ए ज़िलज़ाल पंद्रह मर्तबा पढ़ें, हर बार बिस्मिल्लाह के साथ। सुकून से खड़े रहें, और गिनती का ख़याल रखें।'},
+ kursi:{s:'mustahab',t:['Ayat al-Kursi','آیت الکرسی'],a:'آيَةُ الْكُرْسِيّ',
+  en:'In the first rakat of this namaz, after al-Fatiha, recite Ayat al-Kursi once. As an obligatory precaution, recite all three verses, up to the words hum fiha khalidun.',
+  ur:'اس نماز کی پہلی رکعت میں سورۂ حمد کے بعد ایک مرتبہ آیت الکرسی پڑھیں۔ احتیاطِ واجب یہ ہے کہ تینوں آیتیں، ھم فیھا خالدون تک پڑھی جائیں۔',
+  hi:'इस नमाज़ की पहली रकत में सूरा ए हम्द के बाद एक मर्तबा आयतुल कुर्सी पढ़ें। एहतियाते वाजिब ये है कि तीनों आयतें, हुम फ़ीहा ख़ालिदून तक पढ़ी जाएँ।'},
+ qadr10:{s:'mustahab',t:['Surah al-Qadr, 10 times','سورۂ قدر، دس مرتبہ'],a:'سُورَةُ الْقَدْر',
+  en:'In the second rakat, after al-Fatiha, recite Surah al-Qadr ten times, with Bismillah each time. Keep count carefully.',
+  ur:'دوسری رکعت میں سورۂ حمد کے بعد سورۂ قدر دس مرتبہ پڑھیں، ہر بار بسم اللہ کے ساتھ۔ گنتی کا خاص خیال رکھیں۔',
+  hi:'दूसरी रकत में सूरा ए हम्द के बाद सूरा ए क़द्र दस मर्तबा पढ़ें, हर बार बिस्मिल्लाह के साथ। गिनती का ख़ास ख़याल रखें।'},
+ hadiya:{s:'mustahab',t:['Sending the reward','ثواب پہنچانا'],a:'إِهْدَاءُ الثَّوَاب',
+  en:'After salam, say this dua, and at the end say the name of the person who has died. With it, the reward of this namaz is sent to their grave.',
+  ur:'سلام کے بعد یہ دعا پڑھیں، اور آخر میں مرحوم یا مرحومہ کا نام لیں۔ اس کے ذریعے اس نماز کا ثواب ان کی قبر تک پہنچتا ہے۔',
+  hi:'सलाम के बाद ये दुआ पढ़ें, और आख़िर में मरहूम या मरहूमा का नाम लें। इसके ज़रिए इस नमाज़ का सवाब उनकी क़ब्र तक पहुँचता है।'},
  // --- Pray with me
+ 'about-wahshat':{s:'mustahab',t:['Namaz-e-Wahshat','نمازِ وحشت'],a:'صَلَاةُ الْوَحْشَة',
+  en:'Namaz-e-Wahshat is a gift for someone who has died, on their first night in the grave. It is a mustahab namaz of two rakats. It may be prayed at any time on the night of the burial, and it is better after Isha. In the first rakat, after al-Fatiha, recite Ayat al-Kursi once. In the second, after al-Fatiha, recite Surah al-Qadr ten times. After salam, send its reward to their grave. If the burial is delayed, wait until the first night after the burial.',
+  ur:'نمازِ وحشت مرحوم کے لیے ایک تحفہ ہے، ان کی قبر کی پہلی رات میں۔ یہ دو رکعت مستحب نماز ہے۔ دفن کی رات کسی بھی وقت پڑھی جا سکتی ہے، اور نمازِ عشاء کے بعد بہتر ہے۔ پہلی رکعت میں سورۂ حمد کے بعد ایک مرتبہ آیت الکرسی پڑھیں۔ دوسری رکعت میں سورۂ حمد کے بعد دس مرتبہ سورۂ قدر پڑھیں۔ سلام کے بعد اس کا ثواب ان کی قبر کو ہدیہ کریں۔ اگر دفن میں تاخیر ہو تو یہ نماز دفن کی پہلی رات تک مؤخر کریں۔',
+  hi:'नमाज़े वहशत मरहूम के लिए एक तोहफ़ा है, उनकी क़ब्र की पहली रात में। ये दो रकत मुस्तहब नमाज़ है। दफ़्न की रात किसी भी वक़्त पढ़ी जा सकती है, और नमाज़े इशा के बाद बेहतर है। पहली रकत में सूरा ए हम्द के बाद एक मर्तबा आयतुल कुर्सी पढ़ें। दूसरी रकत में सूरा ए हम्द के बाद दस मर्तबा सूरा ए क़द्र पढ़ें। सलाम के बाद इसका सवाब उनकी क़ब्र को हदिया करें। अगर दफ़्न में ताख़ीर हो, तो ये नमाज़ दफ़्न की पहली रात तक मुअख़्ख़र करें।'},
  'about-fishar':{s:'mustahab',t:['Namaz-e-Fishar-e-Qabr','نمازِ فشارِ قبر'],a:'صَلَاةُ لَيْلَةِ الْجُمُعَة',
   en:'Namaz-e-Fishar-e-Qabr is a mustahab namaz of two rakats, prayed on Shab-e-Jumu‘ah, the night between Thursday and Friday. In each rakat, after Surah al-Fatiha, recite Surah az-Zilzal fifteen times. The rest is like the namaz of Fajr. Shaykh Abbas Qummi relates from the Holy Prophet, peace be upon him and his family, that whoever prays it is kept safe from the punishment of the grave, and from the terrors of the Day of Judgement.',
   ur:'نمازِ فشارِ قبر دو رکعت مستحب نماز ہے، جو شبِ جمعہ، یعنی جمعرات اور جمعہ کی درمیانی رات میں پڑھی جاتی ہے۔ ہر رکعت میں سورۂ حمد کے بعد سورۂ زلزال پندرہ مرتبہ پڑھیں۔ باقی نماز، نمازِ فجر کی طرح ہے۔ شیخ عباس قمیؒ نے رسولِ خدا صلی اللہ علیہ وآلہ وسلم سے نقل کیا ہے کہ جو یہ نماز پڑھے، وہ عذابِ قبر اور قیامت کے خوف سے محفوظ رہے گا۔',
@@ -210,7 +239,8 @@ export const GUIDE = [['niyyah',1],['qiyam',1],['takbir',1],['ruku',1],['sajdah'
 export const PRAYERS = {
  fajr:{n:2,t:['Fajr','فجر'],loud:true}, zuhr:{n:4,t:['Zuhr','ظہر']}, asr:{n:4,t:['Asr','عصر']},
  maghrib:{n:3,t:['Maghrib','مغرب'],loud:true}, isha:{n:4,t:['Isha','عشاء'],loud:true},
- fishar:{n:2,t:['Namaz-e-Fishar-e-Qabr','نمازِ فشارِ قبر'],nafl:true,surah:'zilzal',rounds:15}
+ fishar:{n:2,t:['Namaz-e-Fishar-e-Qabr','نمازِ فشارِ قبر'],nafl:true,plan:[['zilzal15','zilzal',15],['zilzal15','zilzal',15]]},
+ wahshat:{n:2,t:['Namaz-e-Wahshat','نمازِ وحشت'],nafl:true,plan:[['kursi','kursi'],['qadr10','qadr',10]],gift:true}
 }
 const HAMD=['h1','h2','h3','h4','h5','h6','h7']
 export const SURAHS = {
@@ -219,6 +249,9 @@ export const SURAHS = {
  nasr:{n:110,t:['an-Nasr','سورۂ نصر'],a:'سُورَةُ النَّصْر',l:['n1','n2','n3']}, falaq:{n:113,t:['al-Falaq','سورۂ فلق'],a:'سُورَةُ الْفَلَق',l:['f1','f2','f3','f4','f5']}, nas:{n:114,t:['an-Nas','سورۂ ناس'],a:'سُورَةُ النَّاس',l:['u1','u2','u3','u4','u5','u6']}
 }
 SURAHS.zilzal={n:99,t:['az-Zilzal','سورۂ زلزال'],a:'سُورَةُ الزَّلْزَلَة',l:['zl1','zl2','zl3','zl4','zl5','zl6','zl7','zl8']}
+SURAHS.kursi={n:2,t:['Ayat al-Kursi','آیت الکرسی'],a:'آيَةُ الْكُرْسِيّ',verses:true,from:255,l:['ak1','ak2','ak3']}
+// a daily namaz needs a whole surah, so Ayat al-Kursi is not offered there
+export const WHOLE=Object.entries(SURAHS).filter(([,v])=>!v.verses).map(([k,v])=>[k,v.t])
 export const FATIHA = {n:1,t:['al-Fatiha','سورۂ حمد'],a:'سُورَةُ الْفَاتِحَة',l:HAMD}
 // The two Iranian qaris first. Word timings exist only for the last two.
 export const QARIS = {
@@ -226,15 +259,14 @@ export const QARIS = {
  husary:{t:['al-Husary · word by word','الحصری · لفظ بہ لفظ'],u:'https://everyayah.com/data/Husary_64kbps/',w:true}, minshawi:{t:['al-Minshawi · word by word','المنشاوی · لفظ بہ لفظ'],u:'https://verses.quran.com/Minshawi/Murattal/mp3/',w:true}
 }
 export function buildSteps(prayer, first='qadr', second='ikhlas') {
-  const { n, surah, rounds } = PRAYERS[prayer], out=[]
-  if(surah) first=second=surah
+  const { n, plan, gift } = PRAYERS[prayer], out=[]
   const add=(exp,rak,pose,lines=[],x={})=>out.push({exp,rak,pose,lines:lines.map(l=>typeof l==='string'?{id:l}:l),...x})
   for (let r=1;r<=n;r++) {
     if (r===1) { add('niyyah',1,'stand'); add('takbir',1,'takbir',['takbir'],{view:'front'}) }
     if (r<=2) {
       add('hamd',r,'stand',HAMD,{view:'front'})
-      const su=SURAHS[r===1?first:second]
-      add(rounds?'zilzal15':'surah',r,'stand',['h1',...su.l],{view:'side',name:rounds?null:su.t,rounds})
+      const [exp,key,rounds]=plan?plan[r-1]:['surah',r===1?first:second], su=SURAHS[key]
+      add(exp,r,'stand',su.verses?su.l:['h1',...su.l],{view:'side',name:plan?null:su.t,rounds,open:key})
       if (r===2) { add('tk',r,'takbir',['takbir'],{for:['before qunut','قنوت سے پہلے']}); add('qunut',r,'qunut',['qunutA','salawat'],{view:'front'}) }
     } else add('tasbihat',r,'stand',[{id:'tasbihat',times:3}],{view:'front'})
     add('tk',r,'takbir',['takbir'],{for:['before ruku','رکوع سے پہلے']})
@@ -251,6 +283,7 @@ export function buildSteps(prayer, first='qadr', second='ikhlas') {
     if (r<n) add('getup',r,'stand',['hawl'],{during:true})
   }
   add('salam',n,'sit',['s1','s2','s3'],{view:'front'})
+  if(gift) add('hadiya',n,'sit',['hadiya'],{view:'front',after:true})
   add('after',n,'sit',[1,2,3].map(()=>({id:'takbir',pose:'sitTakbir'})),{view:'front',after:true})
   add('zahra',n,'sit',['z1','z2','z3','faraj'],{after:true})
   add('shukr',n,'sajdah',[{id:'shukr',times:3}],{after:true,view:'low'})

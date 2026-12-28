@@ -29,7 +29,7 @@ export class Studio {
     const tick=()=>{ if(this.on&&this.cur&&!this.cur.mine){const b=this.boxes[this.cur.i];light(b,this.S.qari,this.lines()[this.cur.i].q,this.a.currentTime);if(this.until&&this.a.currentTime*1000>=this.until){this.a.pause();this.finish?.()}} if($('studio').open)requestAnimationFrame(tick) }; this.tick=tick
   }
   data(){return this.surah==='fatiha'?FATIHA:SURAHS[this.surah]}
-  lines(){const d=this.data();return (this.surah==='fatiha'?d.l:['h1',...d.l]).map(id=>({id,...LINES[id]}))}
+  lines(){const d=this.data();return (this.surah==='fatiha'||d.verses?d.l:['h1',...d.l]).map(id=>({id,...LINES[id]}))}
   open(surah){ if(surah)this.surah=surah; this.i=0; this.draw(); if(!this.$('studio').open)this.$('studio').showModal(); requestAnimationFrame(this.tick) }
   flags(){const b=this.$('mushaf');b.classList.toggle('nomean',!this.mean);b.classList.toggle('hidden-words',this.hide);this.$('sMean').setAttribute('aria-pressed',this.mean);this.$('sHide').setAttribute('aria-pressed',this.hide)}
   draw(){
@@ -40,8 +40,8 @@ export class Studio {
     this.radios('sRate',[['0.7',['Slow','آہستہ']],['1',['Normal','معمول']]],()=>String(this.rate),v=>{this.rate=+v;this.a.playbackRate=this.rate})
     const m=$('mushaf'); m.replaceChildren(); this.boxes=[]
     const h=document.createElement('div');h.className='cart';h.lang='ar';h.dir='rtl';h.textContent=d.a;m.append(h)
-    this.lines().forEach((L,i)=>{ const b=document.createElement('div'); b.className='verse'; const basmala=this.surah!=='fatiha'&&i===0
-      const p=words(L,basmala?0:(this.surah==='fatiha'?i+1:i)); b.append(p)
+    this.lines().forEach((L,i)=>{ const b=document.createElement('div'); b.className='verse'; const basmala=this.surah!=='fatiha'&&!d.verses&&i===0
+      const p=words(L,basmala?0:(d.from?d.from+i:this.surah==='fatiha'?i+1:i)); b.append(p)
       const tr=document.createElement('p');tr.className='tr';tr.textContent=L.tr;const me=document.createElement('p');me.className='me';me.textContent=L[this.S.lang]
       if(this.S.lang==='en')b.append(tr); b.append(me)
       p.querySelectorAll('.w').forEach((w,k)=>{w.onclick=e=>{e.stopPropagation();if(this.hide&&!w.classList.contains('show')){w.classList.add('show');return}this.word(i,k)}})
