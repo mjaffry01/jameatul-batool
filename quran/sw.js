@@ -1,9 +1,12 @@
+importScripts('../app-network.js')
 const scope=self.registration.scope;
-const current='jb-quran-page-phone-1',media='jb-quran-ayah-v1',model='jb-quran-model-v1';
+const current='jb-quran-page-app-1',media='jb-quran-ayah-v1',model='jb-quran-model-v1';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const page=await fetch(scope,{cache:'reload'});
  if(!page.ok)throw Error('Course unavailable');
- await (await caches.open(current)).put(scope,page);
+ const cache=await caches.open(current);
+ await saveResource(cache,scope,page);
+ await cache.addAll(['../app-bridge.js','../app-ui.css','../manifest.webmanifest','../icons/app-192.png','../icons/app-180.png'].map(p=>new Request(new URL(p,scope),{cache:'reload'})));
  await self.skipWaiting()
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -40,7 +43,10 @@ self.addEventListener('fetch',event=>{
  }
  const clean=url.origin+url.pathname;
  if(req.mode==='navigate'&&(clean===scope||clean===scope+'index.html')){
-  event.respondWith(stored(current,scope,req));return
+  appResource(event,current,scope);return
+ }
+ if(['../app-bridge.js','../app-ui.css','../manifest.webmanifest','../icons/app-192.png','../icons/app-180.png'].some(p=>new URL(p,scope).href===req.url)){
+  appResource(event,current,req.url);return
  }
  if(clean.startsWith(scope+'speech/')&&clean.endsWith('.bin')){
   event.respondWith(stored(model,req.url,req))

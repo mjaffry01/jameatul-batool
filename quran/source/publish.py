@@ -42,6 +42,17 @@ h=h.replace("if(location.hash==='#makharij'&&initialPhase===1)","if(location.has
 h=h.replace("if(location.hash==='#makharij')openGuide(state.at[0])","if(location.hash==='#makharij')openGuide(state.at[0]);else if(location.hash==='#tajweed')openPhase(4)")
 h=h.replace('<audio id="audio"', '<audio crossorigin="anonymous" id="audio"')
 assert 'data-speech="speech/"' in h and h.count('https://everyayah.com/data/Husary_64kbps/')>=55
+h=h.replace('<meta charset="utf-8">',"""<meta charset="utf-8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/app-180.png">
+<link rel="icon" type="image/png" href="../icons/app-192.png">
+<meta name="apple-mobile-web-app-title" content="Jameatul Batool">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="stylesheet" href="../app-ui.css">
+<script src="../app-bridge.js" defer></script>
+""",1)
 (out/'index.html').write_text(h,'utf8')
 version=hashlib.sha256(h.encode()).hexdigest()[:14]
 (out/'sw.js').write_text((src/'sw.js').read_text('utf8').replace('%%VERSION%%',version),'utf8')

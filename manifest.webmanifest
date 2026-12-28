@@ -1,0 +1,23 @@
+{
+  "name": "Jameatul Batool",
+  "short_name": "Jameatul Batool",
+  "description": "Learn Qur’an reading and Tajweed, explore Islamic studies and find prayer times, Qibla and the Hijri calendar.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#103d33",
+  "background_color": "#f8f6ef",
+  "lang": "en",
+  "categories": ["education", "books", "lifestyle"],
+  "icons": [
+    {"src":"icons/app-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/app-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts": [
+    {"name":"Read the Qur’an","url":"./quran/"},
+    {"name":"Learn Tajweed","url":"./tajweed/"},
+    {"name":"Prayer times and Qibla","url":"./#prayer"}
+  ]
+}

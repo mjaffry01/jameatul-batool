@@ -1,0 +1,43 @@
+importScripts('./app-network.js')
+const root = self.registration.scope
+const shell = 'jb-main-shell-v1'
+const book = 'books/living-islam/'
+const local = path => new URL(path,root).href
+const files = [
+  '', 'DenyatClass_of_Hydrabad.html','Twelve_Imams.html','Marifat_e_Khuda.html',
+  'manifest.webmanifest','icons/app-192.png','icons/app-512.png','icons/app-180.png','icons/maskable-512.png',
+  'app-bridge.js','app-ui.css','offline.html','directory.css?v=2','directory.js?v=2',
+  'prayer.css?v=2','prayer.js?v=2','sharing.css','sharing.js','navigation.css?v=2','navigation.js?v=2',
+  book,book+'reader.css?v=5',book+'reader.js?v=3',book+'feature.css?v=4',
+  book+'selections.css?v=2',book+'selections.js'
+].map(local)
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache = await caches.open(shell)
+  await cache.addAll(files.map(url=>new Request(url,{cache:'reload'})))
+  await self.skipWaiting()
+})()))
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  for (const name of await caches.keys()) {
+    if (name.startsWith('jb-main-shell-') && name!==shell) await caches.delete(name)
+  }
+  await self.clients.claim()
+})()))
+self.addEventListener('fetch',event=>{
+  const req=event.request
+  if(req.method!=='GET' || !req.url.startsWith(root))return
+  const url=new URL(req.url)
+  const path=(url.origin+url.pathname).slice(root.length)
+  const course=path.startsWith('quran/') || path.startsWith('tajweed/')
+  if(course) {
+    // First-time visitors may be offline before either course has installed.
+    if(req.mode==='navigate' && /^(quran|tajweed)\/(index\.html)?$/.test(path)){
+      event.respondWith(fetch(req,{cache:'no-cache'}).catch(()=>caches.open(shell).then(c=>c.match(local('offline.html')))))
+    }
+    return
+  }
+  if(req.mode==='navigate' && (path==='' || path.endsWith('/') || path.endsWith('.html'))){
+    appResource(event,shell,local(path.replace(/index\.html$/,'')),local('offline.html'))
+  } else if(files.includes(req.url) || ['script','style'].includes(req.destination)){
+    appResource(event,shell,req.url)
+  }
+})

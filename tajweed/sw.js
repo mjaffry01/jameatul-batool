@@ -1,8 +1,9 @@
 // Only lesson assets, public audio and the shared on-device model are cached.
+importScripts('../app-network.js')
 const root=self.registration.scope;
-const version='jb-tajweed-page-v4',audio='jb-tajweed-audio-v1',model='jb-quran-model-v1';
+const version='jb-tajweed-page-v5',audio='jb-tajweed-audio-v1',model='jb-quran-model-v1';
 const shared=new URL('../quran/',root).href;
-const assets=['','app.js','hindi.js','audio.js','course.js','extra.js','practice.js','practice.css','speech-data.js','../quran/source/speech.js','../quran/source/feedback.js'].map(s=>new URL(s,root).href);
+const assets=['','../app-bridge.js','../app-ui.css','../manifest.webmanifest','../icons/app-192.png','../icons/app-180.png','app.js','hindi.js','audio.js','course.js','extra.js','practice.js','practice.css','speech-data.js','../quran/source/speech.js','../quran/source/feedback.js'].map(s=>new URL(s,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const pages=await caches.open(version);
  await pages.addAll(assets.map(url=>new Request(url,{cache:'reload'})));
@@ -38,12 +39,12 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET')return;
  const url=new URL(req.url),path=url.origin+url.pathname;
  if(req.mode==='navigate'&&(path===root||path===root+'index.html')){
-  event.respondWith(stored(version,root,req));return
+  appResource(event,version,root);return
  }
  if(path.startsWith(root+'audio/hi-')&&path.endsWith('.mp3')){
   event.respondWith(hindiTrack(req,path));return
  }
- if(assets.includes(req.url))event.respondWith(stored(version,req.url,req));
+ if(assets.includes(req.url) || (path.startsWith(root)&&['style','script'].includes(req.destination)))appResource(event,version,req.url);
  else if(path.startsWith(root+'audio/')&&path.endsWith('.mp3'))event.respondWith(stored(audio,req.url,req));
  else if(path.startsWith(shared+'speech/')&&path.endsWith('.bin'))event.respondWith(stored(model,req.url,req))
 });
