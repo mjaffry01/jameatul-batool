@@ -17,7 +17,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  for(let i=0;i<narration.length;i+=3){
   await Promise.allSettled(narration.slice(i,i+3).map(async url=>{
-   if(!await cache.match(url))await cache.add(new Request(url,{cache:'no-cache'}))
+   await saveNarration(cache,url)
   }))
  }
 })()));
@@ -29,9 +29,16 @@ async function stored(name,key,request){
  if(response.status===200&&cache)await cache.put(key,response.clone()).catch(()=>{});
  return response
 }
-// Media elements request byte ranges. Cache a whole short explanation for offline replay.
+// Keep the full download separate from the player's HTTP range requests.
+async function saveNarration(cache,url) {
+ const response=await fetch(url+'?full=1',{cache:'no-cache'})
+ if(response.status!==200)throw Error('Incomplete narration')
+ await cache.put(url,response.clone())
+ return response
+}
 async function hindiTrack(req,path) {
- const full = await stored(version,path,new Request(path));
+ const cache=await caches.open(version)
+ const full=await cache.match(path) || await saveNarration(cache,path)
  const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('Range')||'');
  if(!range || !full.ok)return full;
  const bytes=await full.arrayBuffer(),start=Number(range[1]);
