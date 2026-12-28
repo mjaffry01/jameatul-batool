@@ -6,7 +6,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/app-180.png"><link rel="icon" type="image/png" href="../icons/app-192.png">
 <meta name="apple-mobile-web-app-title" content="Jameatul Batool"><meta name="theme-color" content="#103d33">
 <link rel="stylesheet" href="../app-ui.css"><script src="../app-bridge.js" defer></script>
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head><body>
 <header><a class="back" href="../"><span aria-hidden="true">‹</span> <span data-t="back"></span></a>
  <div class="ttl"><h1 data-t="title"></h1><p data-t="sub"></p></div>
@@ -16,7 +16,7 @@
  <section class="left">
   <div id="stagebox"><canvas id="stage" role="img" aria-label="3D figure performing namaz"></canvas>
    <div class="cam" role="group" data-l="view"><button id="vl" data-l="left">↺</button><button id="vr" data-l="right">↻</button><button id="vi" data-l="zin">+</button><button id="vo" data-l="zout">−</button></div>
-   <div class="over"><div id="arkan" role="group" data-l="arkan"></div><p id="cap"></p></div><p id="seven" data-t="seven" hidden></p><p id="turn" data-t="yourTurn" hidden></p><div id="countdown" hidden><span data-t="starts"></span><b></b></div><div id="duaBox" hidden><b id="duaLeft"></b><button id="duaMore" data-t="more"></button><button id="duaDone" data-t="finish"></button></div><p id="toast" role="status" hidden></p></div>
+   <div class="over"><div id="arkan" role="group" data-l="arkan"></div><p id="cap"></p></div><p id="seven" data-t="seven" hidden></p><p id="turn" data-t="yourTurn" hidden></p><div id="countdown" hidden><span data-t="starts"></span><b></b></div><div id="readBox" hidden><button id="readSkip" data-t="skipDua"></button></div><div id="duaBox" hidden><b id="duaLeft"></b><button id="duaMore" data-t="more"></button><button id="duaDone" data-t="finish"></button></div><p id="toast" role="status" hidden></p></div>
   <div class="transport">
    <div class="tl"><div id="bar"></div><span id="time" role="timer" aria-live="off"></span></div>
    <div class="rates"><div class="spd" data-rate="speed"></div><div class="spd" data-rate="recite"></div></div>
@@ -32,6 +32,7 @@
    <div class="opt wide"><span data-t="mode"></span><div class="sg" id="pMode" role="group" data-l="mode"></div></div>
    <div class="opt wide"><span data-t="view"></span><div class="sg" id="pView" role="group" data-l="view"></div></div>
   </div>
+  <button id="openAfter" data-t="afterBtn"></button>
   <div id="scroll" tabindex="0">
    <div class="hd"><p class="wh"><span id="where"></span><span id="status" class="tag"></span></p><h2 id="name"></h2><p id="arname" class="ar" lang="ar" dir="rtl"></p></div>
    <p id="explain" data-line="x"></p><div id="lines"></div>
@@ -47,6 +48,7 @@
   <div class="tg"><button id="sMean" data-t="meaning"></button><button id="sHide" data-t="hide"></button></div></aside>
   <div class="mu"><p id="sHint"></p><div id="mushaf" tabindex="0"></div><p id="sToast" role="status" hidden></p>
   <div class="sctl"><button id="sPrev" data-l="prev"><i class="ic p"></i></button><button id="sPlay" data-on="false"><i class="ic"></i></button><button id="sNext" data-l="next"><i class="ic n"></i></button><button id="sRec" class="txt" data-t="rec"></button><button id="sMine" class="txt" data-t="mine" disabled></button><a class="txt" href="../quran/" data-t="check"></a></div></div></div></dialog>
+<dialog id="afterDlg"><div class="gh"><h2 data-t="after"></h2><button id="closeAfter" data-l="close">×</button></div><div class="wd"><p class="aq" data-t="afterQ"></p><div class="afterBox" id="afterList"></div><div class="wgo"><button id="afterGo"></button></div></div></dialog>
 <dialog id="withDlg"><div class="gh"><h2 data-t="with"></h2><button id="closeWith" data-l="close">×</button></div><div class="wd">
  <h3 data-t="choose"></h3><div class="sg big" id="wPrayer" role="group" data-l="prayer"></div>
  <div id="partBox" hidden><div class="full"><span data-t="parts"></span><div class="sg big" id="wPart" role="group" data-l="parts"></div></div><div class="full"><span data-t="witrQ"></span><div class="sg big" id="wWitr" role="group" data-l="witrQ"></div></div></div>
@@ -56,6 +58,7 @@
  <div class="two"><div><span data-t="person"></span><div class="sg" id="wPerson" role="group" data-l="person"></div></div><div><span data-t="voice"></span><div class="sg" id="wVoice" role="group" data-l="voice"></div></div>
  <div><span data-t="pace"></span><div class="sg" id="wPace" role="group" data-l="pace"></div></div><div><span data-t="dhikrs"></span><div class="sg" id="wDhikr" role="group" data-l="dhikrs"></div></div></div>
  <div class="rates"><div class="spd" data-rate="speed"></div><div class="spd" data-rate="recite"></div></div>
+ <h3 data-t="after"></h3><p class="aq" data-t="afterQ"></p><div class="afterBox" id="wAfter"></div>
  <p class="wn" data-t="withNote"></p><div class="wgo"><button id="goExplain" data-t="explainGo"></button><button id="goPray" data-t="prayGo"></button></div></div></dialog>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body></html>

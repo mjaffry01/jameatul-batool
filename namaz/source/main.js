@@ -1,6 +1,8 @@
 import { LINES, EXPLAIN, GUIDE, PRAYERS, SURAHS, WHOLE, QARIS, buildSteps } from './content.js'
 import { Studio, words, light, unlight, qariFor, quranUrl, startAt as offset, setRate } from './studio.js'
-import { Clock, COUNT, DUA, readTime } from './clock.js'
+import { TIMES } from './times.js'
+import { DUAS, FOR, LONG, lineOf } from './duas.js'
+import { Clock, COUNT, DUA, GAP, readTime } from './clock.js'
 import { Stage } from './stage.js'
 import { route } from './poses.js'
 const $=id=>document.getElementById(id), KEY='jameatul-batool-language'
@@ -12,7 +14,8 @@ const UI={
  back:['Jameatul Batool','جامعۃ البتول'], title:['Learn Namaz','نماز سیکھیے'], sub:['Shia (Jafari) namaz, step by step','شیعہ (جعفری) نماز، قدم بہ قدم'],
  prayer:['Namaz','نماز'], person:['Figure','نمازی'], man:['Man','مرد'], woman:['Woman','عورت'], voice:['Voice','آواز'], male:['Male','مردانہ'], female:['Female','زنانہ'],
  mode:['Sound','انداز'], learn:['Learn: explained','سیکھیں: وضاحت کے ساتھ'], pray:['Arabic only','صرف عربی'], silent:['Silent','خاموش'],
- play:['Play','چلائیں'], pause:['Pause','روکیں'], prev:['Previous step','پچھلا'], next:['Next step','اگلا'], again:['Repeat this step','دوبارہ'], speed:['Namaz speed','نماز کی رفتار'], recite:['Surah speed','سورہ کی رفتار'], remain:['left','باقی'], about:['about','تقریباً'], min:['min','منٹ'], more:['1 more minute','ایک منٹ اور'], finish:['I have finished','میں نے دعا کر لی'], speedReset:['Back to normal speed','معمول کی رفتار'],
+ play:['Play','چلائیں'], pause:['Pause','روکیں'], prev:['Previous step','پچھلا'], next:['Next step','اگلا'], again:['Repeat this step','دوبارہ'], speed:['Namaz speed','نماز کی رفتار'], recite:['Surah speed','سورہ کی رفتار'], remain:['left','باقی'], about:['about','تقریباً'], min:['min','منٹ'], more:['1 more minute','ایک منٹ اور'], after:['After the namaz','نماز کے بعد'], afterQ:['What would you like to read? Choose up to 3.','آپ کیا پڑھنا چاہیں گے؟ زیادہ سے زیادہ ۳ چنیں۔'], afterBtn:['Duas after namaz','نماز کے بعد کی دعائیں'], begin:['Begin','شروع کریں'], noDua:['Continue without','اس کے بغیر آگے بڑھیں'], skipDua:['Skip this one','اسے چھوڑیں'], thu:['Suggested today, Thursday','آج جمعرات ہے، تجویز کردہ'], thuN:['Suggested tonight, the night before Friday','آج شبِ جمعہ ہے، تجویز کردہ'], kVoice:['Voice for Hadith al-Kisa','حدیثِ کساء کی آواز'], arabic:['Arabic','عربی'], english:['English','انگریزی'], urdu:['Urdu','اردو'], qariV:['recited by the qari you chose','آپ کے چنے ہوئے قاری کی تلاوت'],
+ finish:['I have finished','میں نے دعا کر لی'], speedReset:['Back to normal speed','معمول کی رفتار'],
  rakat:['Rakat','رکعت'], rukn:['Rukn','رکن'], wajib:['Wajib','واجب'], precaution:['Wajib by precaution','احتیاطِ واجب'], mustahab:['Mustahab','مستحب'], done:['After namaz','نماز کے بعد'],
  guide:['Arkan and wajibat','ارکان اور واجبات'], steps:['All steps','تمام مراحل'], close:['Close','بند کریں'], arkan:['The five arkan','پانچ ارکان'], others:['The other wajibat','باقی واجبات'], listen:['Listen','سنیں'], show:['Show me','دکھائیں'],
  view:['View','زاویہ'], auto:['Auto','خودکار'], side:['Side','پہلو'], front:['Front','سامنے'], rear:['Behind','پیچھے'], left:['Turn left','بائیں گھمائیں'], right:['Turn right','دائیں گھمائیں'], zin:['Zoom in','قریب'], zout:['Zoom out','دور'],
@@ -32,10 +35,13 @@ const UI={
  seven:['1 forehead · 2, 3 palms · 4, 5 knees · 6, 7 big toes','۱ پیشانی · ۲، ۳ ہتھیلیاں · ۴، ۵ گھٹنے · ۶، ۷ انگوٹھے']
 }
 const t=k=>UI[k][li()]
-const W={on:false,part:['all','sw','w'].includes(store.get('namaz-part'))?store.get('namaz-part'):'all',witr:store.get('namaz-witr')||'full',phase:'',pace:store.get('namaz-pace')||'together',dhikr:store.get('namaz-dhikr')||'1'}
+const W={on:false,part:['all','sw','w'].includes(store.get('namaz-part'))?store.get('namaz-part'):'all',witr:store.get('namaz-witr')||'full',phase:'',pace:store.get('namaz-pace')||'together',dhikr:store.get('namaz-dhikr')||'1',kisa:['en','ur'].includes(store.get('namaz-kisa'))?store.get('namaz-kisa'):'ar'}
+const ready=k=>!!DUAS[k].quran||TIMES['ar/m']['d-'+k+'-0']&&!!TIMES['ar/m']['d-'+k+'-'+(DUAS[k].l.length-1)]||DUAS[k].l.length<6   // recorded in full
+const chosen=()=>(store.get('namaz-after-'+S.prayer)||'').split(',').filter(k=>DUAS[k]&&ready(k)).slice(0,3)
 let stage=null; try{stage=new Stage($('stage'))}catch(e){console.error(e)}
 let steps=[], run=0, from=['stand'], u=1, dur=1, marks=0, poseNow='stand', guideAudio=null
 const clock=new Clock(S,W,store,()=>retime())
+let retimeOff=false
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 
 // ---------- audio
@@ -47,20 +53,22 @@ const clipUrl=(kind,id)=>{const l=LINES[id]
 let ctx=null; function bell(){ if(!ctx)return; const n=ctx.currentTime; [[528,.16],[1056,.05],[1587,.022]].forEach(([f,g])=>{const o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=f;o.connect(a);a.connect(ctx.destination);a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(g,n+.02);a.gain.exponentialRampToValueAtTime(.0001,n+1.7);o.start(n);o.stop(n+1.8)}) }
 const rateOf=k=>clock.rate(k)
 // Loading a recording takes a moment. That lost time is taken back from the pauses, but never from a movement: the body is still before the dhikr begins.
-let lag=0
+let lag=0, skipWait=false
 const wait=(ms,my,kind='w')=>new Promise(r=>{
   clock.kind=kind; let left=ms, last=performance.now()
   if(kind==='w'){ const still=u<1?(1-u)*dur+120:0, cut=Math.max(0,Math.min(lag*rateOf('w'),(left-still)*.75)); left-=cut; lag-=cut/rateOf('w') }
-  const f=()=>{ if(my!==run)return r(); const n=performance.now(); if(S.playing)left-=(n-last)*rateOf(kind); last=n
+  const f=()=>{ if(my!==run||skipWait)return r(); const n=performance.now(); if(S.playing)left-=(n-last)*rateOf(kind); last=n
     if(left>0)setTimeout(f,Math.min(40,left/rateOf(kind)+1)); else { if(kind!=='r')lag+=-left/rateOf(kind); r() } }; f() })
 let sounding=false, voiceKind='t'
 for(const e of ['loadedmetadata','playing'])player.addEventListener(e,()=>{setRate(player,rateOf(voiceKind));if(voiceKind==='q')clock.learn(player.src,player.duration)})
+let finishSound=null, reading=null
 function sound(url,my,fallback,from=0,kind='t'){
   if(S.mode==='silent')return wait(fallback,my,kind)
   clock.kind=voiceKind=kind; sounding=true
   return new Promise(res=>{
     let done=false, spent=0, at=performance.now()
-    const end=()=>{if(done)return;done=true;sounding=false; spent+=Math.min(1000,performance.now()-at); if(my===run&&player.ended&&player.duration)lag=Math.min(6000,lag+Math.max(0,spent-(player.duration-from)*1000/rateOf(kind)));player.onended=player.onerror=null;clearInterval(guard);res()}
+    const end=()=>{if(done)return;done=true;sounding=false; spent+=Math.min(1000,performance.now()-at); if(my===run&&player.ended&&player.duration){lag=Math.min(9000,lag+Math.max(0,spent-(player.duration-from)*1000/rateOf(kind)));clock.late=lag>900}player.onended=player.onerror=null;clearInterval(guard);res()}
+    finishSound=end
     const fail=()=>{if(done)return;if(my===run)toast(t('noaudio'));done=true;sounding=false;clearInterval(guard);wait(fallback,my,kind).then(res)}
     let quiet=0; const guard=setInterval(()=>{const n=performance.now();if(S.playing)spent+=n-at;at=n;if(my!==run)return end();if(S.playing&&player.readyState<2&&(quiet+=300)>9000)fail()},300)
     player.onended=end; player.onerror=fail; player.src=url; if(from)player.addEventListener('loadedmetadata',()=>{player.currentTime=from},{once:true}); setRate(player,rateOf(kind)); player.preservesPitch=true
@@ -100,7 +108,7 @@ setInterval(()=>{ if(needAwake()&&!lock)keepAwake() },15000)
 function phase(p){ W.phase=p; document.body.dataset.phase=p; $('phase').textContent=t(p==='explain'?'phE':'phP'); $('skip').hidden=p!=='explain' }
 function showTalk(id){ const E=EXPLAIN[id]; caption(null,E); $('where').textContent=PRAYERS[S.prayer].t[li()]; $('status').hidden=true; $('name').textContent=E.t[li()]; $('arname').textContent=E.a; $('explain').textContent=E[S.lang]; $('lines').replaceChildren(); $('seven').hidden=true; $('scroll').scrollTop=0; mark('x') }
 async function withMe(startAt=0){
-  const my=++run, ok=()=>my===run; lag=0; if(!player.src.startsWith('blob:'))player.pause()
+  const my=++run, ok=()=>my===run; lag=0; clock.late=false; if(!player.src.startsWith('blob:'))player.pause()
   if(W.phase==='explain'){
     if(!startAt){ moveTo('stand'); stage?.suggest('front')
       for(const id of ['prep','about-'+S.prayer]){ clock.enter('x'+id); showTalk(id); await sound(clipUrl('x',id),my,readTime(EXPLAIN[id][S.lang])); if(!ok())return; await wait(700,my); if(!ok())return } }
@@ -138,6 +146,7 @@ async function withMe(startAt=0){
     if(poseNow!==s.pose&&s.pose==='sit') await wait(moveTo('sit')*.8,my)
     await wait(s.exp==='takbir'||s.exp==='tk'?300:s.exp==='qiyam'?1200:1300,my); if(!ok())return
   }
+  await readings(my); if(!ok())return
   await ownDua(my); if(!ok())return
   clock.enter('end'); await wait(moveTo('sit'),my); if(!ok())return
   showTalk('accepted'); await sound(clipUrl('x','accepted'),my,2500); if(ok()){ setPlaying(false); clock.enter('none'); await new Promise(r=>setTimeout(r,2500)); if(ok())leaveWith() }
@@ -145,6 +154,43 @@ async function withMe(startAt=0){
 // a quiet minute after the namaz for the person's own dua: no voice, and not changed by the speed sliders
 let duaLeft=0
 const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return s>=3600?`${s/3600|0}:${String((s%3600)/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`:`${s/60|0}:${String(s%60).padStart(2,'0')}`}
+// ---------- what to read after the namaz: up to three, chosen beforehand or when the namaz ends
+const today=k=>new Date().getDay()===4&&(k==='kisa'?'thu':k==='kumayl'?'thuN':'')
+function drawAfter(box){ box.replaceChildren()
+  const ids=[...FOR[S.prayer],...LONG].filter(ready); if(today('kisa'))ids.sort((a,b)=>(today(b)?1:0)-(today(a)?1:0))
+  ids.forEach(id=>{ const D=DUAS[id], on=chosen().includes(id), b=el('button','dua'); b.setAttribute('aria-pressed',on); b.dataset.v=id
+    const m=Math.max(1,Math.round(clock.readingTime(id)/60000)), tx=el('span','dt'); tx.append(el('b',null,D.t[li()]+(D.n?` · ${D.n} ${t('times')}`:'')),el('small',null,D.from[li()]+(D.quran?` · ${t('qariV')}`:'')))
+    if(today(id))tx.append(el('em',null,t(today(id)))); b.append(el('i','tick',on?String(chosen().indexOf(id)+1):''),tx,el('span','mins',`${D.min?'':t('about')+' '}${m} ${t('min')}`))
+    b.onclick=()=>{ let c=chosen(); c=c.includes(id)?c.filter(x=>x!==id):[...c.slice(-2),id]; store.set('namaz-after-'+S.prayer,c.join(',')); document.querySelectorAll('.afterBox').forEach(drawAfter); retime() }
+    box.append(b)
+    if(id==='kisa'&&on){const w=el('div','kv'),g=el('div','sg');g.id=box.id+'K';w.append(el('span',null,t('kVoice')),g);box.append(w);radios(g.id,[['ar','arabic'],['en','english'],['ur','urdu']],()=>W.kisa,v=>{W.kisa=v;store.set('namaz-kisa',v);retime()})} })
+  $('afterGo').textContent=t(chosen().length?'begin':'noDua') }
+let answer=null
+const openAfter=()=>{drawAfter($('afterList'));$('afterDlg').showModal()}
+$('afterDlg').addEventListener('close',()=>{const a=answer;answer=null;a?.()}); $('closeAfter').onclick=()=>$('afterDlg').close()
+$('openAfter').onclick=()=>{if(S.playing)setPlaying(false);openAfter()}
+$('afterGo').onclick=()=>{ const waiting=!!answer; $('afterDlg').close(); if(waiting||!chosen().length)return
+  const my=++run; over=false; started=true; setPlaying(true); (async()=>{await readings(my);if(my===run){over=true;setPlaying(false);moveTo('sit');draw();clock.enter('none')}})() }
+async function readings(my){
+  if(!chosen().length){ await wait(moveTo('sit'),my); if(my!==run)return; await new Promise(r=>{answer=r;openAfter()}); if(my!==run)return }
+  const list=chosen(); if(!list.length)return
+  clock.set(steps,W.on,W.on&&W.explain,list)
+  for(const id of list){ await read(id,my); if(my!==run)return } }
+async function read(id,my){
+  const D=DUAS[id], lang=D.voices?W.kisa:'ar', show=lang==='ar'?S.lang:lang, one=clock.reading(id), box=$('lines'); clock.pace=one.pace; clock.enter('d:'+id); retimeOff=true
+  caption(null,{s:'mustahab',t:D.t}); $('where').textContent=t('after'); $('status').hidden=true; $('name').textContent=D.t[li()]; $('arname').textContent=''; $('explain').textContent=D.from[li()]; $('seven').hidden=true; box.replaceChildren(); $('scroll').scrollTop=0
+  D.l.forEach((x,i)=>{const L=lineOf(x),d=el('div','line rd');d.dataset.line=i; const a=el('p','ar',L.ar);a.lang='ar';a.dir='rtl'; const m=el('p','me',L[show]);m.lang=show;m.dir=show==='ur'?'rtl':'ltr'; if(lang==='ar')d.append(a,m);else{d.append(m,a);d.classList.add('tr1')} d.onclick=()=>reading?.to(i); box.append(d)})
+  stage?.suggest('front'); await wait(moveTo(D.long?'sit':'sitDua'),my,'t'); if(my!==run)return
+  let i=0,n=0,jump=-1,stop=false; const wake=()=>{if(!S.playing)setPlaying(true);skipWait=true;finishSound?.()}, to=k=>{jump=Math.max(0,Math.min(D.l.length-1,k));wake()}
+  reading={to,move:d=>to(i+d),skip:()=>{stop=true;wake()}}; $('readBox').hidden=false
+  while(i<D.l.length&&!stop){ skipWait=false; const L=lineOf(D.l[i]), q=L.q&&lang==='ar', c=clock.clip(id,i,lang); mark(i,0); if(D.n>1)$('where').textContent=`${n+1} / ${D.n}`
+    await sound(q?quranUrl(L.from?'husary':S.qari,L):c.url,my,readTime(L.ar)*1.4,q&&L.from||0,q?'q':'d'); if(my!==run)return
+    if(stop)break; if(jump>=0){i=jump;jump=-1;continue}
+    await wait(GAP,my,'t'); if(my!==run)return
+    if(jump>=0){i=jump;jump=-1;continue}
+    if(++i===D.l.length&&++n<(D.n||1))i=0 }
+  reading=null; skipWait=false; $('readBox').hidden=true; retimeOff=false; mark(-1); if(!stop)await wait(700,my,'t') }
+$('readSkip').onclick=()=>reading?.skip()
 async function ownDua(my){
   clock.enter('dua'); showTalk('dua'); stage?.suggest('front'); await wait(moveTo('sitDua'),my); if(my!==run)return
   await sound(clipUrl('x','dua'),my,readTime(EXPLAIN.dua[S.lang])); if(my!==run)return; await wait(400,my); if(my!==run)return
@@ -161,15 +207,15 @@ function enterWith(explain){
   started=false; if(S.playing)S.playing=false; setPlaying(true); scrollTo(0,0) }
 const warm=[]
 function pick(k,v){S[k]=v;store.set('namaz-'+k,v);const i=S.i;rebuild();go(i,false)}
-function leaveWith(){ run++; W.on=false; $('duaBox').hidden=true; W.phase=''; delete document.body.dataset.phase; document.body.classList.remove('with'); warm.length=0; S.mode=W.mode||S.mode; 
+function leaveWith(){ run++; W.on=false; $('duaBox').hidden=$('readBox').hidden=true; reading=null; skipWait=false; retimeOff=false; if($('afterDlg').open)$('afterDlg').close(); W.phase=''; delete document.body.dataset.phase; document.body.classList.remove('with'); warm.length=0; S.mode=W.mode||S.mode; 
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{}); $('countdown').hidden=$('turn').hidden=true; $('status').hidden=false; if(S.playing)setPlaying(false); player.pause(); started=false; settings(); go(0,false); keepAwake() }
 // the name is kept only while this page is open
 let who=''
 const fits=()=>{for(const id of ['wS1','wS2'])$(id).parentNode.hidden=!!PRAYERS[S.prayer].plan;$('nameBox').hidden=!PRAYERS[S.prayer].gift;$('partBox').hidden=!PRAYERS[S.prayer].parts}
 function drawWith(){
-  fits()
+  fits(); drawAfter($('wAfter'))
   $('wName').value=who; $('wName').oninput=e=>{who=e.target.value.trim().slice(0,80);draw()}
-  radios('wPrayer',Object.entries(PRAYERS).map(([k,v])=>[k,v.t.map((x,i)=>`${x} · ${v.n} ${UI.rakat[i]}`)]),()=>S.prayer,v=>{S.prayer=v;store.set('namaz-prayer',v);stage?.setTime(v);rebuild();go(0,false);settings();fits()})
+  radios('wPrayer',Object.entries(PRAYERS).map(([k,v])=>[k,v.t.map((x,i)=>`${x} · ${v.n} ${UI.rakat[i]}`)]),()=>S.prayer,v=>{S.prayer=v;store.set('namaz-prayer',v);stage?.setTime(v);rebuild();go(0,false);settings();fits();drawAfter($('wAfter'))})
   radios('wPerson',[['man','man'],['woman','woman']],()=>S.woman?'woman':'man',v=>{setPerson(v);radios('wVoice',VOICES,()=>S.voice,setVoice)})
   radios('wVoice',VOICES,()=>S.voice,setVoice)
   radios('wPace',[['together','together'],['repeat','repeat']],()=>W.pace,v=>{W.pace=v;store.set('namaz-pace',v);retime()})
@@ -198,12 +244,12 @@ async function play(){
     mark(-1)
     if(poseNow!==s.pose&&s.pose==='sit') await wait(moveTo('sit')*.8,my)
     await wait(s.lines.length?500:1500,my); if(!ok())return
-    if(S.i>=steps.length-1){await ownDua(my);if(!ok())return;over=true;setPlaying(false);moveTo('sit');draw();clock.enter('none');return}
+    if(S.i>=steps.length-1){await readings(my);if(!ok())return;await ownDua(my);if(!ok())return;over=true;setPlaying(false);moveTo('sit');draw();clock.enter('none');return}
     S.i++; jumped=false
   }
 }
 let jumped=false, over=false
-function go(i,byUser=true){ const was=S.i; S.i=Math.max(0,Math.min(steps.length-1,i)); jumped=byUser&&!steps[S.i].first; over=false; $('duaBox').hidden=true; clock.enter(S.i)
+function go(i,byUser=true){ const was=S.i; S.i=Math.max(0,Math.min(steps.length-1,i)); jumped=byUser&&!steps[S.i].first; over=false; $('duaBox').hidden=$('readBox').hidden=true; reading=null; skipWait=false; retimeOff=false; clock.enter(S.i)
   if(W.on){ if(W.phase==='explain'){ const back=i<was; while(S.i>0&&S.i<steps.length-1&&!steps[S.i].first)S.i+=back?-1:1 } $('countdown').hidden=$('turn').hidden=true; W.at=S.i }
   if(!S.playing){ run++; player.pause(); player.removeAttribute('src'); draw(); stage?.suggest(steps[S.i].view); moveTo(steps[S.i].pose); u=stageReduced?1:u; started=false } else { play(); W.at=0 } }
 let started=false; const stageReduced=matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -215,7 +261,7 @@ function setPlaying(p){
   keepAwake()
 }
 $('play').onclick=()=>{ if(!S.playing&&over){S.i=0;over=started=false} setPlaying(!S.playing) }
-$('prev').onclick=()=>go(S.i-1); $('next').onclick=()=>go(S.i+1); $('again').onclick=()=>{go(S.i);jumped=true;if(!S.playing)setPlaying(true)}
+$('prev').onclick=()=>reading?reading.move(-1):go(S.i-1); $('next').onclick=()=>reading?reading.move(1):go(S.i+1); $('again').onclick=()=>{if(reading)return reading.to(0);go(S.i);jumped=true;if(!S.playing)setPlaying(true)}
 
 // ---------- drawing the panel
 function mark(k,n,meaning,of){ document.querySelectorAll('[data-line]').forEach(x=>{const on=x.dataset.line===String(k);x.classList.toggle('on',on);x.classList.toggle('mean',on&&!!meaning);if(on){const c=x.querySelector('.count');if(c&&n)c.textContent=n+' / '+(of||c.dataset.n);if(!c&&of>1){const m=el('p','meta');m.append(el('span','count',n+' / '+of));x.append(m)}
@@ -266,7 +312,7 @@ function rebuild(){
 const measure=()=>clock.measure(steps.flatMap(s=>s.lines.map(l=>LINES[l.id])).filter(L=>L.q).map(L=>quranUrl(S.qari,L)))
 const aboutMin=ms=>`${t('about')} ${Math.max(1,Math.round(ms/60000))} ${t('min')}`
 function retime(){ if(!steps.length)return; {const m=S.mode;if(m==='learn')S.mode='pray';clock.fit(buildSteps('zuhr',S.s1,S.s2));S.mode=m;if(!W.on&&m==='learn')clock.w=clock.a=1}
-  setRate(player,rateOf(voiceKind)); clock.set(steps,W.on,W.on&&W.explain)
+  setRate(player,rateOf(voiceKind)); if(!retimeOff)clock.set(steps,W.on,W.on&&W.explain,chosen())
   if(!W.on){const m=S.mode; if(m!=='pray')S.mode='pray'; clock.fit(buildSteps('zuhr',S.s1,S.s2)); $('goPray').textContent=`${t('prayGo')} · ${aboutMin(clock.total(steps,true,false))}`; $('goExplain').textContent=`${t('explainGo')} · ${aboutMin(clock.total(steps,true,true))}`; S.mode=m; if(m==='learn')clock.w=clock.a=1}
   showTime() }
 let shown=''
@@ -313,8 +359,8 @@ document.querySelectorAll('[data-rate]').forEach(d=>{ const k=d.dataset.rate, r=
   r.oninput=()=>{const v=+r.value;pace(k,Math.abs(v-1)<.03?1:v)}; b.onclick=()=>pace(k,1); d.append(el('span'),r,b) })
 if(stage){ stage.onManual=()=>{S.look='';document.querySelectorAll('#pView button').forEach(b=>b.setAttribute('aria-pressed','false'))}
   $('vl').onclick=()=>stage.nudge(-25,1);$('vr').onclick=()=>stage.nudge(25,1);$('vi').onclick=()=>stage.nudge(0,.84);$('vo').onclick=()=>stage.nudge(0,1.18) }
-document.addEventListener('keydown',e=>{ if($('studio').open||$('guide').open||$('withDlg').open||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select,input'))return
-  if(e.key===' '&&!e.target.matches('button,a')){e.preventDefault();$('play').click()} else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(S.i+((e.key==='ArrowRight')!==(S.lang==='ur')?1:-1))} })
+document.addEventListener('keydown',e=>{ if($('studio').open||$('guide').open||$('withDlg').open||$('afterDlg').open||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select,input'))return
+  if(e.key===' '&&!e.target.matches('button,a')){e.preventDefault();$('play').click()} else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const d=(e.key==='ArrowRight')!==(S.lang==='ur')?1:-1;reading?reading.move(d):go(S.i+d)} })
 let away=false
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){ away=S.playing; if(S.playing)setPlaying(false) }
