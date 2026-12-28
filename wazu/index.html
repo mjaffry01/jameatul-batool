@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Learn Wazu | Jameatul Batool</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Shia (Jafari) wazu in 3D, step by step: washing, masah, every dua in Arabic with Urdu and English, and the ahkam of wazu.">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/app-180.png"><link rel="icon" type="image/png" href="../icons/app-192.png">
+<meta name="apple-mobile-web-app-title" content="Jameatul Batool"><meta name="theme-color" content="#103d33">
+<link rel="stylesheet" href="../app-ui.css"><script src="../app-bridge.js" defer></script>
+<link rel="stylesheet" href="../namaz/style.css?v=17"><link rel="stylesheet" href="style.css?v=1">
+</head><body>
+<header><a class="back" href="../"><span aria-hidden="true">‹</span> <span data-t="back"></span></a>
+ <div class="ttl"><h1 data-t="title"></h1><p data-t="sub"></p></div>
+ <button id="openWith" data-t="with"></button><button id="openGuide" data-t="ahkam"></button><a class="hb" href="../namaz/" data-t="namaz"></a><button id="lang"></button></header>
+<div id="withbar"><b data-t="together"></b><button id="leave" data-t="leave"></button></div>
+<main>
+ <section class="left">
+  <div id="stagebox"><canvas id="stage" role="img" aria-label="3D figure performing wazu"></canvas>
+   <div class="cam" role="group" data-l="view"><button id="vl" data-l="left">↺</button><button id="vr" data-l="right">↻</button><button id="vi" data-l="zin">+</button><button id="vo" data-l="zout">−</button></div>
+   <div class="over"><p id="cap"></p><p id="now" hidden></p></div><p id="legend" data-t="key" hidden></p>
+   <div id="turnBox" hidden><b data-t="turn"></b><span id="turnLeft"></span><button id="more" data-t="more"></button><button id="ready" data-t="ready"></button></div>
+   <p id="toast" role="status" hidden></p></div>
+  <div class="transport"><div id="bar"></div>
+   <div class="ctl"><button id="prev" data-l="prev"><i class="ic p"></i></button><button id="play" data-on="false"><i class="ic"></i></button><button id="next" data-l="next"><i class="ic n"></i></button><button id="again" data-l="again">↻</button>
+    <div class="spd" dir="ltr"><span data-t="speed"></span><input id="rate" class="rng" type="range" min=".5" max="2" step=".05" data-l="speed"><button id="rateOut" class="out"></button></div><span id="count"></span></div></div>
+ </section>
+ <section class="panel">
+  <div class="set">
+   <div class="opt wide"><span data-t="voice"></span><div class="sg" id="pVoice" role="group" data-l="voice"></div></div>
+   <div class="opt wide"><span data-t="mode"></span><div class="sg" id="pMode" role="group" data-l="mode"></div></div>
+   <div class="opt wide"><span data-t="view"></span><div class="sg" id="pView" role="group" data-l="view"></div></div>
+  </div>
+  <div id="scroll" tabindex="0">
+   <div class="hd"><p class="wh"><span id="where"></span><span id="status" class="tag"></span></p><h2 id="name"></h2><p id="arname" class="ar" lang="ar" dir="rtl"></p></div>
+   <p id="explain" data-line="x"></p><div id="lines"></div>
+  </div>
+ </section>
+</main>
+<p class="note" data-t="note"></p>
+<dialog id="guide"><div class="gh"><h2 data-t="ahkam"></h2><button id="closeGuide" data-l="close">×</button></div><div class="fd"><input id="find" type="search"><div id="chips"></div></div><div id="guideBody"></div></dialog>
+<script src="app.js?v=1"></script>
+</body></html>
