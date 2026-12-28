@@ -40,6 +40,14 @@ export const LINES = {
  u6:{q:'114006',ar:'مِنَ الْجِنَّةِ وَالنَّاسِ',tr:'Minal jinnati wan nas',en:'from among jinn and people.',ur:'خواہ وہ جنوں میں سے ہو یا انسانوں میں سے۔',hi:'ख़्वाह वो जिन्नों में से हो, या इंसानों में से।'},
  faraj:{ar:'اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَعَجِّلْ فَرَجَهُمْ',say:'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَعَجِّلْ فَرَجَهُمْ',tr:'Allahumma salli ala Muhammadin wa ali Muhammadin wa ajjil farajahum',en:'O Allah, bless Muhammad and the family of Muhammad, and hasten their relief.',ur:'اے اللہ! محمدؐ اور آلِ محمدؐ پر رحمت نازل فرما اور ان کے ظہور میں تعجیل فرما۔',hi:'ऐ अल्लाह! मोहम्मद और आले मोहम्मद पर रहमत नाज़िल फ़रमा, और उनके ज़ुहूर में ताजील फ़रमा।'},
  shukr:{ar:'شُكْرًا لِلّٰهِ',say:'شُكْرَنْ لِلَّهْ',tr:'Shukran lillah',en:'Thanks be to Allah.',ur:'اللہ کا شکر ہے۔',hi:'अल्लाह का शुक्र है।'},
+ zl1:{q:'099001',ar:'إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا',tr:'Idha zulzilatil ardu zilzalaha',en:'When the earth is shaken with its great shaking,',ur:'جب زمین اپنے پورے زلزلے سے ہلا دی جائے گی،',hi:'जब ज़मीन अपने पूरे ज़लज़ले से हिला दी जाएगी,'},
+ zl2:{q:'099002',ar:'وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا',tr:'Wa akhrajatil ardu athqalaha',en:'and the earth brings out its burdens,',ur:'اور زمین اپنے بوجھ باہر نکال دے گی،',hi:'और ज़मीन अपने बोझ बाहर निकाल देगी,'},
+ zl3:{q:'099003',ar:'وَقَالَ الْإِنْسَانُ مَا لَهَا',tr:'Wa qalal insanu ma laha',en:'and the human being asks: What is happening to it?',ur:'اور انسان کہے گا کہ اسے کیا ہو گیا ہے؟',hi:'और इंसान कहेगा कि इसे क्या हो गया है?'},
+ zl4:{q:'099004',ar:'يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا',tr:'Yawma’idhin tuhaddithu akhbaraha',en:'On that day it will tell its news,',ur:'اس دن وہ اپنی خبریں بیان کرے گی،',hi:'उस दिन वो अपनी ख़बरें बयान करेगी,'},
+ zl5:{q:'099005',ar:'بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا',tr:'Bi anna Rabbaka awha laha',en:'because your Lord has inspired it.',ur:'کیونکہ آپ کے رب نے اسے یہی حکم دیا ہوگا۔',hi:'क्योंकि आपके रब ने उसे यही हुक्म दिया होगा।'},
+ zl6:{q:'099006',ar:'يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِيُرَوْا أَعْمَالَهُمْ',tr:'Yawma’idhin yasdurun nasu ashtatan li yuraw a‘malahum',en:'On that day people will come forward in separate groups, to be shown their deeds.',ur:'اس دن لوگ گروہ گروہ ہو کر نکلیں گے تاکہ انہیں ان کے اعمال دکھائے جائیں۔',hi:'उस दिन लोग गिरोह गिरोह होकर निकलेंगे, ताकि उन्हें उनके आमाल दिखाए जाएँ।'},
+ zl7:{q:'099007',ar:'فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ',tr:'Faman ya‘mal mithqala dharratin khayran yarah',en:'Whoever does an atom’s weight of good will see it,',ur:'پس جس نے ذرہ برابر نیکی کی ہوگی، وہ اسے دیکھ لے گا،',hi:'पस जिसने ज़र्रा बराबर नेकी की होगी, वो उसे देख लेगा,'},
+ zl8:{q:'099008',ar:'وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ',tr:'Wa man ya‘mal mithqala dharratin sharran yarah',en:'and whoever does an atom’s weight of evil will see it.',ur:'اور جس نے ذرہ برابر برائی کی ہوگی، وہ اسے دیکھ لے گا۔',hi:'और जिसने ज़र्रा बराबर बुराई की होगी, वो उसे देख लेगा।'},
  qunutA:{q:'002201',dua:true,ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',tr:'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar',en:'Our Lord, give us good in this world and good in the next, and save us from the punishment of the Fire.',ur:'اے ہمارے رب! ہمیں دنیا میں بھی بھلائی دے اور آخرت میں بھی، اور ہمیں آگ کے عذاب سے بچا۔',hi:'ऐ हमारे रब! हमें दुनिया में भी भलाई दे, और आख़िरत में भी, और हमें आग के अज़ाब से बचा।',clip:'ayah'},
  salawat:{ar:'اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ',say:'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدْ',tr:'Allahumma salli ala Muhammadin wa ali Muhammad',en:'O Allah, bless Muhammad and the family of Muhammad.',ur:'اے اللہ! محمدؐ اور آلِ محمدؐ پر رحمت نازل فرما۔',hi:'ऐ अल्लाह! मोहम्मद और आले मोहम्मद पर रहमत नाज़िल फ़रमा।'},
  ruku:{ar:'سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ',say:'سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهْ',tr:'Subhana Rabbiyal Azimi wa bihamdih',en:'Glory be to my Lord, the Magnificent, and I praise Him.',ur:'پاک ہے میرا عظیم رب، اور میں اس کی حمد کرتا ہوں۔',hi:'पाक है मेरा अज़ीम रब, और मैं उसकी हम्द करता हूँ।',hif:'पाक है मेरा अज़ीम रब, और मैं उसकी हम्द करती हूँ।',urf:'پاک ہے میرا عظیم رب، اور میں اس کی حمد کرتی ہوں۔'},
@@ -140,7 +148,15 @@ export const EXPLAIN = {
   en:'Finish with the sajdah of thankfulness, which is mustahab after namaz. Place your forehead on the turbah, and say Shukran lillah, thanks be to Allah.',
   ur:'آخر میں سجدۂ شکر کریں، جو نماز کے بعد مستحب ہے۔ پیشانی سجدہ گاہ پر رکھیں اور شکراً للہ کہیں۔',
   hi:'आख़िर में सजदा ए शुक्र करें, जो नमाज़ के बाद मुस्तहब है। पेशानी सजदा गाह पर रखें, और शुक्रन लिल्लाह कहें।'},
+ zilzal15:{s:'mustahab',t:['Surah az-Zilzal, 15 times','سورۂ زلزال، پندرہ مرتبہ'],a:'سُورَةُ الزَّلْزَلَة',
+  en:'In this namaz, after al-Fatiha, recite Surah az-Zilzal fifteen times in each rakat, with Bismillah each time. Remain standing and still, and keep count.',
+  ur:'اس نماز کی ہر رکعت میں سورۂ حمد کے بعد سورۂ زلزال پندرہ مرتبہ پڑھیں، ہر بار بسم اللہ کے ساتھ۔ سکون سے کھڑے رہیں اور گنتی کا خیال رکھیں۔',
+  hi:'इस नमाज़ की हर रकत में सूरा ए हम्द के बाद सूरा ए ज़िलज़ाल पंद्रह मर्तबा पढ़ें, हर बार बिस्मिल्लाह के साथ। सुकून से खड़े रहें, और गिनती का ख़याल रखें।'},
  // --- Pray with me
+ 'about-fishar':{s:'mustahab',t:['Namaz-e-Fishar-e-Qabr','نمازِ فشارِ قبر'],a:'صَلَاةُ لَيْلَةِ الْجُمُعَة',
+  en:'Namaz-e-Fishar-e-Qabr is a mustahab namaz of two rakats, prayed on Shab-e-Jumu‘ah, the night between Thursday and Friday. In each rakat, after Surah al-Fatiha, recite Surah az-Zilzal fifteen times. The rest is like the namaz of Fajr. Shaykh Abbas Qummi relates from the Holy Prophet, peace be upon him and his family, that whoever prays it is kept safe from the punishment of the grave, and from the terrors of the Day of Judgement.',
+  ur:'نمازِ فشارِ قبر دو رکعت مستحب نماز ہے، جو شبِ جمعہ، یعنی جمعرات اور جمعہ کی درمیانی رات میں پڑھی جاتی ہے۔ ہر رکعت میں سورۂ حمد کے بعد سورۂ زلزال پندرہ مرتبہ پڑھیں۔ باقی نماز، نمازِ فجر کی طرح ہے۔ شیخ عباس قمیؒ نے رسولِ خدا صلی اللہ علیہ وآلہ وسلم سے نقل کیا ہے کہ جو یہ نماز پڑھے، وہ عذابِ قبر اور قیامت کے خوف سے محفوظ رہے گا۔',
+  hi:'नमाज़े फ़िशारे क़ब्र दो रकत मुस्तहब नमाज़ है, जो शबे जुमा, यानी जुमेरात और जुमे की दरमियानी रात में पढ़ी जाती है। हर रकत में सूरा ए हम्द के बाद सूरा ए ज़िलज़ाल पंद्रह मर्तबा पढ़ें। बाक़ी नमाज़, नमाज़े फ़ज्र की तरह है। शैख़ अब्बास क़ुम्मी ने रसूले ख़ुदा सल्लल्लाहु अलैहि व आलिही व सल्लम से नक़्ल किया है, कि जो ये नमाज़ पढ़े, वो अज़ाबे क़ब्र और क़ियामत के ख़ौफ़ से महफ़ूज़ रहेगा।'},
  prep:{s:'wajib',t:['Before we begin','شروع کرنے سے پہلے'],a:'مُقَدِّمَات',
   en:'Before we begin, make sure that the time of this namaz has started, that you have wudu, that your body and clothes are pure, and that you are facing the qibla, with a turbah where your forehead will rest. This is your own namaz, not a congregation. Recite every word yourself, because a recording cannot recite for you.',
   ur:'شروع کرنے سے پہلے دیکھ لیں کہ اس نماز کا وقت ہو چکا ہے، آپ با وضو ہیں، بدن اور لباس پاک ہیں، آپ قبلہ رخ ہیں، اور پیشانی کی جگہ سجدہ گاہ رکھی ہے۔ یہ آپ کی اپنی فرادیٰ نماز ہے، جماعت نہیں۔ ہر لفظ خود پڑھیں، کیونکہ ریکارڈنگ آپ کی طرف سے قرأت نہیں کر سکتی۔',
@@ -193,7 +209,8 @@ export const GUIDE = [['niyyah',1],['qiyam',1],['takbir',1],['ruku',1],['sajdah'
 
 export const PRAYERS = {
  fajr:{n:2,t:['Fajr','فجر'],loud:true}, zuhr:{n:4,t:['Zuhr','ظہر']}, asr:{n:4,t:['Asr','عصر']},
- maghrib:{n:3,t:['Maghrib','مغرب'],loud:true}, isha:{n:4,t:['Isha','عشاء'],loud:true}
+ maghrib:{n:3,t:['Maghrib','مغرب'],loud:true}, isha:{n:4,t:['Isha','عشاء'],loud:true},
+ fishar:{n:2,t:['Namaz-e-Fishar-e-Qabr','نمازِ فشارِ قبر'],nafl:true,surah:'zilzal',rounds:15}
 }
 const HAMD=['h1','h2','h3','h4','h5','h6','h7']
 export const SURAHS = {
@@ -201,6 +218,7 @@ export const SURAHS = {
  kawthar:{n:108,t:['al-Kawthar','سورۂ کوثر'],a:'سُورَةُ الْكَوْثَر',l:['k1','k2','k3']}, asr:{n:103,t:['al-Asr','سورۂ عصر'],a:'سُورَةُ الْعَصْر',l:['a1','a2','a3']},
  nasr:{n:110,t:['an-Nasr','سورۂ نصر'],a:'سُورَةُ النَّصْر',l:['n1','n2','n3']}, falaq:{n:113,t:['al-Falaq','سورۂ فلق'],a:'سُورَةُ الْفَلَق',l:['f1','f2','f3','f4','f5']}, nas:{n:114,t:['an-Nas','سورۂ ناس'],a:'سُورَةُ النَّاس',l:['u1','u2','u3','u4','u5','u6']}
 }
+SURAHS.zilzal={n:99,t:['az-Zilzal','سورۂ زلزال'],a:'سُورَةُ الزَّلْزَلَة',l:['zl1','zl2','zl3','zl4','zl5','zl6','zl7','zl8']}
 export const FATIHA = {n:1,t:['al-Fatiha','سورۂ حمد'],a:'سُورَةُ الْفَاتِحَة',l:HAMD}
 // The two Iranian qaris first. Word timings exist only for the last two.
 export const QARIS = {
@@ -208,14 +226,15 @@ export const QARIS = {
  husary:{t:['al-Husary · word by word','الحصری · لفظ بہ لفظ'],u:'https://everyayah.com/data/Husary_64kbps/',w:true}, minshawi:{t:['al-Minshawi · word by word','المنشاوی · لفظ بہ لفظ'],u:'https://verses.quran.com/Minshawi/Murattal/mp3/',w:true}
 }
 export function buildSteps(prayer, first='qadr', second='ikhlas') {
-  const { n } = PRAYERS[prayer], out=[]
+  const { n, surah, rounds } = PRAYERS[prayer], out=[]
+  if(surah) first=second=surah
   const add=(exp,rak,pose,lines=[],x={})=>out.push({exp,rak,pose,lines:lines.map(l=>typeof l==='string'?{id:l}:l),...x})
   for (let r=1;r<=n;r++) {
     if (r===1) { add('niyyah',1,'stand'); add('takbir',1,'takbir',['takbir'],{view:'front'}) }
     if (r<=2) {
       add('hamd',r,'stand',HAMD,{view:'front'})
       const su=SURAHS[r===1?first:second]
-      add('surah',r,'stand',['h1',...su.l],{view:'side',name:su.t})
+      add(rounds?'zilzal15':'surah',r,'stand',['h1',...su.l],{view:'side',name:rounds?null:su.t,rounds})
       if (r===2) { add('tk',r,'takbir',['takbir'],{for:['before qunut','قنوت سے پہلے']}); add('qunut',r,'qunut',['qunutA','salawat'],{view:'front'}) }
     } else add('tasbihat',r,'stand',[{id:'tasbihat',times:3}],{view:'front'})
     add('tk',r,'takbir',['takbir'],{for:['before ruku','رکوع سے پہلے']})
