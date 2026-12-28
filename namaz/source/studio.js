@@ -16,10 +16,13 @@ export const qariFor=(qari,line)=>line.dua?'husary':qari
 export const quranUrl=(qari,line)=>QARIS[qariFor(qari,line)].u+line.q+'.mp3'
 export const startAt=line=>line.dua?5.45:0
 
+// Safari returns to defaultPlaybackRate whenever a new recording loads, so set both
+export const setRate=(a,v)=>{a.defaultPlaybackRate=v;a.playbackRate=v}
+
 export class Studio {
   constructor({t,li,state,radios,toast,store}){
     Object.assign(this,{t,li,S:state,radios,toast,store}); this.a=new Audio(); this.a.preload='auto'; this.run=0; this.on=false; this.i=0
-    const g=k=>store.get('namaz-st-'+k); this.surah=SURAHS[g('surah')]?g('surah'):'fatiha'; this.rep=[1,3,7].includes(+g('rep'))?+g('rep'):1; this.rate=g('rate')==='0.7'?.7:1; this.mean=g('mean')!=='false'; this.hide=false; this.keep=(k,v)=>store.set('namaz-st-'+k,String(v)); this.mine={}
+    const g=k=>store.get('namaz-st-'+k); this.surah=SURAHS[g('surah')]?g('surah'):'fatiha'; this.rep=[1,3,7].includes(+g('rep'))?+g('rep'):1; this.mean=g('mean')!=='false'; this.hide=false; this.keep=(k,v)=>store.set('namaz-st-'+k,String(v)); this.mine={}
     const $=this.$=id=>document.getElementById(id)
     $('sPlay').onclick=()=>this.on?this.stop():this.play(this.i)
     $('sPrev').onclick=()=>this.jump(-1); $('sNext').onclick=()=>this.jump(1)
@@ -37,7 +40,6 @@ export class Studio {
     this.radios('sSurah',[['fatiha',FATIHA.t],...Object.entries(SURAHS).map(([k,v])=>[k,v.t])],()=>this.surah,v=>{this.stop();this.surah=v;this.keep('surah',v);this.i=0;this.draw()})
     this.radios('sQari',Object.entries(QARIS).map(([k,v])=>[k,v.t]),()=>this.S.qari,v=>{const was=this.on;this.stop();this.S.qari=v;this.store.set('namaz-qari',v);this.onQari?.();this.hint();if(was)this.play(this.i)})
     this.radios('sRep',[['1',['1×','۱×']],['3',['3×','۳×']],['7',['7×','۷×']]],()=>String(this.rep),v=>{this.rep=+v;this.keep('rep',v)})
-    this.radios('sRate',[['0.7',['Slow','آہستہ']],['1',['Normal','معمول']]],()=>String(this.rate),v=>{this.rate=+v;this.keep('rate',v);this.a.playbackRate=this.rate})
     const m=$('mushaf'); m.replaceChildren(); this.boxes=[]
     const h=document.createElement('div');h.className='cart';h.lang='ar';h.dir='rtl';h.textContent=d.a;m.append(h)
     this.lines().forEach((L,i)=>{ const b=document.createElement('div'); b.className='verse'; const basmala=this.surah!=='fatiha'&&!d.verses&&i===0
@@ -55,7 +57,7 @@ export class Studio {
   btn(){const p=this.$('sPlay');p.dataset.on=this.on;p.setAttribute('aria-label',this.t(this.on?'pause':'play'))}
   one(i,from,until){ return new Promise(res=>{ const L=this.lines()[i],a=this.a; this.cur={i}; this.until=until||0
       const done=()=>{a.onended=a.onerror=this.finish=null;res()}; this.finish=done; a.onended=done; a.onerror=()=>{this.toast(this.t('noaudio'));this.on=false;done()}
-      a.src=quranUrl(this.S.qari,L); a.playbackRate=this.rate; a.preservesPitch=true
+      a.src=quranUrl(this.S.qari,L); setRate(a,this.S.recite); a.preservesPitch=true
       if(from)a.addEventListener('loadedmetadata',()=>{a.currentTime=from/1000},{once:true})
       a.play().catch(e=>{if(e.name!=='AbortError'){this.on=false;done()}}) }) }
   async play(i){ this.stop(); const my=++this.run; this.on=true; this.btn()
@@ -72,5 +74,5 @@ export class Studio {
   stopRec(){ if(this.rec?.state==='recording')this.rec.stop() }
   recUi(){const b=this.$('sRec');b.classList.toggle('live',!!this.rec);b.textContent=this.t(this.rec?'recStop':'rec')}
   async compare(){ const u=this.mine[this.key()]; if(!u)return; this.stop(); const my=++this.run; this.on=true; this.btn(); await this.one(this.i); unlight(this.boxes[this.i]); if(my!==this.run)return; await new Promise(r=>setTimeout(r,500)); if(my!==this.run)return
-    await new Promise(res=>{const a=this.a;this.cur={i:this.i,mine:true};const d=()=>{a.onended=this.finish=null;res()};this.finish=d;a.onended=d;a.src=u;a.playbackRate=1;a.play().catch(d)}); if(my===this.run)this.stop() }
+    await new Promise(res=>{const a=this.a;this.cur={i:this.i,mine:true};const d=()=>{a.onended=this.finish=null;res()};this.finish=d;a.onended=d;a.src=u;setRate(a,1);a.play().catch(d)}); if(my===this.run)this.stop() }
 }

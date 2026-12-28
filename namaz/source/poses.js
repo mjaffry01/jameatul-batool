@@ -23,7 +23,7 @@ export function spine(p) {
   const up = tilt(p.head), face = V(up.y,-up.x,0)
   const skull = neck.clone().addScaledVector(tilt((p.a2+p.head)/2), .070).addScaledVector(up,.115)
   const forehead = skull.clone().addScaledVector(up,.05).addScaledVector(face,.095)
-  const drop = tilt(p.a2).multiplyScalar(-.035)
+  const drop = tilt(p.a2).multiplyScalar(-.058)
   const shoulder = both(s => neck.clone().add(drop).add(V(0,0,s*L.shoulder)))
   return { waist, neck, up, face, skull, forehead, shoulder }
 }
@@ -81,6 +81,9 @@ export function buildPoses(woman) {
   P.sitTakbir = at(P.sit, { head:8,
     hand:both(s=>({ pos:V(.325,.70,s*.225-.035), q:frame(V(.05,1,-.06*s), V(-1,.05,0)) })),
     elbow:both(s=>V(.2,-.1,s*.75)) })
+  P.sitDua = at(P.sit, { head:18,
+    hand:both(s=>({ pos:V(.455,.615,s*.062-.035), q:frame(V(.86,.5,0), V(.5,-.86,0)) })),
+    elbow:both(s=>V(.15,-.2,s*.32)) })
   P.sitLean = { ...P.kneelUp, pel:V(.40,.38,-.015), a1:28, a2:34 }
   P.turbah = spine(sajdah).forehead.x
   return P
@@ -101,9 +104,15 @@ const cr = (a,b,c,d,t) => .5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*
 const crV = (a,b,c,d,t) => V(cr(a.x,b.x,c.x,d.x,t),cr(a.y,b.y,c.y,d.y,t),cr(a.z,b.z,c.z,d.z,t))
 // Smooth travel through a list of poses, u in 0..1
 export function blend(list, u) {
+  if(u>=1||list.length<2) return mixAt(list,1)
+  const b=mixAt(list,u), h=mixAt(list,Math.min(1,u*1.10))
+  b.head=h.head                                               // the gaze goes first
+  return b
+}
+function mixAt(list, u) {
   const n = list.length-1
   if (n<1 || u>=1) return list[n]
-  const e = u*u*(3-2*u)*n, i = Math.min(n-1,Math.floor(e)), t = e-i
+  const e = u*u*u*(u*(6*u-15)+10)*n, i = Math.min(n-1,Math.floor(e)), t = e-i
   const p = [list[Math.max(0,i-1)],list[i],list[i+1],list[Math.min(n,i+2)]]
   const num = k => cr(p[0][k],p[1][k],p[2][k],p[3][k],t)
   const vec = f => crV(f(p[0]),f(p[1]),f(p[2]),f(p[3]),t)

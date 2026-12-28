@@ -1,6 +1,15 @@
 // All words shown and spoken. hi = the Urdu again in Devanagari, used only to drive the Urdu voice.
 // say = pausal form for the Arabic voice. q = surah+ayah: played from a human qari, never from an AI voice.
 export const LINES = {
+ // the iqamah
+ iqTawhid:{ar:'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ',say:'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهْ',tr:'Ashhadu an la ilaha illallah',en:'I bear witness that there is no god but Allah.',ur:'میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں۔',urf:'میں گواہی دیتی ہوں کہ اللہ کے سوا کوئی معبود نہیں۔',hi:'मैं गवाही देता हूँ कि अल्लाह के सिवा कोई माबूद नहीं।',hif:'मैं गवाही देती हूँ कि अल्लाह के सिवा कोई माबूद नहीं।'},
+ iqRasul:{ar:'أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللهِ',say:'أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهْ',tr:'Ashhadu anna Muhammadan rasulullah',en:'I bear witness that Muhammad is the Messenger of Allah.',ur:'میں گواہی دیتا ہوں کہ محمد اللہ کے رسول ہیں۔',urf:'میں گواہی دیتی ہوں کہ محمد اللہ کے رسول ہیں۔',hi:'मैं गवाही देता हूँ कि मुहम्मद अल्लाह के रसूल हैं।',hif:'मैं गवाही देती हूँ कि मुहम्मद अल्लाह के रसूल हैं।'},
+ iqAli:{ar:'أَشْهَدُ أَنَّ عَلِيًّا وَلِيُّ اللهِ',say:'أَشْهَدُ أَنَّ عَلِيًّا وَلِيُّ اللَّهْ',tr:'Ashhadu anna ‘Aliyyan waliyyullah',en:'I bear witness that Ali is the wali of Allah.',ur:'میں گواہی دیتا ہوں کہ علی اللہ کے ولی ہیں۔',urf:'میں گواہی دیتی ہوں کہ علی اللہ کے ولی ہیں۔',hi:'मैं गवाही देता हूँ कि अली अल्लाह के वली हैं।',hif:'मैं गवाही देती हूँ कि अली अल्लाह के वली हैं।'},
+ iqSalah:{ar:'حَيَّ عَلَى الصَّلَاةِ',say:'حَيَّ عَلَى الصَّلَاهْ',tr:'Hayya ‘alas-salah',en:'Hasten to the prayer.',ur:'نماز کی طرف جلدی آؤ۔',hi:'नमाज़ की तरफ़ जल्दी आओ।'},
+ iqFalah:{ar:'حَيَّ عَلَى الْفَلَاحِ',say:'حَيَّ عَلَى الْفَلَاحْ',tr:'Hayya ‘alal-falah',en:'Hasten to success.',ur:'کامیابی کی طرف جلدی آؤ۔',hi:'कामयाबी की तरफ़ जल्दी आओ।'},
+ iqAmal:{ar:'حَيَّ عَلَىٰ خَيْرِ الْعَمَلِ',say:'حَيَّ عَلَى خَيْرِ الْعَمَلْ',tr:'Hayya ‘ala khayril-‘amal',en:'Hasten to the best of deeds.',ur:'بہترین عمل کی طرف جلدی آؤ۔',hi:'बेहतरीन अमल की तरफ़ जल्दी आओ।'},
+ iqQad:{ar:'قَدْ قَامَتِ الصَّلَاةُ',say:'قَدْ قَامَتِ الصَّلَاهْ',tr:'Qad qamatis-salah',en:'The prayer has been established.',ur:'نماز قائم ہو گئی۔',hi:'नमाज़ क़ायम हो गई।'},
+ iqTahlil:{ar:'لَا إِلٰهَ إِلَّا اللهُ',say:'لَا إِلَهَ إِلَّا اللَّهْ',tr:'La ilaha illallah',en:'There is no god but Allah.',ur:'اللہ کے سوا کوئی معبود نہیں۔',hi:'अल्लाह के सिवा कोई माबूद नहीं।'},
  takbir:{ar:'اللهُ أَكْبَر',say:'اَللَّهُ أَكْبَرْ',tr:'Allahu Akbar',en:'Allah is greater than any description.',ur:'اللہ اس سے بڑا ہے کہ اس کی تعریف کی جا سکے۔',hi:'अल्लाह इस से बड़ा है कि उसकी तारीफ़ की जा सके।'},
  h1:{q:'001001',ar:'بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ',tr:'Bismillahir Rahmanir Rahim',en:'In the name of Allah, the All-Merciful, the Ever-Merciful.',ur:'اللہ کے نام سے جو بڑا مہربان، نہایت رحم والا ہے۔',hi:'अल्लाह के नाम से, जो बड़ा मेहरबान, निहायत रहम वाला है।'},
  h2:{q:'001002',ar:'الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ',tr:'Alhamdu lillahi Rabbil alamin',en:'All praise belongs to Allah, Lord of all the worlds.',ur:'ساری تعریف اللہ کے لیے ہے جو تمام جہانوں کا پالنے والا ہے۔',hi:'सारी तारीफ़ अल्लाह के लिए है, जो तमाम जहानों का पालने वाला है।'},
@@ -97,6 +106,10 @@ export const EXPLAIN = {
   en:'Niyyah is the intention, and it is a rukn. In your heart, know which namaz you are praying, and that you pray it for closeness to Allah. It does not have to be spoken. Stand facing the qibla, calm and upright.',
   ur:'نیت نماز کا رکن ہے۔ دل میں یہ ارادہ ہو کہ کون سی نماز پڑھ رہے ہیں، اور صرف اللہ کی قربت کے لیے پڑھ رہے ہیں۔ زبان سے کہنا ضروری نہیں۔ قبلہ رخ، سکون کے ساتھ، سیدھے کھڑے ہوں۔',
   hi:'नीयत नमाज़ का रुक्न है। दिल में ये इरादा हो कि कौन सी नमाज़ पढ़ रहे हैं, और सिर्फ़ अल्लाह की क़ुर्बत के लिए पढ़ रहे हैं। ज़बान से कहना ज़रूरी नहीं। क़िबला रुख़, सुकून के साथ, सीधे खड़े हों।'},
+ iqamah:{s:'mustahab',t:['Iqamah','اقامت'],a:'الْإِقَامَة',
+  en:'Before each of the five daily namaz, it is mustahab to say the iqamah, for men and for women. Stand, with wudu, and say its seventeen sentences one after another, without a long pause. After the witness to the Prophet, it is good to bear witness that Ali is the wali of Allah, for closeness to Allah, though it is not a part of the iqamah. Then begin your namaz.',
+  ur:'پانچوں روزانہ نمازوں سے پہلے اقامت کہنا مستحب ہے، مرد کے لیے بھی اور عورت کے لیے بھی۔ باوضو کھڑے ہو کر اس کے سترہ جملے یکے بعد دیگرے، لمبا وقفہ دیے بغیر کہیں۔ رسالت کی گواہی کے بعد قربت کی نیت سے علی کی ولایت کی گواہی دینا اچھا ہے، اگرچہ یہ اقامت کا حصہ نہیں۔ پھر نماز شروع کریں۔',
+  hi:'पाँचों रोज़ाना नमाज़ों से पहले इक़ामत कहना मुस्तहब है, मर्द के लिए भी और औरत के लिए भी। बावुज़ू खड़े हो कर इसके सत्रह जुमले एक के बाद एक, लंबा वक़्फ़ा दिए बग़ैर कहें। रिसालत की गवाही के बाद क़ुर्बत की नीयत से अली की विलायत की गवाही देना अच्छा है, अगरचे ये इक़ामत का हिस्सा नहीं। फिर नमाज़ शुरू करें।'},
  takbir:{s:'rukn',t:['Takbirat al-Ihram','تکبیرۃ الاحرام'],a:'تَكْبِيرَةُ الْإِحْرَام',
   en:'This is Takbirat al-Ihram, the takbir that opens the namaz. It is a rukn. Stand still and raise both hands to the ears, palms facing the qibla, as you say Allahu Akbar. From this moment, everything that breaks the namaz is forbidden.',
   ur:'یہ تکبیرۃ الاحرام ہے، جس سے نماز شروع ہوتی ہے۔ یہ رکن ہے۔ بدن ساکن ہو، اور اللہ اکبر کہتے ہوئے دونوں ہاتھ کانوں تک اٹھائیں، ہتھیلیاں قبلے کی طرف ہوں۔ اب ہر وہ کام حرام ہے جو نماز کو باطل کرتا ہے۔',
@@ -279,6 +292,8 @@ export const EXPLAIN = {
   en:'Now stand, face the qibla, and make your intention for this namaz, for closeness to Allah. A soft tone will tell you when to move. Let us begin.',
   ur:'اب کھڑے ہو جائیں، قبلہ رخ ہوں، اور اس نماز کی نیت کریں، قربۃً الی اللہ۔ ایک ہلکی آواز بتائے گی کہ کب اگلی حالت میں جانا ہے۔ آئیے شروع کرتے ہیں۔',
   hi:'अब खड़े हो जाएँ, क़िबला रुख़ हों, और इस नमाज़ की नीयत करें, क़ुर्बतन इलल्लाह। एक हल्की आवाज़ बताएगी कि कब अगली हालत में जाना है। आइए शुरू करते हैं।'},
+ dua:{s:'mustahab',t:['Your own dua','آپ کی اپنی دعا'],a:'الدُّعَاء',en:'This time is yours. Stay seated, raise your hands, and ask Allah for whatever is in your heart, in any language.',ur:'یہ وقت آپ کا ہے۔ بیٹھے رہیں، ہاتھ اٹھائیں، اور اللہ سے جو دل میں ہو، اپنی زبان میں مانگیں۔',
+  hi:'ये वक़्त आपका है। बैठे रहें, हाथ उठाएँ, और अल्लाह से जो दिल में हो, अपनी ज़बान में माँगें।'},
  accepted:{s:'mustahab',t:['May Allah accept your namaz','اللہ آپ کی نماز قبول فرمائے'],a:'تَقَبَّلَ اللهُ',
   en:'May Allah accept your namaz.',ur:'اللہ آپ کی نماز قبول فرمائے۔',hi:'अल्लाह आपकी नमाज़ क़ुबूल फ़रमाए।'},
  // --- guide only
@@ -308,6 +323,7 @@ export const PRAYERS = {
  fishar:{n:2,t:['Namaz-e-Fishar-e-Qabr','نمازِ فشارِ قبر'],nafl:true,plan:[['zilzal15','zilzal',15],['zilzal15','zilzal',15]]},
  wahshat:{n:2,t:['Namaz-e-Wahshat','نمازِ وحشت'],nafl:true,plan:[['kursi','kursi'],['qadr10','qadr',10]],gift:true}
 }
+const IQAMAH=[...['takbir','iqTawhid','iqRasul','iqAli','iqSalah','iqFalah','iqAmal','iqQad','takbir'].map(id=>({id,times:2,learn:1})),{id:'iqTahlil'}]
 const HAMD=['h1','h2','h3','h4','h5','h6','h7']
 export const SURAHS = {
  qadr:{n:97,t:['al-Qadr','سورۂ قدر'],a:'سُورَةُ الْقَدْر',l:['q1','q2','q3','q4','q5']}, ikhlas:{n:112,t:['al-Ikhlas','سورۂ اخلاص'],a:'سُورَةُ الْإِخْلَاص',l:['i1','i2','i3','i4']},
@@ -340,7 +356,7 @@ export function buildSteps(prayer, first='qadr', second='ikhlas', {part='all',sh
     const n=U.n, final=ui===units.length-1
     const add=(exp,r,pose,lines=[],x={})=>out.push({exp,rak:base+r,r,rn:n,unit:U.name,pose,lines:lines.map(l=>typeof l==='string'?{id:l}:l),...x})
     for (let r=1;r<=n;r++) {
-      if (r===1) { add(U.niyyah||'niyyah',1,'stand'); add('takbir',1,'takbir',['takbir'],{view:'front'}) }
+      if (r===1) { if(!P.nafl) add('iqamah',1,'stand',IQAMAH,{view:'side'}); add(U.niyyah||'niyyah',1,'stand'); add('takbir',1,'takbir',['takbir'],{view:'front'}) }
       if (r<=2) {
         add('hamd',r,'stand',HAMD,{view:'front'})
         for (const [exp,key,rounds] of U.plan?U.plan[r-1]:[['surah',r===1?first:second]]) { const su=SURAHS[key]

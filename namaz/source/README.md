@@ -4,7 +4,9 @@ A 3D, step-by-step Shia (Jafari) namaz for Fajr, Zuhr, Asr, Maghrib and Isha, in
 
 - `content.js`: every recitation, meaning, ruling and explanation. Edit wording here.
 - `poses.js`: each posture as numbers, for the man's and the woman's figure.
-- `figure.js`, `stage.js`: the 3D figure, clothing, room, light and camera.
+- `sculpt.js`, `cloth.js`: the sculpted head, hands and feet, and the cloth that folds as the figure moves.
+- `figure.js`, `stage.js`: the figure, prayer hall, light and camera.
+- `clock.js`, `times.js`: the time left. If the flow in `main.js` changes, change `plan()` too; if a clip changes, update its length in `times.js`.
 - `main.js`: player, panel and guide.
 - Build: `npm install && npm run build` in this folder writes `../app.js`.
 
@@ -13,6 +15,7 @@ Changing words in `content.js` does not change the recordings in `../audio/`; re
 ## Rulings
 Based on the English *Islamic Laws* of Ayatollah Sayyid Ali al-Sistani: https://www.sistani.org/english/book/48/ (obligatory components 2229, ruku 2234, sajdah 2235 and 2237, tashahhud 2239, qunut 2243). The page has not been reviewed by a scholar.
 
+Iqamah: Ayatollah Sistani, *Islamic Laws*, rulings 902-906 and 917: https://www.sistani.org/english/book/48/2228/
 Namaz-e-Fishar-e-Qabr: Shaykh Abbas Qummi, *Manazil al-Akhirah* (from Shaykh Tusi, *Misbah al-Mutahajjid*): https://al-islam.org/last-journey-translation-manazil-al-akhirah-shaykh-abbas-qummi/grave-qabr
 Namaz-e-Wahshat: Ayatollah Sistani, *Islamic Laws*, rulings 627-629: https://www.sistani.org/english/book/48/8296/
 Namaz-e-Shab: Shaykh Abbas Qummi, *al-Baqiyat al-Salihat* (`../../books/baqiyat-salihat/`), and Ayatollah Sistani, rulings 752 and 1103: https://www.sistani.org/english/book/48/2215/
