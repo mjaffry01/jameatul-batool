@@ -3,6 +3,7 @@
 Shia (Jafari) wazu in 3D, in English and Urdu, with every dua and the ahkam. It shares the figure, cloth and courtyard code of `../../namaz/source/`.
 
 - `content.js`: the steps, duas and explanations. `ahkam.js`: the rulings, each with its number.
+- `ahkam-hi.js`: the same rulings in Devanagari, for the Urdu voice. Clips are `a-<section>-<number>.mp3`, numbered by position, so re-record a section if its rulings are added to, removed or reordered.
 - `motion.js`: every movement as a function of time. `figure.js`: the seated figure and the wet and gold areas. `place.js`: basin, tap, water, cameras.
 - `main.js`: player and panel.
 - Build: `npm install && npm run build` here writes `../app.js` (run `npm install` in `../../namaz/source` too, because three.js is imported from there).

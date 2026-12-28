@@ -16,3 +16,10 @@
 #guideBody{flex:1;overflow:auto;overscroll-behavior:contain;padding-top:4px}#guideBody h3{margin:18px 0 6px}.none{padding:24px 0}.src{font-size:14px;color:var(--mut);background:#fbf1d8;border-radius:9px;padding:10px 14px;margin-top:18px}.src a{color:#0d4637}
 html[lang=ur] :is(.hb,#cap,#now,#legend,#turnBox,.rule,#chips button,.cta,.src){font-family:"Nastaliq Local",serif;line-height:2.1}html[lang=ur] .with #explain{line-height:2.3}html[lang=ur] #cap{font-size:15px;padding-block:1px 5px}
 @media(max-width:900px){.hb{flex:1 1 auto;justify-content:center;padding:3px 12px;font-size:14px}#cap{font-size:15px}#now,#legend{font-size:12.5px}.ctl .spd{margin:0 0 0 4px}.ctl .spd>span{display:none}.fd{padding:10px 14px 6px}#guide{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;margin:0}#turnBox{padding:8px 12px;gap:6px 10px}#turnBox button{padding:2px 12px;font-size:14px}}
+
+.fr{display:flex;gap:10px;align-items:center}.fr #find{flex:1}#gVoice{flex:0 0 190px}#gVoice button{min-height:44px}
+#guideBody h3{display:flex;align-items:center;justify-content:space-between;gap:12px}#guideBody h3 .lis{font:600 14px "Segoe UI",system-ui,sans-serif;letter-spacing:0;flex:none;border:1px solid var(--forest);background:var(--forest);color:#fff;border-radius:20px;min-height:40px;padding:2px 16px}
+.rule .ref{flex-wrap:wrap;gap:6px 12px}.lis[aria-pressed=true],#guideBody h3 .lis[aria-pressed=true]{background:#f0d08d;color:#143b30;border-color:#c69c52}
+.rule.say{background:#fbf1d8;border-radius:9px;margin-inline:-10px;padding-inline:10px}
+html[lang=ur] #guideBody h3 .lis{font:15px/2 "Nastaliq Local",serif}
+@media(max-width:900px){#gVoice{flex-basis:128px}}
