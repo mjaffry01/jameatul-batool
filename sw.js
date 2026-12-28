@@ -5,6 +5,8 @@ const book = 'books/living-islam/'
 const local = path => new URL(path,root).href
 const files = [
   '', 'DenyatClass_of_Hydrabad.html','Twelve_Imams.html','Marifat_e_Khuda.html',
+  'studies/reader.css','studies/reader.js','studies/dawn.webp','studies/shrine.webp',
+  'studies/cormorant.woff2','namaz/fonts/amiri-arabic.woff2','namaz/fonts/nastaliq-urdu.woff2',
   'manifest.webmanifest','icons/install-qr.png','icons/app-192.png','icons/app-512.png','icons/app-180.png','icons/maskable-512.png',
   'app-bridge.js','app-ui.css','offline.html','directory.css?v=2','directory.js?v=2',
   'prayer.css?v=2','prayer.js?v=2','sharing.css','sharing.js','navigation.css?v=2','navigation.js?v=2',
