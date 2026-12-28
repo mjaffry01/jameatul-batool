@@ -13,10 +13,10 @@ import { DUAS, lineOf } from './duas.js'
 const FOUR=14*60000
 export const GAP=420, COUNT=5, DUA=60000, readTime=s=>1100+s.length*62
 
-const ZERO=()=>({w:0,a:0,t:0,q:0,r:0})
+const ZERO=()=>({w:0,a:0,t:0,q:0,r:0,n:0})   // n counts the recordings
 const LAST=k=>k==='dua'||k==='end'||String(k).startsWith('d:')
 export class Clock {
-  constructor(S,W,store,changed){ Object.assign(this,{S,W,store,changed}); this.known={}; try{this.known=JSON.parse(store.get('namaz-len'))||{}}catch{} this.parts=[]; this.at=0; this.done=ZERO(); this.kind='w'; this.w=1; this.a=1 }
+  constructor(S,W,store,changed){ Object.assign(this,{S,W,store,changed}); this.known={}; try{this.known=JSON.parse(store.get('namaz-len'))||{}}catch{} this.parts=[]; this.at=0; this.done=ZERO(); this.kind='w'; this.w=1; this.a=1; this.boost=1; this.gap=Math.min(1,Math.max(.03,+store.get('namaz-gap')||.12)); this.spent=0; this.end=0; this.heardN=0 }
   // real length of a qari's recording, learnt from the recording itself
   learn(url,sec){ if(!(sec>0&&sec<900))return; const ms=Math.round(sec*1000); if(this.known[url]===ms)return; this.known[url]=ms; this.store.set('namaz-len',JSON.stringify(this.known)); this.changed() }
   measure(urls){ this.queue=[...new Set(urls)].filter(u=>!this.known[u]); const next=()=>{const u=this.queue.shift(); if(!u)return; const a=new Audio(); let over=false; const end=()=>{if(over)return;over=true;clearTimeout(t);a.removeAttribute('src');next()}, t=setTimeout(end,8000)
@@ -50,7 +50,7 @@ export class Clock {
         if(l.pose)c.w+=withPray?move(l.pose,1100)*.8:move(l.pose)*.75
         const times=withPray?(s.exp==='zahra'?(L.n||1):(s.exp==='ruku'||s.exp.startsWith('sajdah'))?+W.dhikr:(l.times||1)):s.exp==='zahra'?(L.n||1):Math.min(l.times||1,l.learn||99)
         for(let n=0;n<times;n++){ if(withPray&&l.hush&&n){c.w+=3600;continue}
-          c[k]+=ms; if(L.named)c.r+=5000
+          c[k]+=ms; c.n++; if(L.named)c.r+=5000
           if(!withPray)c.w+=s.exp==='zahra'?60:260; else if(W.pace==='repeat'&&s.exp!=='zahra'&&times<8)c[k]+=ms*1.1+500; else c.w+=s.exp==='zahra'||times>8?60:650 }
         if(learn&&l.first){c.t+=this.talk('m-'+l.id,L[S.lang]);c.w+=320} }
       if(pose!==s.pose&&s.pose==='sit')c.w+=move('sit')*.8
@@ -59,7 +59,14 @@ export class Clock {
     part('dua'); c.w+=move('sitDua')+400; c.t+=x('dua'); c.r+=DUA
     if(withPray){ part('end'); c.w+=move('sit'); c.t+=this.talk('x-accepted',EXPLAIN.accepted[S.lang]); c.r+=2500 }
     return out }
-  rate(k){ const {S}=this; return k==='q'?S.recite:k==='r'?1:k==='d'?S.speed*(this.pace||1):k==='w'?S.speed*this.w:k==='a'?S.speed*this.a*(this.late?1.08:1):S.speed }
+  rate(k){ const {S}=this; return k==='q'?S.recite:k==='r'?1:k==='n'?Infinity:k==='d'?S.speed*(this.pace||1):k==='w'?S.speed*this.w*this.boost:k==='a'?S.speed*this.a*Math.min(1.35,this.boost):S.speed }
+  // Every phone needs a moment to load each recording. The namaz measures that moment and paces itself so that it still ends on time.
+  start(){ this.boost=1; this.spent=0; this.end=this.left() }
+  heard(late){ this.gap+=(Math.min(1.5,Math.max(0,late/1000))-this.gap)*.12; if(++this.heardN%10===0)this.store.set('namaz-gap',this.gap.toFixed(3)) }
+  steer(){ if(!this.end||this.W.pace==='repeat'){this.boost=1;return} this.boost=1
+    const o=ZERO(); this.parts.slice(this.at).forEach((p,i)=>{if(!LAST(p[0]))for(const k in o)o[k]+=Math.max(0,p[1][k]-(i?0:this.done[k]))})
+    const flex=o.w/this.rate('w')+o.a/this.rate('a'), fixed=o.q/this.S.recite+o.t/this.S.speed+o.r, room=this.end-this.spent-fixed-o.n*this.gap*1000
+    this.boost=flex<1?1:Math.min(1.6,Math.max(.9,flex/Math.max(flex/1.6,room))) }
   cost(c,d=ZERO()){ let n=0; for(const k in c)n+=Math.max(0,c[k]-d[k])/this.rate(k); return n }
   fit(four){ this.w=this.a=1; if(this.W.pace==='repeat')return
     const c=ZERO(); for(const [k,p] of this.plan(four,true,false))if(!LAST(k))for(const x in c)c[x]+=p[x]

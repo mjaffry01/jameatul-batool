@@ -53,37 +53,39 @@ const clipUrl=(kind,id)=>{const l=LINES[id]
 // a soft bell: time to move to the next posture
 let ctx=null; function bell(){ if(!ctx)return; const n=ctx.currentTime; [[528,.16],[1056,.05],[1587,.022]].forEach(([f,g])=>{const o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=f;o.connect(a);a.connect(ctx.destination);a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(g,n+.02);a.gain.exponentialRampToValueAtTime(.0001,n+1.7);o.start(n);o.stop(n+1.8)}) }
 const rateOf=k=>clock.rate(k)
-// Loading a recording takes a moment. That lost time is taken back from the pauses, but never from a movement: the body is still before the dhikr begins.
-let lag=0, skipWait=false
+// Our own clips are fetched once, ahead of time, so that they start at once and repeats need no loading
+const ready_={}, fetching=new Set()
+async function prefetch(urls){ for(const u of new Set(urls)){ if(ready_[u]||fetching.has(u)||u.startsWith('http'))continue; fetching.add(u); try{const r=await fetch(u);if(r.ok)ready_[u]=URL.createObjectURL(await r.blob())}catch{} fetching.delete(u) } }
+const stepClips=()=>steps.flatMap(s=>s.lines.map(l=>clipUrl('ar',l.id)))
+let skipWait=false
 const wait=(ms,my,kind='w')=>new Promise(r=>{
   clock.kind=kind; let left=ms, last=performance.now()
-  if(kind==='w'){ const still=u<1?(1-u)*dur+120:0, cut=Math.max(0,Math.min(lag*rateOf('w'),(left-still)*.75)); left-=cut; lag-=cut/rateOf('w') }
   const f=()=>{ if(my!==run||skipWait)return r(); const n=performance.now(); if(S.playing)left-=(n-last)*rateOf(kind); last=n
-    if(left>0)setTimeout(f,Math.min(40,left/rateOf(kind)+1)); else { if(kind!=='r')lag+=-left/rateOf(kind); r() } }; f() })
+    if(left>0)setTimeout(f,Math.min(40,left/rateOf(kind)+1)); else r() }; f() })
 let sounding=false, voiceKind='t'
-for(const e of ['loadedmetadata','playing'])player.addEventListener(e,()=>{setRate(player,rateOf(voiceKind));if(voiceKind==='q')clock.learn(player.src,player.duration)})
+for(const e of ['loadedmetadata','playing'])player.addEventListener(e,()=>{setRate(player,rateOf(voiceKind));if(voiceKind==='q')clock.learn(player.clip||player.src,player.duration)})
 let finishSound=null, reading=null
 function sound(url,my,fallback,from=0,kind='t'){
   if(S.mode==='silent')return wait(fallback,my,kind)
-  clock.kind=voiceKind=kind; sounding=true
+  clock.steer(); clock.kind=voiceKind=kind; sounding=true
   return new Promise(res=>{
     let done=false, spent=0, at=performance.now()
-    const end=()=>{if(done)return;done=true;sounding=false; spent+=Math.min(1000,performance.now()-at); if(my===run&&player.ended&&player.duration){lag=Math.min(9000,lag+Math.max(0,spent-(player.duration-from)*1000/rateOf(kind)));clock.late=lag>900}player.onended=player.onerror=null;clearInterval(guard);res()}
+    const end=()=>{if(done)return;done=true;sounding=false; spent+=Math.min(1000,performance.now()-at); if(my===run&&player.ended&&player.duration)clock.heard(spent-(player.duration-from)*1000/player.playbackRate);player.onended=player.onerror=null;clearInterval(guard);res()}
     finishSound=end
     const fail=()=>{if(done)return;if(my===run)toast(t('noaudio'));done=true;sounding=false;clearInterval(guard);wait(fallback,my,kind).then(res)}
     let quiet=0; const guard=setInterval(()=>{const n=performance.now();if(S.playing)spent+=n-at;at=n;if(my!==run)return end();if(S.playing&&player.readyState<2&&(quiet+=300)>9000)fail()},300)
-    player.onended=end; player.onerror=fail; player.src=url; if(from)player.addEventListener('loadedmetadata',()=>{player.currentTime=from},{once:true}); setRate(player,rateOf(kind)); player.preservesPitch=true
+    player.onended=end; player.onerror=fail; player.clip=url; const src=ready_[url]||url; if(player.src===src&&player.readyState>=2&&!from&&!player.error)player.currentTime=0; else player.src=src; if(from)player.addEventListener('loadedmetadata',()=>{player.currentTime=from},{once:true}); setRate(player,rateOf(kind)); player.preservesPitch=true
     if(S.playing)player.play().catch(e=>{if(e.name==='NotAllowedError'){setPlaying(false);toast(t('sound'))}})
   })
 }
 let toastT; function toast(m){const n=$($('studio').open?'sToast':'toast');n.textContent=m;n.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>n.hidden=true,4200)}
 
 // iPhone and iPad only allow sound that was first started inside a tap
-let unlocked=false
+let unlocked=false, hush=''
 function unlock(){ if(unlocked)return; unlocked=true
   const b=new ArrayBuffer(1644),v=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)))
   w(0,'RIFF');v.setUint32(4,1636,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,1600,true)
-  player.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'})); player.play().catch(()=>{}) }
+  player.src=hush=URL.createObjectURL(new Blob([b],{type:'audio/wav'})); player.play().catch(()=>{}) }
 // ---------- movement
 function moveTo(pose,ms){ if(pose===poseNow)return 0
   const path=route(poseNow,pose,S.woman); from=[poseNow,...path]; poseNow=pose; u=0
@@ -109,7 +111,7 @@ setInterval(()=>{ if(needAwake()&&!lock)keepAwake() },15000)
 function phase(p){ W.phase=p; document.body.dataset.phase=p; $('phase').textContent=t(p==='explain'?'phE':'phP'); $('skip').hidden=p!=='explain' }
 function showTalk(id){ const E=EXPLAIN[id]; sitNow=false; caption(null,E); $('where').textContent=PRAYERS[S.prayer].t[li()]; $('status').hidden=true; $('name').textContent=E.t[li()]; $('arname').textContent=E.a; $('explain').textContent=E[S.lang]; $('lines').replaceChildren(); $('seven').hidden=true; $('scroll').scrollTop=0; mark('x') }
 async function withMe(startAt=0){
-  const my=++run, ok=()=>my===run; lag=0; clock.late=false; if(!player.src.startsWith('blob:'))player.pause()
+  const my=++run, ok=()=>my===run; clock.end=0; clock.boost=1; if(player.src!==hush)player.pause()
   if(W.phase==='explain'){
     if(!startAt){ moveTo('stand'); stage?.suggest('front')
       for(const id of ['prep','about-'+S.prayer]){ clock.enter('x'+id); showTalk(id); await sound(clipUrl('x',id),my,readTime(EXPLAIN[id][S.lang])); if(!ok())return; await wait(700,my); if(!ok())return } }
@@ -122,9 +124,9 @@ async function withMe(startAt=0){
   if(!startAt){ clock.enter('ready')
     stage?.suggest('side'); await wait(moveTo('stand'),my); if(!ok())return
     showTalk('ready'); await sound(clipUrl('x','ready'),my,readTime(EXPLAIN.ready[S.lang])); if(!ok())return
-    for(let n=COUNT;n>0;n--){ $('countdown').hidden=false; $('countdown').querySelector('b').textContent=n; await wait(1000,my,'t'); if(!ok()){$('countdown').hidden=true;return} }
+    clock.done.t=Math.max(clock.done.t,(clock.parts[clock.at]?.[1].t||0)-COUNT*1000); clock.start(); for(let n=COUNT;n>0;n--){ $('countdown').hidden=false; $('countdown').querySelector('b').textContent=n; await wait(1000,my,'t'); if(!ok()){$('countdown').hidden=true;return} }
     $('countdown').hidden=true
-  }
+  } else {clock.enter(startAt);clock.start()}
   for(let i=startAt;i<steps.length;i++){
     const s=steps[i], was=poseNow; S.i=i; clock.enter(i); draw(); stage?.suggest(s.view)
     if(was!==s.pose&&!was.endsWith('akbir')&&s.pose!=='takbir'){ bell(); await wait(500,my); if(!ok())return }
@@ -194,7 +196,7 @@ async function readings(my){
     let s=20; const n=$('afterGo'), stop=()=>clearInterval(k), k=setInterval(()=>{if(!answer||chosen().length)return stop();if(--s<=0){stop();$('afterDlg').close()}else n.textContent=`${t('noDua')} (${s})`},1000); $('afterDlg').onpointerdown=e=>{if(e.target!==n)stop()} }); if(my!==run)return }
   const list=chosen(); if(!list.length)return
   clock.set(steps,W.on,W.on&&W.explain,list)
-  for(const id of list){ await read(id,my); if(my!==run)return } }
+  for(const id of list){ if(!DUAS[id].own&&S.mode!=='silent')prefetch(DUAS[id].l.map((x,i)=>clock.clip(id,i,DUAS[id].voices?W.kisa:'ar')).filter(c=>c.ms).map(c=>c.url)); await read(id,my); if(my!==run)return } }
 async function read(id,my){
   const D=DUAS[id], lang=D.voices?W.kisa:'ar', show=lang==='ar'?S.lang:lang, one=clock.reading(id), box=$('lines'); clock.pace=one.pace; clock.enter('d:'+id); retimeOff=true
   caption(null,{s:'mustahab',t:D.t}); $('where').textContent=t('after'); $('status').hidden=true; $('name').textContent=D.t[li()]; $('arname').textContent=''; $('explain').textContent=D.from[li()]; $('seven').hidden=true; box.replaceChildren(); $('scroll').scrollTop=0
@@ -222,7 +224,7 @@ function enterWith(explain){
   W.explain=explain; retime()
   try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch{}
   keepAwake(); if(document.documentElement.requestFullscreen&&matchMedia('(max-width:900px)').matches)document.documentElement.requestFullscreen().catch(()=>{})
-  new Set(steps.flatMap(s=>s.lines.map(l=>clipUrl('ar',l.id)))).forEach(u=>{const a=new Audio();a.preload='auto';a.onloadedmetadata=()=>{if(u.startsWith('http'))clock.learn(u,a.duration)};a.src=u;warm.push(a)})
+  prefetch(stepClips()); new Set(stepClips().filter(u=>u.startsWith('http'))).forEach(u=>{const a=new Audio();a.preload='auto';a.onloadedmetadata=()=>{if(u.startsWith('http'))clock.learn(u,a.duration)};a.src=u;warm.push(a)})
   started=false; if(S.playing)S.playing=false; setPlaying(true); scrollTo(0,0) }
 const warm=[]
 function pick(k,v){S[k]=v;store.set('namaz-'+k,v);const i=S.i;rebuild();go(i,false)}
@@ -245,7 +247,8 @@ async function sayName(my){ $('turn').textContent=t('sayName'); $('turn').hidden
 // ---------- one step after another
 async function play(){
   if(W.on)return withMe(W.at||0)
-  const my=++run; if(!player.src.startsWith('blob:'))player.pause(); mark(-1)
+  if(S.mode!=='silent')prefetch(stepClips())
+  const my=++run; if(player.src!==hush)player.pause(); mark(-1)
   const ok=()=>my===run
   while(ok()){
     const s=steps[S.i]; clock.enter(S.i); draw(); stage?.suggest(s.view)
@@ -376,7 +379,7 @@ $('lang').onclick=()=>{S.lang=S.lang==='ur'?'en':'ur';store.set(KEY,S.lang);sett
 const RATES={speed:[.5,2],recite:[.5,2]}
 function setSpeed(k,v){ S[k]=v; store.set('namaz-'+k,v); setRate(player,rateOf(voiceKind)); if(k==='recite'&&studio.on&&!studio.cur?.mine)setRate(studio.a,v)
   const [lo,hi]=RATES[k], x=v.toFixed(2).replace(/0$/,'')+'×'; document.querySelectorAll(`[data-rate=${k}]`).forEach(d=>{const r=d.querySelector('input');r.value=v;r.style.setProperty('--p',(v-lo)/(hi-lo)*100+'%');r.setAttribute('aria-valuetext',x);r.setAttribute('aria-label',t(k));d.querySelector('span').textContent=t(k);const b=d.querySelector('button');b.textContent=x;b.title=t('speedReset')}) }
-const pace=(k,v)=>{setSpeed(k,v);if(k==='speed')setSpeed('recite',v);retime()}
+const pace=(k,v)=>{setSpeed(k,v);if(k==='speed')setSpeed('recite',v);retime();if(clock.end)clock.start()}
 document.querySelectorAll('[data-rate]').forEach(d=>{ const k=d.dataset.rate, r=el('input','rng'), b=el('button','out'); d.dir='ltr'; r.type='range'; r.min=RATES[k][0]; r.max=RATES[k][1]; r.step=.05
   r.oninput=()=>{const v=+r.value;pace(k,Math.abs(v-1)<.03?1:v)}; b.onclick=()=>pace(k,1); d.append(el('span'),r,b) })
 if(stage){ stage.onManual=()=>{S.look='';document.querySelectorAll('#pView button').forEach(b=>b.setAttribute('aria-pressed','false'))}
@@ -400,7 +403,7 @@ let last=performance.now()
 function frame(n){ const real=Math.max(0,n-last), dt=Math.min(.1,real/1000); last=n
   const moving=S.playing||!started; if(u<1&&moving)u=Math.min(1,u+dt*1000*rateOf('w')/dur)
   const qb=document.querySelector('.line.on[data-q]'); if(qb&&!qb.classList.contains('mean')&&!player.paused){const L=LINES[qb.dataset.q];light(qb,qariFor(S.qari,L),L.q,player.currentTime)} else if(!qb||qb.classList.contains('mean')) unlight($('lines'))
-  if(S.playing&&!(sounding&&(player.paused||player.readyState<3)))clock.tick(real); showTime()
+  if(S.playing&&!(sounding&&(player.paused||player.readyState<3)))clock.tick(real); if(S.playing)clock.spent+=real; showTime()
   if(stage){ stage.pose(from,u,dt); const sits=sitNow&&poseNow==='sit', on=u>=1&&(sits||poseNow==='sajdah'&&steps[S.i].exp.startsWith('sajdah'))?1:0; marks+=(on-marks)*Math.min(1,dt*6); if(on)markSit=sits; if(sits&&u>=1&&sitT<9){sitT+=dt;if(sitT>(S.mode==='learn'?5:2.2)){sitT=9;stage.suggest('sitback')}} stage.showMarks(marks,markSit); stage.tasbih(poseNow==='sitTasbih'&&u>.75,bead,dt); stage.render(dt) }
   requestAnimationFrame(frame) }
 requestAnimationFrame(frame)
