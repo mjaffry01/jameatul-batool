@@ -2,6 +2,8 @@
 importScripts('../app-network.js')
 const root=self.registration.scope;
 const version='jb-tajweed-page-v5',audio='jb-tajweed-audio-v1',model='jb-quran-model-v1';
+// The first lesson may start loading before this worker takes control.
+const narration=Array.from({length:18},(_,i)=>new URL('audio/hi-'+String(i+1).padStart(2,'0')+'.mp3',root).href)
 const shared=new URL('../quran/',root).href;
 const assets=['','../app-bridge.js','../app-ui.css','../manifest.webmanifest','../icons/app-192.png','../icons/app-180.png','app.js','hindi.js','audio.js','course.js','extra.js','practice.js','practice.css','speech-data.js','../quran/source/speech.js','../quran/source/feedback.js'].map(s=>new URL(s,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -12,6 +14,12 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith('jb-tajweed-page-')&&key!==version)await caches.delete(key);
  await self.clients.claim()
+ const cache=await caches.open(version)
+ for(let i=0;i<narration.length;i+=3){
+  await Promise.allSettled(narration.slice(i,i+3).map(async url=>{
+   if(!await cache.match(url))await cache.add(new Request(url,{cache:'no-cache'}))
+  }))
+ }
 })()));
 async function stored(name,key,request){
  const cache=await caches.open(name).catch(()=>null);
@@ -42,7 +50,7 @@ self.addEventListener('fetch',event=>{
   appResource(event,version,root);return
  }
  if(path.startsWith(root+'audio/hi-')&&path.endsWith('.mp3')){
-  event.respondWith(hindiTrack(req,path));return
+  event.respondWith(hindiTrack(req,path).catch(()=>Response.error()));return
  }
  if(assets.includes(req.url) || (path.startsWith(root)&&['style','script'].includes(req.destination)))appResource(event,version,req.url);
  else if(path.startsWith(root+'audio/')&&path.endsWith('.mp3'))event.respondWith(stored(audio,req.url,req));
