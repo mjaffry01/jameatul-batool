@@ -111,3 +111,5 @@ export function bendToes(mesh,rest,deg){ if(mesh.userData.toe===deg)return; mesh
   for(let i=0;i<p.count;i++){const x=R[i*3],y=R[i*3+1],t=A*step(.094,.126,x),c=Math.cos(t),s=Math.sin(t),dx=x-.110,dy=y+.058
     p.array[i*3]=.110+dx*c-dy*s;p.array[i*3+1]=-.058+dx*s+dy*c;n.array[i*3]=Q[i*3]*c-Q[i*3+1]*s;n.array[i*3+1]=Q[i*3]*s+Q[i*3+1]*c}
   p.needsUpdate=n.needsUpdate=true }
+
+export { skinOf, smin, smax, ell, cone }   // also used by ../../wazu/source

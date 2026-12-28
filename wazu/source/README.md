@@ -1,0 +1,16 @@
+# Learn Wazu: how this page is made
+
+Shia (Jafari) wazu in 3D, in English and Urdu, with every dua and the ahkam. It shares the figure, cloth and courtyard code of `../../namaz/source/`.
+
+- `content.js`: the steps, duas and explanations. `ahkam.js`: the rulings, each with its number.
+- `motion.js`: every movement as a function of time. `figure.js`: the seated figure and the wet and gold areas. `place.js`: basin, tap, water, cameras.
+- `main.js`: player and panel.
+- Build: `npm install && npm run build` here writes `../app.js` (run `npm install` in `../../namaz/source` too, because three.js is imported from there).
+
+Changing words in `content.js` does not change the recordings in `../audio/`.
+
+## Sources
+Ayatollah Sayyid Ali al-Sistani, *Islamic Laws*, rulings 235-343: https://www.sistani.org/english/book/48/2154/ (method), 2155, 2156 (duas, ruling 263), 8295 (conditions), 2157, 2158, 2159, 2160. Rulings are in our own words. That rinsing the mouth and nose is best done three times is the common ruling of the fuqaha and has no number there. The page has not been reviewed by a scholar.
+
+## Sound
+All voices are AI. Arabic: Supertonic 3, the best of several takes compared with the expected letters and vowels. English and Urdu: Kokoro 82M (Urdu reads the Devanagari `hi`).
