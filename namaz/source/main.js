@@ -39,7 +39,7 @@ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=
 // ---------- audio
 const player=new Audio(); player.preload='auto'
 const clipUrl=(kind,id)=>{const l=LINES[id]
-  if(kind==='ar') return l.q ? quranUrl(S.qari,l) : `audio/ar/${S.voice}/${l.clip||id}.mp3`
+  if(kind==='ar') return l.q ? quranUrl(S.qari,l) : `audio/ar/${S.voice}/${l.clip||id}.mp3?2`
   return `audio/${S.lang}/${S.voice}/${kind}-${id}.mp3`}
 // a soft bell: time to move to the next posture
 let ctx=null; function bell(){ if(!ctx)return; const n=ctx.currentTime; [[528,.16],[1056,.05],[1587,.022]].forEach(([f,g])=>{const o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=f;o.connect(a);a.connect(ctx.destination);a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(g,n+.02);a.gain.exponentialRampToValueAtTime(.0001,n+1.7);o.start(n);o.stop(n+1.8)}) }
