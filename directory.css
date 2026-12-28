@@ -163,3 +163,5 @@ html[lang=ur] .subject-group h3{font:22px/1.65 'Urdu Typesetting',serif}
 @media(min-width:361px) and (max-width:780px) and (min-height:701px){
  body:has(.directory:not([hidden])) .identity .blessing{display:block;flex-basis:100%;font-size:15px;line-height:1.4}
 }
+
+.directory a.namaz-entry:is(:hover,:focus-visible){background:#1b5b49!important}
