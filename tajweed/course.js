@@ -14,7 +14,7 @@ const LESSONS = [
   blocks: [
     { h: "The meaning", p: "In ordinary Arabic, tajweed means making something better and more beautiful. As a subject, it is the knowledge of giving each letter and word of the Quran its proper sound, and of knowing where to stop and where to join." },
     { h: "It works at three levels", list: ["**Letters**: how each one is pronounced on its own.", "**Words**: how letters affect each other when they meet.", "**Sentences**: where to stop, where to carry on, and how to do both without changing the meaning."] },
-    { h: "Why it matters", p: "Every prayer includes Surah al-Hamd and another surah, and they need to be recited correctly. The book's point is that you need at least enough tajweed for that. Swapping one letter for another, such as ز for ض, or dropping a vowel or a shaddah, can invalidate the recitation." },
+    { h: "Why it matters", p: "Every prayer includes Surah al-Hamd and another surah, and they need to be recited correctly. The book's point is that you need at least enough tajweed for that. Swapping one letter for another, such as ز for ض, or dropping a shaddah, can invalidate the recitation." },
     { h: "Handling the Quran", p: "These are the rulings the book lists:", list: [
       "Touching the Quran's writing without wudu is not allowed, with the hand or any other part of the body. A translation may be touched, but not the name of Allah in any language.",
       "Wudu is recommended for carrying the Quran, reading it, or touching its margins.",
@@ -118,7 +118,7 @@ const LESSONS = [
     { note: "Several of these partner words are practice words set beside a Quranic word to train your ear. They are not all Quranic words themselves." }
   ],
   read: ["أَوَعَظْتَ", "بِبَعْضِ ذُنُوبِهِمْ", "فَمَنِ اضْطُرَّ", "أَنْقَضَ ظَهْرَكَ", "يَعَضُّ الظَّالِمُ"], listen: [["1:7", "ض twice"], ["94:3", "ض then ظ"]],
-  sort: { ask: "Which letter is highlighted?", bins: ["z sound", "Light th", "Heavy th", "Side of tongue"], items: [["[ذِ]كْرُهُمْ", 1, "ذ"], ["عَ[ظِ]يمَةٌ", 2, "ظ"], ["وَالْأَرْ[ضِ]", 3, "ض"], ["[زُ]وِّجَتْ", 0, "ز"], ["[ظَ]لَمُوا", 2, "ظ"], ["مَغْ[ضُ]وبِ", 3, "ض"], ["الَّ[ذِ]ينَ", 1, "ذ"], ["الْ[زَّ]ادِ", 0, "ز"]] },
+  sort: { ask: "Which letter is highlighted?", bins: ["z sound", "Light th", "Heavy th", "Side of tongue"], items: [["[ذِ]كْرُهُمْ", 1, "ذ"], ["عَ[ظِ]يمَةٌ", 2, "ظ"], ["وَالْأَرْ[ضِ]", 3, "ض"], ["[زُ]وِّجَتْ", 0, "ز"], ["[ظَ]لَمُوا", 2, "ظ"], ["مَغْ[ضُ]وبِ", 3, "ض"], ["الَّ[ذِ]ينَ", 1, "ذ"], ["ال[زَّ]ادِ", 0, "ز"]] },
   quiz: [
     ["How should Arabic و sound?", "Like w, with both lips rounded", ["Like v, with teeth on the lip", "Halfway between b and v"], "The teeth take no part."],
     ["ظ is the heavy partner of…", "ذ", ["ز", "د"], "Same place, tongue raised."],
@@ -331,7 +331,7 @@ const LESSONS = [
       "It is recommended to recite al-Qadr in the first rakʿah and al-Ikhlas in the second. Going through all five daily prayers without al-Ikhlas is disliked.",
       "Repeating the first rakʿah's surah in the second is disliked, except for al-Ikhlas. So is reciting al-Ikhlas in a single breath."] },
     { extra: "Sources number the prostration verse of Fussilat as 37 or 38. Rulings on prayer differ between scholars, so confirm these with your marja." },
-    { h: "Recommended touches", list: ["Say أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ before al-Hamd in the first rakʿah.", "Say Bismillah aloud in Zuhr and ʿAsr.", "Stop at the end of each verse.", "Say الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ when al-Hamd ends.", "Say كَذٰلِكَ اللّٰهُ رَبِّي after al-Ikhlas."] }
+    { h: "Recommended touches", list: ["Say أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ before you begin al-Hamd.", "Say Bismillah aloud in Zuhr and ʿAsr.", "Stop at the end of each verse.", "Say الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ when al-Hamd ends.", "Say كَذٰلِكَ اللّٰهُ رَبِّي after al-Ikhlas."] }
   ],
   read: ["قُرْبَةً إِلَى اللّٰهِ", "اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ", "وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", "مِنْ كُلِّ أَمْرٍ سَلَامْ"], listen: [["97:4", "and 97:5, for the two ways to stop"], ["112:4", "كُفُوًا"]],
   sort: { ask: "Correct or a slip?", bins: ["Correct", "Slip"], items: [["قُرْبَةً [إِلَى] اللّٰهِ", 0, "'Towards Allah'."], ["قُرْبَةً [إِلَّا] اللّٰهِ", 1, "A shaddah here changes it to 'except'."], ["اللّٰهُمَّ [صَ]لِّ", 0, "ص: send blessings."], ["اللّٰهُمَّ [سَ]لِّ", 1, "س changes the word."], ["عَبْ[دُ]هُ وَرَسُولُهُ", 0, "Dammah is right."], ["عَبْ[دَ]هُ وَرَسُولُهُ", 1, "The د takes a dammah."], ["خَلِيفَ[تُ]هُ", 0, "Dammah is right."]] },

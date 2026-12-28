@@ -1,7 +1,7 @@
 // Only lesson assets, public audio and the shared on-device model are cached.
 importScripts('../app-network.js')
 const root=self.registration.scope;
-const version='jb-tajweed-page-v5',audio='jb-tajweed-audio-v1',model='jb-quran-model-v1';
+const version='jb-tajweed-page-v6',audio='jb-tajweed-audio-v1',model='jb-quran-model-v1';
 // The first lesson may start loading before this worker takes control.
 const narration=Array.from({length:18},(_,i)=>new URL('audio/hi-'+String(i+1).padStart(2,'0')+'.mp3',root).href)
 const shared=new URL('../quran/',root).href;

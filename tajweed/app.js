@@ -11,28 +11,45 @@ const AT = s => /[A-Za-z]/.test(s) ? T(s) : A(s);
 /* ---------- sound: each button plays its words from al-Husary's verse recordings ---------- */
 const clean = s => s.replace(/[\[\]]/g, "").trim(), esc = s => s.replace(/"/g, "&quot;");
 const ICON = `<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6.5h3L9 3v12l-4-3.500H2z" fill="currentColor"/><path d="M11.500 6a4 4 0 010 6M13.500 3.800a7 7 0 010 10.400" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>`;
-const has = s => AUD[clean(s)];
+// Isolated letter sounds first, then the reciter's word clips. Everything here plays without the AI check.
+const letterSound = s => typeof shortSounds !== "undefined" && shortSounds[s] ? [0, 0, 0, 0, 0, s, "short"] : null;
+const has = s => letterSound(clean(s)) || AUD[clean(s)];
 const ear = (s, label = "Hear it") => has(s) ? `<button class="ear" data-h="${esc(clean(s))}">${ICON}${tr(label)}</button>` : "";
-const word = (v, big) => v[2] < 0 ? `<span class="chip">${A(v[5])}</span>` : `<button class="chip${big ? " wide" : ""}" data-v="${v.slice(0, 5).join()}" data-txt="${esc(v[5])}">${A(v[5])}${ICON}</button>`;
-const tap = m => m.split(" ، ").map(x => has(x) ? `<button class="hear" data-h="${esc(clean(x))}">${A(x)}${ICON}</button>` : A(x)).join(" ، ");
+const word = (v, big) => v[2] < 0 ? `<span class="chip">${A(v[5])}</span>` : `<button class="chip${big ? " wide" : ""}" data-v="${v.slice(0, 5).join()}" data-txt="${esc(v[5])}"${v[6] ? ` data-cut="${v[6]}"` : ""}>${A(v[5])}${ICON}</button>`;
+// Single letters inside the lesson text can be tapped too. They play in the word shown in the bar.
+const letterTap = m => m.split(" ").every(x => HEARD[x]) ? m.split(" ").map(x => `<button class="hear letter" data-letter="${x}" aria-label="${chooseText("Hear", "सुनें")} ${x}">${A(x)}</button>`).join(" ") : "";
+const tap = m => letterTap(m) || m.split(" ، ").map(x => has(x) ? `<button class="hear" data-h="${esc(clean(x))}">${A(x)}${ICON}</button>` : A(x)).join(" ، ");
 const TT = s => tr(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(RUN, tap);
-let ctx = null, node = null, turn = 0; const bufs = {}, bar = $("#now");
-const hush = (keepHindi = false) => { if(keepHindi !== true) $("#hindiAudio")?.pause(); turn++; if (node) { try { node.stop(); } catch {} node = null; } bar.hidden = true; };
-const packs = {}, bundle = n => packs[n] = packs[n] || fetch("audio/" + n + ".mp3").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { delete packs[n]; throw e; });
-const play = async (v, preview=false) => {
+let ctx = null, node = null, turn = 0, onHush = null; const bufs = {}, bar = $("#now");
+const hush = (keepHindi = false) => { if(keepHindi !== true) $("#hindiAudio")?.pause(); turn++; if (node) { try { node.stop(); } catch {} node = null; } bar.hidden = true; onHush?.(); };
+const clipId = v => v[6] || String(v[0]).padStart(3, "0") + String(v[1]).padStart(3, "0");
+// Fetch only the verse that is needed (about 100 KB) rather than its whole bundle, and keep it for offline use.
+const readVerse = async id => {
+  const [file, at, size] = PACK[id], url = "audio/" + file + ".mp3", key = new URL(url + "?part=" + id, location.href).href;
+  const box = await window.caches?.open("jb-tajweed-audio-v1").catch(() => null), hit = await box?.match(key).catch(() => null);
+  if (hit) return hit.arrayBuffer();
+  const r = await fetch(url, { headers: { Range: `bytes=${at}-${at + size - 1}` } }); if (!r.ok) throw Error("Audio unavailable");
+  let b = await r.arrayBuffer(); if (r.status !== 206) b = b.slice(at, at + size); if (b.byteLength !== size) throw Error("Incomplete audio");
+  box?.put(key, new Response(b.slice(0), { headers: { "Content-Type": "audio/mpeg" } })).catch(() => {}); return b;
+};
+const raw = {}, load = v => { const id = v[6] === "short" ? "short:" + v[5] : clipId(v); return raw[id] = raw[id] || (v[6] === "short" ? Promise.resolve(Uint8Array.from(atob(shortSounds[v[5]].split(",")[1]), c => c.charCodeAt(0)).buffer) : readVerse(id)).catch(e => { delete raw[id]; throw e; }); };
+const warm = v => { if (v && !navigator.connection?.saveData) load(v).catch(() => {}); };
+const play = async (v, preview=false, o={}) => {
   if (!preview) TajPractice.follow(v);
-  hush(); const me = turn, [s, a, from, to, stops, txt] = v, id = String(s).padStart(3, "0") + String(a).padStart(3, "0"), say = $("span", bar);
-  bar.hidden = preview; say.textContent = "Loading the recitation…";
+  hush(); const me = turn, [s, a, from, to, stops, txt] = v, short = v[6] === "short", id = short ? "short:" + txt : clipId(v), say = $("span", bar);
+  bar.hidden = preview; say.textContent = chooseText("Loading the recitation…", "तिलावत लोड हो रही है…");
   try {
+    // iPhone: play even when the ring switch is on silent. The recording window switches this back.
+    try { if (navigator.audioSession) navigator.audioSession.type = $("#voiceDialog").open ? "auto" : "playback"; } catch {}
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== "running") ctx.resume().catch(() => {});
-    bufs[id] = bufs[id] || bundle(PACK[id][0]).then(b => b.slice(PACK[id][1], PACK[id][1] + PACK[id][2])).then(b => new Promise((y, n) => ctx.decodeAudioData(b, y, n)));
+    bufs[id] = bufs[id] || load(v).then(b => new Promise((y, n) => ctx.decodeAudioData(b.slice(0), y, n)));
     const b = await bufs[id]; if (me !== turn) return;
     const t0 = Math.max(0, from / 1000 - .04), t1 = to ? Math.min(b.duration, to / 1000 + .05) : b.duration, g = ctx.createGain(), n = ctx.createBufferSource(), at = ctx.currentTime + .03;
     n.buffer = b; n.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + .02); g.gain.setValueAtTime(1, at + t1 - t0 - .04); g.gain.linearRampToValueAtTime(0, at + t1 - t0);
-    say.innerHTML = `${txt ? A(txt) + " " : ""}${chooseText("Al-Husary","अल-हुसरी")}, ${s}:${a}.${stops ? chooseText(" He stops here, so the last vowel changes."," यहाँ वक़्फ़ से आख़िरी हरकत बदलती है।") : ""}`; n.onended = () => { if (me === turn) { node = null; bar.hidden = true; } }; node = n; n.start(at, t0, t1 - t0);
+    say.innerHTML = short ? `${A(txt)} ${chooseText("Letter sound", "हर्फ़ की आवाज़")}` : `${txt ? A(txt) + " " : ""}${chooseText("Al-Husary","अल-हुसरी")}, ${s}:${a}.${stops ? chooseText(" He stops here, so the last vowel changes."," यहाँ वक़्फ़ से आख़िरी हरकत बदलती है।") : ""}`; n.onended = () => { if (me === turn) { node = null; bar.hidden = true; o.done?.(); } }; node = n; n.start(at, t0, t1 - t0); o.start?.(t1 - t0);
   } catch { delete bufs[id]; if (me === turn && preview) throw Error("Audio unavailable"); if (me === turn) say.textContent = tr("The sound didn't load. Check your connection and tap again."); }
 };
-document.addEventListener("click", e => { const b = e.target.closest("[data-h],[data-v],[data-letter]"); if (!b) return; if (b.dataset.h) play(AUD[b.dataset.h]); else if (b.dataset.letter) play(HEARD[b.dataset.letter]); else play([...b.dataset.v.split(",").map(Number), b.dataset.txt || ""]); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-h],[data-v],[data-letter]"); if (!b) return; if (b.dataset.h) play(has(b.dataset.h)); else if (b.dataset.letter) play(HEARD[b.dataset.letter]); else { const [s, a, from, to, stops] = b.dataset.v.split(",").map(Number); play([s, a, from, to, stops, b.dataset.txt || "", b.dataset.cut]); } });
 $("button", bar).onclick = hush;
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -156,7 +173,7 @@ class Fig {
 let raf = 0; const tick = () => { if (!raf) raf = requestAnimationFrame(function go(n) { live.forEach(f => f.step(n)); raf = live.size ? requestAnimationFrame(go) : 0; }); };
 const feel = k => { const v = L[k][7]; return v === 1 ? chooseText(" <b>Check:</b> put your fingers on your throat and feel it buzz."," <b>जाँचें</b> गले पर उँगलियाँ रखकर कंपन महसूस करें।") : v === 0 ? chooseText(" <b>Check:</b> no buzz in the throat, only breath."," <b>जाँचें</b> गले में कंपन नहीं, सिर्फ़ साँस।") : ""; };
 const describe = k => `<span class="hw"><button class="ear" data-letter="${k}">${ICON}${tr("Hear it in")} ${A(HEARD[k][5])}</button></span><b>${k in L && k.length < 2 ? A(k) + " " : A(k) + " "}${tr(L[k][0])}</b>. ${tr(L[k][5])}. ${tr(L[k][6])}${feel(k)}${HEAVY.includes(k) ? chooseText(" This is a heavy letter."," यह भारी हर्फ़ है।") : ""}`;
-const speedBtns = () => `<div class="row" style="margin-top:10px"><button data-again>${tr("Play again")}</button><button data-slow aria-pressed="false">${tr("Slow motion")}</button></div>`;
+const speedBtns = () => `<div class="row speed" style="margin-top:10px"><button data-again>${tr("Play again")}</button><button data-slow aria-pressed="false">${tr("Slow motion")}</button></div>`;
 const speed = (el, figs) => { $("[data-again]", el).onclick = () => figs().forEach(f => f.play()); const b = $("[data-slow]", el); b.onclick = () => { const s = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", s); figs().forEach(f => { f.slow = s ? 2.4 : 1; f.play(); }); }; };
 const pick = (box, b) => $$("button", box).forEach(x => x.setAttribute("aria-pressed", x === b));
 
@@ -239,32 +256,75 @@ const sorter = (el, s) => {
 };
 const quiz = (el, Q, key, pass, after) => {
   let got = 0, n = 0; el.innerHTML = Q.map((q, i) => `<div class="q" data-q="${i}"><h3>${i + 1}. ${T(q[0])}</h3><div class="opts">${mix([q[1], ...q[2]]).map(o => `<button data-r="${o === q[1] ? 1 : 0}">${AT(o)}</button>`).join("")}</div><p class="fb" aria-live="polite"></p></div>`).join("") + `<div class="res" aria-live="polite"></div>`;
-  phonePager($$(".q",el),chooseText("Question","सवाल"),1)
+  const pager = phonePager($$(".q",el),chooseText("Question","सवाल"),1);
   $$(".q", el).forEach(box => $$("button", box).forEach(b => b.onclick = () => {
     const y = b.dataset.r === "1", q = Q[box.dataset.q]; if (y) got++; n++; $$("button", box).forEach(x => { x.disabled = true; if (x.dataset.r === "1") x.classList.add("right"); else if (x === b) x.classList.add("wrong"); else x.classList.add("dim"); }); $(".fb", box).innerHTML = `<b>${y ? tr("Correct.") : tr("Not quite.")}</b> ${T(q[3])}`; if (!y && q.n) $(".fb", box).innerHTML += ` <a href="#lesson-${q.n}">${chooseText("Review lesson","पाठ दोहराएँ")} ${q.n}</a>`;
+    if (n < Q.length && +box.dataset.q < Q.length - 1) { $(".fb", box).insertAdjacentHTML("beforeend", `<button class="main nextQ">${chooseText("Next question", "अगला सवाल")}</button>`); $(".nextQ", box).onclick = () => { pager.lastElementChild.click(); }; }
     if (n === Q.length) { score(key, got); const w = got >= pass; $(".res", el).innerHTML = `<div class="rule"><h3>${got} / ${Q.length} · ${w ? tr("Passed") : chooseText(`You need ${pass} to pass`,`पास होने के लिए ${pass} सही जवाब चाहिए`)}</h3><p class="row" style="margin-top:12px"><button data-re>${tr("Try again")}</button>${w && after ? after : ""}</p></div>`; $("[data-re]", el).onclick = () => { quiz(el, mix(Q), key, pass, after); el.scrollIntoView({ block: "start" }); }; }
   }));
 };
+/* ---------- listen and repeat: the reciter says each word, then leaves a pause for the learner ---------- */
+const listenGroups = l => {
+  const seen = new Set(), pickAll = list => list.map(x => typeof x === "string" ? { t: clean(x), v: has(x) } : { t: x[5], v: x[2] < 0 ? null : x }).filter(x => x.v && x.t && !seen.has(x.t) && seen.add(x.t));
+  const taught = l.blocks.flatMap(b => [...(b.ex || []).map(e => e[0]), ...(b.pairs || []).flatMap(p => [p[0], p[1]])]);
+  let main = pickAll(l.read); if (main.length < 4) main = [...main, ...pickAll(taught)];
+  const more = pickAll([...taught, ...(MORE[l.n] || []), ...(TYPED[l.n] || [])]);
+  const verses = [...l.listen.map(([r, note]) => { const [s, a] = r.split(":").map(Number), k = clipId([s, a]); return { t: library.verses[k]?.words.join(" ") || r, v: [s, a, 0, 0, 0, ""], note: `${r} · ${T(note)}` }; }), ...pickAll(PRACTICE[l.n] || [])];
+  return [[chooseText("Main words", "ख़ास लफ़्ज़"), main], [chooseText("More words", "और लफ़्ज़"), more], [chooseText("Verses", "आयतें"), verses]].filter(g => g[1].length);
+};
+const listenBox = (el, l) => {
+  const G = listenGroups(l); let g = 0, i = 0, times = 1, round = 0, on = false, mine = false, timer = 0;
+  el.innerHTML = `${G.length > 1 ? `<div class="row seg lrGroups" role="group" aria-label="${chooseText("What to practise", "क्या सुनना है")}">${G.map((x, j) => `<button data-g="${j}" aria-pressed="${j === 0}">${x[0]} (${x[1].length})</button>`).join("")}</div>` : ""}
+  <button class="lrWord" aria-label="${chooseText("Hear it again", "फिर सुनें")}"></button><p class="lrNote small mut" hidden></p><p class="lrSay" role="status"></p><div class="lrGap"><b></b></div>
+  <div class="lrKeys"><button data-back aria-label="${chooseText("Previous word", "पिछला लफ़्ज़")}">‹</button><button class="main" data-go></button><button data-next aria-label="${chooseText("Next word", "अगला लफ़्ज़")}">›</button></div>
+  <div class="row seg lrTimes" role="group" aria-label="${chooseText("Repeat each word", "हर लफ़्ज़ कितनी बार")}"><span class="small mut">${chooseText("Repeat each word", "हर लफ़्ज़ दोहराएँ")}</span>${[1, 2, 3].map(n => `<button data-n="${n}" aria-pressed="${n === 1}">${n}×</button>`).join("")}</div>`;
+  const say = $(".lrSay", el), gap = $(".lrGap b", el), wordBox = $(".lrWord", el), go = $("[data-go]", el), list = () => G[g][1];
+  const rest = () => { clearTimeout(timer); gap.style.transition = "none"; gap.style.width = "0"; };
+  const paint = () => { const x = list()[i]; wordBox.innerHTML = A(x.t) + ICON; wordBox.toggleAttribute("data-long", x.t.length > 26); $(".lrNote", el).hidden = !x.note; $(".lrNote", el).innerHTML = x.note || ""; go.textContent = on ? chooseText("Pause", "रोकें") : i || round ? chooseText("Carry on", "आगे सुनें") : chooseText("Play all", "सब सुनें"); $("[data-back]", el).disabled = i === 0; $("[data-next]", el).disabled = i === list().length - 1; };
+  const count = () => `${i + 1} / ${list().length}`;
+  const speak = async () => {
+    rest(); paint(); let long = 1; say.textContent = count() + " · " + chooseText("Listen", "सुनें"); warm(list()[i + 1]?.v);
+    mine = true; const p = play(list()[i].v, true, { start: d => { long = d; }, done: () => {
+      say.innerHTML = count() + " · <b>" + chooseText("Now you say it", "अब आप पढ़ें") + "</b>"; if (!on) return;
+      const wait = Math.max(1600, long * 1300 + 700); gap.offsetWidth; gap.style.transition = `width ${wait}ms linear`; gap.style.width = "100%";
+      timer = setTimeout(() => { if (++round < times) return speak(); round = 0; if (i < list().length - 1) { i++; speak(); } else { on = false; i = 0; rest(); paint(); say.textContent = chooseText("Finished. Play them again, or go on to the next step.", "पूरा हुआ। फिर सुनें या अगले भाग पर जाएँ।"); } }, wait);
+    } }); mine = false;
+    try { await p; } catch { on = false; rest(); paint(); say.textContent = tr("The sound didn't load. Check your connection and tap again."); }
+  };
+  const stop = () => { on = false; round = 0; rest(); paint(); };
+  onHush = () => { if (!mine && el.isConnected) { const was = on; stop(); if (was) say.textContent = count() + " · " + chooseText("Paused", "रुका हुआ"); } };
+  go.onclick = () => { if (on) { hush(); return; } on = true; speak(); };
+  wordBox.onclick = () => { round = 0; speak(); };
+  $("[data-back]", el).onclick = () => { i--; round = 0; speak(); }; $("[data-next]", el).onclick = () => { i++; round = 0; speak(); };
+  $$("[data-n]", el).forEach(b => b.onclick = () => { times = +b.dataset.n; pick($(".lrTimes", el), b); });
+  $$("[data-g]", el).forEach(b => b.onclick = () => { hush(); g = +b.dataset.g; i = 0; pick($(".lrGroups", el), b); stop(); idle(); });
+  const idle = () => { say.textContent = chooseText(`${list().length} to hear. Tap Play all, or tap the word.`, `${list().length} मिसालें। सब सुनें दबाएँ या लफ़्ज़ पर दबाएँ।`); warm(list()[0].v); };
+  paint(); idle();
+};
+
 /* ---------- pages ---------- */
 const B = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ", SAL = "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ";
 const FATIHA = [["Salawat", [SAL]], ["Surah al-Fatihah", [B, "الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ", "الرَّحْمٰنِ الرَّحِيمِ", "مَالِكِ يَوْمِ الدِّينِ", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"]], ["Surah al-Ikhlas, three times", [B, "قُلْ هُوَ اللّٰهُ أَحَدٌ", "اللّٰهُ الصَّمَدُ", "لَمْ يَلِدْ وَلَمْ يُولَدْ", "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ"]], ["Dua", ["اَللّٰهُمَّ اغْفِرْ لَهُمَا وَارْحَمْهُمَا وَاحْشُرْهُمَا مَعَ مُحَمَّدٍ وَآلِ مُحَمَّدٍ"]]];
+// Verse references for the lines above, so each one can be heard.
+const heardLine = (part, j) => part === 1 ? [1, j + 1] : part === 2 ? (j ? [112, j] : [1, 1]) : null;
 const app = $("#app"), allQ = () => LESSONS.flatMap(l => l.quiz.map(q => Object.assign([...q], { n: l.n })));
 const nextUp = () => LESSONS.find(l => !isDone(l.n));
 function paintProgress() { const d = doneCount(), u = nextUp(), h = $("#prog"); if (!h) return; h.innerHTML = `<div class="bar"><b style="width:${d / 18 * 100}%"></b></div><p class="mut">${chooseText(`${d} of 18 lessons passed`,`18 में से ${d} पाठ पास`)}</p><p class="row"><a class="btn main" href="${u ? "#lesson-" + u.n : "#final-test"}">${u ? (d ? chooseText("Continue: ","आगे पढ़ें · ") : chooseText("Start: ","शुरू करें · ")) + tr(u.t) : tr("Take the final test")}</a></p>`; $$("[data-l]").forEach(a => { const y = isDone(+a.dataset.l); a.classList.toggle("done", y); $(".dot", a).innerHTML = y ? `<svg width="16" height="16" viewBox="0 0 16 16" aria-label="Passed"><path d="M3 8.5L6.5 12L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>` : a.dataset.l; }); }
 const home = () => {
-  app.innerHTML = `<div class="ded band"><div class="in">${A(B, "bis")}<p>${tr("A request for Surah al-Fatihah")}</p><h2>${tr("Taqui Ali Jaffry")} <span>${tr("and")}</span> ${tr("Zahid Hussain Jaffry")}</h2><p>${tr("Before you begin, please recite Surah al-Fatihah for them.")}</p><details><summary>${tr("Show the words")}</summary>${FATIHA.map(f => `<h3>${tr(f[0])}</h3>${f[1].map(x => A(x)).join("")}`).join("")}<p>${tr("O Allah, forgive them both, have mercy on them, and raise them with Muhammad and the family of Muhammad.")}</p></details></div></div><div class="hero band"><div class="in"><div><h1>${tr("Learn to recite with tajweed")}</h1><p>${tr("Choose a letter and watch where the tongue goes, how the lips move and where the breath escapes. Then work through 18 short lessons.")}</p><p class="cred">${tr("Based on the book")} ${A("تجوید قرآن کریم")} ${tr("by")} <b>${tr("Hujjat al-Islam Maulana Dr. Syed Rizwan Haider Rizvi")}</b>. <a href="#about-the-book">${tr("About the author and book")}</a></p><div id="prog"></div></div><div class="map" id="map"></div></div></div>
+  app.innerHTML = `<div class="ded band"><div class="in">${A(B, "bis")}<p>${tr("A request for Surah al-Fatihah")}</p><h2>${tr("Syed Taqui Ali Jaffry")} <span>${tr("and")}</span> ${tr("Syed Zahid Hussain Jaffry")}</h2><p>${tr("Before you begin, please recite Surah al-Fatihah for them.")}</p><details><summary>${tr("Show the words")}</summary>${FATIHA.map((f, k) => `<h3>${tr(f[0])}</h3>${f[1].map((x, j) => { const r = heardLine(k, j); return r ? `<button class="hear line" data-v="${r},0,0,0">${A(x)}${ICON}</button>` : A(x); }).join("")}`).join("")}<p>${tr("O Allah, forgive them both, have mercy on them, and raise them with Muhammad and the family of Muhammad.")}</p></details></div></div><div class="hero band"><div class="in"><div><h1>${tr("Learn to recite with tajweed")}</h1><p>${tr("Choose a letter and watch where the tongue goes, how the lips move and where the breath escapes. Then work through 18 short lessons.")}</p><p class="cred">${tr("Based on the book")} ${A("تجوید قرآن کریم")} ${tr("by")} <b>${tr("Hujjat al-Islam Maulana Dr. Syed Rizwan Haider Rizvi")}</b>. <a href="#about-the-book">${tr("About the author and book")}</a></p><div id="prog"></div></div><div class="map" id="map"></div></div></div>
   <div class="band"><div class="in">${UNITS.map(u => `<div class="unit"><div><h2>${tr(u[0])}</h2><p class="mut">${tr(u[1])}</p></div><ol>${u[2].map(n => { const l = LESSONS[n - 1]; return `<li><a href="#lesson-${n}" data-l="${n}"><span class="dot">${n}</span><span>${tr(l.t)}</span><span class="a" lang="ur" dir="rtl">${l.ar}</span></a></li>`; }).join("")}</ol></div>`).join("")}<p class="small mut">${tr("Pass a lesson by getting 4 of its 5 questions right.")} <button id="reset" style="min-height:44px">${tr("Reset my progress")}</button></p></div></div>`;
   W.mouth($("#map")); paintProgress(); const r = $("#reset"); let sure = false; r.onclick = () => { if (!sure) { sure = true; r.textContent = tr("Tap again to clear all progress"); return; } P = { r: Date.now(), s: {} }; save(); sure = false; r.textContent = tr("Progress cleared"); paintProgress(); };
 };
 const pw = s => has(s) ? `<button class="hear" data-h="${esc(clean(s))}">${A(s)}${ICON}</button>` : A(s);
-const block = b => `<section>${b.h ? `<h2>${T(b.h)}</h2>` : ""}${b.p ? `<p>${TT(b.p)}</p>` : ""}${b.w ? `<div class="wid" data-w="${b.w}"></div>` : ""}${b.after ? `<p class="after">${A(b.after)}</p>` : ""}${b.list ? `<ul>${b.list.map(x => `<li>${TT(x)}</li>`).join("")}</ul>` : ""}${b.pairs ? b.pairs.map(p => `<div class="pair" dir="rtl">${pw(p[0])}${pw(p[1])}<small dir="ltr">${T(p[2])}</small></div>`).join("") + `<p class="small mut">${tr("Read each pair from right to left.")}</p>` : ""}${b.ex ? `<div class="exs" dir="rtl">${b.ex.map(e => `<div>${pw(e[0])}${e[1] ? `<small dir="ltr">${T(e[1])}</small>` : ""}</div>`).join("")}</div>` : ""}${b.note ? `<div class="note"><p>${T(b.note)}</p></div>` : ""}${b.extra ? `<div class="note"><p><b>${tr("Beyond the book:")}</b> ${T(b.extra)}</p></div>` : ""}</section>`;
+const block = b => `<section class="teach">${b.h ? `<h2>${T(b.h)}</h2>` : ""}${b.p ? `<p>${TT(b.p)}</p>` : ""}${b.w ? `<div class="wid" data-w="${b.w}"></div>` : ""}${b.after ? `<p class="after">${A(b.after)}</p>` : ""}${b.list ? `<ul>${b.list.map(x => `<li>${TT(x)}</li>`).join("")}</ul>` : ""}${b.pairs ? b.pairs.map(p => `<div class="pair" dir="rtl">${pw(p[0])}${pw(p[1])}<small dir="ltr">${T(p[2])}</small></div>`).join("") + `<p class="small mut">${tr("Read each pair from right to left.")}</p>` : ""}${b.ex ? `<div class="exs" dir="rtl">${b.ex.map(e => `<div>${pw(e[0])}${e[1] ? `<small dir="ltr">${T(e[1])}</small>` : ""}</div>`).join("")}</div>` : ""}${b.note ? `<div class="note"><p>${T(b.note)}</p></div>` : ""}${b.extra ? `<div class="note"><p><b>${tr("Beyond the book:")}</b> ${T(b.extra)}</p></div>` : ""}</section>`;
 const lesson = n => {
   const l = LESSONS[n - 1], nx = LESSONS[n]; document.title = `${chooseText("Lesson","पाठ")} ${n}: ${tr(l.t)}`;
-  app.innerHTML = `<div class="top band"><div class="col"><span>${chooseText(`Lesson ${n} of 18`,`पाठ ${n} / 18`)}</span><h1>${tr(l.t)}</h1><span class="a" lang="ur" dir="rtl">${l.ar}</span><p>${T(l.goal)}</p><p class="by">${tr("From the book by Maulana Dr. Syed Rizwan Haider Rizvi")}</p></div></div><div class="band"><div class="col">${narration(n)}<div id="lessonAI"></div>${l.blocks.map(block).join("")}
-  <section><h2>${tr("Say it aloud")}</h2><p>${tr("Choose a practice item below. Tap a speaker to hear the reciter, then check your pronunciation.")}</p><div class="exs" dir="rtl">${l.read.map((x,i) => `<div>${pw(x)}<button class="checkItem" data-check="${i}">जाँचें · Check</button></div>`).join("")}</div><p class="row">${l.listen.map(x => `<span class="row"><button data-v="${x[0].replace(":", ",")},0,0,0">${ICON}${chooseText("Hear verse","आयत सुनें")} ${x[0]}</button><span class="small mut">${T(x[1])}</span></span>`).join("")}</p><div class="wid" id="rec"></div></section>${MORE[n] ? `<section><h2>${tr("More words from the book")}</h2><div class="chips" dir="rtl">${MORE[n].map(v => word(v)).join("")}${(TYPED[n] || []).map(x => `<span class="chip">${A(x)}</span>`).join("")}</div></section>` : ""}${PRACTICE[n] ? `<section><h2>${tr("Practice verses from the book")}</h2><p>${T(PTASK[n])} ${tr("Then listen and check.")}</p><div class="chips" dir="rtl">${PRACTICE[n].map(v => word(v, 1)).join("")}</div></section>` : ""}
+  app.innerHTML = `<div class="top band"><div class="col"><span>${chooseText(`Lesson ${n} of 18`,`पाठ ${n} / 18`)}</span><h1>${tr(l.t)}</h1><span class="a" lang="ur" dir="rtl">${l.ar}</span><p>${T(l.goal)}</p><p class="by">${tr("From the book by Maulana Dr. Syed Rizwan Haider Rizvi")}</p></div></div><div class="band"><div class="col">${narration(n)}<button class="quickListen">${ICON}${chooseText("Listen and repeat", "सुनें और दोहराएँ")}</button>${l.blocks.map(block).join("")}
+  <section id="listen"><h2>${chooseText("Listen and repeat", "सुनें और दोहराएँ")}</h2><p>${chooseText("Hear each one, then say it in the pause. You don't need the microphone or AI.", "हर मिसाल सुनें और रुकने पर ख़ुद पढ़ें। माइक या एआई की ज़रूरत नहीं है।")}</p><div class="wid lr"></div></section>
+  <section><h2>${tr("Say it aloud")}</h2><p>${tr("Tap a word to hear it, then say it. The AI check is optional.")}</p><div class="exs" dir="rtl">${l.read.map((x,i) => `<div>${pw(x)}<button class="checkItem" data-check="${i}">${chooseText("AI check", "एआई जाँच")}</button></div>`).join("")}</div><p class="row hearVerses">${l.listen.map(x => `<span class="row"><button data-v="${x[0].replace(":", ",")},0,0,0">${ICON}${chooseText("Hear verse","आयत सुनें")} ${x[0]}</button><span class="small mut">${T(x[1])}</span></span>`).join("")}</p><div class="wid" id="rec"></div></section><div id="lessonAI"></div>${MORE[n] ? `<section><h2>${tr("More words from the book")}</h2><div class="chips" dir="rtl">${MORE[n].map(v => word(v)).join("")}${(TYPED[n] || []).map(x => has(x) ? `<button class="chip" data-h="${esc(clean(x))}">${A(x)}${ICON}</button>` : `<span class="chip">${A(x)}</span>`).join("")}</div></section>` : ""}${PRACTICE[n] ? `<section><h2>${tr("Practice verses from the book")}</h2><p>${T(PTASK[n])} ${tr("Then listen and check.")}</p><div class="chips" dir="rtl">${PRACTICE[n].map(v => word(v, 1)).join("")}</div></section>` : ""}
   <section><h2>${tr("Practise")}</h2><div class="wid" id="sort"></div></section><section><h2>${tr("Check yourself")}</h2><p>${tr("Get 4 of 5 right to pass the lesson.")}</p><div id="quiz"></div></section><section><h2>${tr("The book's review questions")}</h2><p>${tr("Answer these aloud or in a notebook, without looking back.")}</p><ol>${ASK[n].map(q => `<li>${T(q)}</li>`).join("")}</ol></section>
   <div class="row" style="justify-content:space-between">${n > 1 ? `<a class="btn" href="#lesson-${n - 1}">${tr("Previous lesson")}</a>` : "<span></span>"}<a class="btn" href="${nx ? "#lesson-" + (n + 1) : "#final-test"}">${nx ? chooseText("Next: ","अगला पाठ · ") + tr(nx.t) : tr("Final test")}</a></div></div></div>`;
-  $$("[data-w]").forEach(e => W[e.dataset.w](e, n === 2 ? "ع" : n === 3 ? "ض" : undefined)); TajPractice.attach(l,play,hush); sorter($("#sort"), l.sort); quiz($("#quiz"), l.quiz, "l" + n, 4, nx ? `<a class="btn main" href="#lesson-${n + 1}">${tr("Next lesson")}</a>` : `<a class="btn main" href="#final-test">${tr("Final test")}</a>`);
+  $$("[data-w]").forEach(e => W[e.dataset.w](e, n === 2 ? "ع" : n === 3 ? "ض" : undefined)); TajPractice.attach(l,play,hush); listenBox($(".lr"), l); $(".quickListen").onclick = () => { if (!goStep("listen")) $("#listen").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); }; sorter($("#sort"), l.sort); quiz($("#quiz"), l.quiz, "l" + n, 4, nx ? `<a class="btn main" href="#lesson-${n + 1}">${tr("Next lesson")}</a>` : `<a class="btn main" href="#final-test">${tr("Final test")}</a>`);
   const hindiAudio=$("#hindiAudio");
   hindiAudio.onplay=()=>hush(true);
   hindiAudio.onloadedmetadata=()=>hindiAudio.closest("aside").querySelector("[role=status]").hidden=true;
@@ -301,6 +361,60 @@ function phonePager(nodes, title, perPage=1, names=[], anchor=null) {
   ;(anchor || list[0]).before(bar)
   select(0,false)
   return bar
+}
+// One short step at a time on a phone, with Back and Next always under the thumb.
+let goStep = () => false
+function lessonSteps(sections, ai) {
+  const steps = [], teach = section => section.classList.contains('teach')
+  sections.forEach((section, i) => {
+    const last = steps.at(-1), heading = section.querySelector('h2')?.textContent
+    // A heading with a line or two of text shares a screen with what follows it.
+    if (last?.brief && teach(section) && !section.querySelector('.wid,.pair,.exs') && section.textContent.length < 200) { last.nodes.push(section); last.brief = false; return }
+    const brief = teach(section) && !section.querySelector('.wid,.exs,.pair,ul,ol') && section.textContent.length < 240
+    const wid = teach(section) && section.querySelector(':scope > .wid'), words = wid ? section.textContent.length - wid.textContent.length : 0
+    if (wid && words > (i ? 130 : 60)) {
+      const name = heading || chooseText('Section', 'भाग')
+      steps.push({ nodes: [section], part: 'read', name }, { nodes: [section], part: 'do', name: name + ' · ' + chooseText('try it', 'ख़ुद करें') })
+      return
+    }
+    steps.push({ nodes: [section], brief, name: heading ? heading.replace(/^\d+\. /, '') : last ? last.name.replace(/ · \d$/, '') + ' · 2' : chooseText('Section', 'भाग') })
+  })
+  steps.push({ nodes: [ai], name: chooseText('AI check (optional)', 'एआई जाँच (ज़रूरी नहीं)') })
+  const top = document.createElement('div'), foot = document.createElement('div'), n = +location.hash.slice(8)
+  top.className = 'stepTop'
+  top.innerHTML = `<select aria-label="${chooseText('Go to a step', 'भाग चुनें')}"></select><button>${ICON}${chooseText('Listen', 'सुनें')}</button>`
+  foot.className = 'stepFoot'
+  foot.innerHTML = '<button></button><span></span><button class="main"></button>'
+  const [menu, hear] = top.children, [back, count, next] = foot.children
+  steps.forEach((step, i) => menu.add(new Option((i + 1) + ' · ' + step.name, i)))
+  let at = 0
+  const show = i => {
+    at = i
+    menu.selectedIndex = i
+    steps.forEach(step => step.nodes.forEach(node => node.classList.add('phoneSkip')))
+    steps[i].nodes.forEach(node => { node.classList.remove('phoneSkip'); if (steps[i].part) node.dataset.part = steps[i].part })
+    document.body.dataset.step = i
+    count.textContent = (i + 1) + ' / ' + steps.length
+    foot.style.setProperty('--done', (i + 1) / steps.length * 100 + '%')
+    back.textContent = i ? chooseText('Back', 'पीछे') : chooseText('Previous lesson', 'पिछला पाठ')
+    back.disabled = !i && n === 1
+    next.textContent = i < steps.length - 1 ? chooseText('Next', 'आगे') : n < 18 ? chooseText('Next lesson', 'अगला पाठ') : tr('Final test')
+  }
+  const move = i => { hush(true); show(i); if (matchMedia('(max-width:800px)').matches) scrollTo(0, 0) }
+  back.onclick = () => at ? move(at - 1) : location.hash = 'lesson-' + (n - 1)
+  next.onclick = () => at < steps.length - 1 ? move(at + 1) : location.hash = n < 18 ? 'lesson-' + (n + 1) : 'final-test'
+  menu.onchange = () => move(menu.selectedIndex)
+  goStep = id => {
+    const i = steps.findIndex(step => step.nodes.some(node => node.id === id))
+    if (i < 0 || !matchMedia('(max-width:800px)').matches) return false
+    move(i)
+    return true
+  }
+  hear.onclick = () => goStep('listen')
+  $('#app .col > .narration').after(top)
+  $('#lessonAI').closest('.col').append(foot)
+  document.body.classList.add('steps')
+  show(0)
 }
 function phoneView() {
   const nav = document.querySelector('nav .in')
@@ -346,33 +460,18 @@ function phoneView() {
     const examples=chooseText('Examples','मिसालें')
     for (const section of sections) {
       for (const group of section.querySelectorAll('.exs,.chips,.cards,ul,ol')) {
-        const count=group.matches('.chips') ? (group.querySelector('.wide')?3:8) : group.matches('.cards')?6:4
+        const count=group.matches('.chips') ? (group.querySelector('.wide')?3:8) : group.matches('.cards')?6 : group.querySelector('.checkItem') && [...group.children].some(x=>x.querySelector('.a').textContent.length>16) ? 2 : 4
         phonePager(group.children,group.matches('ul,ol')?label:examples,count,[],group)
       }
       phonePager(section.querySelectorAll('.pair'),examples,3)
     }
-    const pages=[...sections,ai]
-    const names=[...sections.map(s=>s.querySelector('h2')?.textContent || label),chooseText('AI pronunciation','एआई उच्चारण जाँच')]
-    const bar=phonePager(pages,label,1,names,ai)
-    bar.classList.add('sectionPager')
-    const quick=document.createElement('button')
-    quick.className='quickAI'
-    quick.textContent=chooseText('AI check','एआई जाँच')
-    quick.onclick=()=>{const menu=bar.querySelector('select');menu.selectedIndex=pages.length-1;menu.onchange()}
-    bar.before(quick)
-    const picker=bar.querySelector('select')
-    const advance=document.createElement('button')
-    advance.className='advanceSection'
-    advance.textContent=chooseText('Next section','अगला भाग')+' ›'
-    advance.onclick=()=>{picker.selectedIndex++;picker.onchange();bar.scrollIntoView({block:'start'})}
-    sections.at(-1).after(advance)
-
+    lessonSteps(sections, ai)
   } else if ($('#gl')) phonePager($$('#gl tr'),chooseText('Terms','शब्द'),5,[],$('#gl table'))
   else if ($('#qf')) phonePager($$('#qf .cards > button'),chooseText('Facts','जानकारी'),4,[],$('#qf .cards'))
   else if ($('#ab')) phonePager($$('#ab section'),label,1,$$('#ab section').map(s=>s.querySelector('h2')?.textContent))
 }
 const route = () => {
-  hush();
+  onHush = null; hush(); goStep = () => false; document.body.classList.remove("steps"); delete document.body.dataset.step;
   TajPractice.detach(); live.clear(); const h = location.hash.slice(1), m = /^lesson-(\d+)$/.exec(h); document.title = tr("Quran tajweed course");
   if (m && LESSONS[m[1] - 1]) lesson(+m[1]); else if (h === "final-test") final(); else if (h === "glossary") gloss(); else if (h === "quran-facts") facts(); else if (h === "about-the-book") about(); else home(); phoneView(); scrollTo(0, 0);
 };

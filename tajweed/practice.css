@@ -180,3 +180,78 @@ button .bi{line-height:1.3}
  #app .col:has(>.sectionPager)>.row .btn{font-size:14px}
  #app .sectionPager+section,#app .sectionPager~section{scroll-margin-top:50px}
 }
+
+/* Listen and repeat */
+.lr{text-align:center}
+.lr .seg{justify-content:center}
+.lrWord{display:flex;width:100%;min-height:128px;margin:14px 0 6px;border:0;background:var(--soft);border-radius:16px;gap:14px;direction:rtl;padding:8px 14px}
+.lrWord .a{font-size:clamp(46px,9vw,64px);line-height:1.5;font-weight:400}
+.lrWord[data-long] .a{font-size:clamp(25px,5vw,32px);line-height:1.8}
+.lrWord svg{width:26px;height:26px;color:var(--hot);flex:none}
+#app .lrSay{max-width:none;margin:8px 0;min-height:27px}
+.lrGap{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.lrGap b{display:block;height:100%;width:0;background:var(--hot)}
+.lrKeys{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;gap:10px;max-width:440px;margin:0 auto 14px}
+.lrKeys button:not(.main){font:28px/1 system-ui;padding:0}
+.lrKeys button:disabled{opacity:.4}
+.lrTimes button{min-height:44px;padding:4px 14px}
+.quickListen{color:var(--hot);border-color:var(--hot);margin:0 0 22px}
+.hear.line{display:flex;margin:auto;justify-content:center;max-width:100%}
+#lessonAI #voiceListen{display:flex;flex-direction:row;margin:10px auto 0}
+#lessonAI #voiceListen[hidden]{display:none}
+.hear.letter{display:inline;padding:0 3px;text-decoration:underline dotted var(--hot) 2px;text-underline-offset:.3em}
+.stepTop,.stepFoot,.nextQ{display:none}
+
+@media screen and (max-width:800px){
+ body.steps{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ .steps #app .quickListen,.steps #app .col>.row:has(>a.btn){display:none}
+ .steps #app .col:has(>#lessonAI){display:flex;flex-direction:column;align-items:stretch}
+ .steps #app .col>*{flex-shrink:0}
+ html[lang=en] .steps #app .narration{order:2}
+ .steps:not([data-step="0"]) #app :is(.narration,.top .a,.top p){display:none}
+ .steps:not([data-step="0"]) #app .top h1{font-size:18px}
+ .steps:not([data-step="0"]) .creditsToggle{display:none}
+ .stepTop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 0 8px;position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0}
+ .stepTop select{width:100%;min-width:0;font:500 16px/1.4 system-ui;padding:4px 8px;min-height:44px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--soft)}
+ .stepTop button{color:var(--hot);border-color:var(--hot);min-height:44px;padding:4px 12px}
+ .stepFoot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;position:fixed;inset:auto 0 0 0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding:9px 3% calc(9px + env(safe-area-inset-bottom))}
+ .stepFoot::before{content:"";position:absolute;inset:-3px auto auto 0;height:3px;width:var(--done);background:var(--teal)}
+ .stepFoot button{min-height:46px;padding:6px 10px}
+ .stepFoot button:disabled{opacity:.4}
+ .stepFoot button:first-child{font-size:15px}
+ .stepFoot .main{background:var(--teal);border-color:var(--teal);color:#fff}
+ .steps #app :is(#atPractice,.hearVerses){display:none}
+ .steps [data-part=read]>.wid,.steps [data-part=do]>:not(.wid,h2){display:none!important}
+ .steps #app .wid .fig{max-width:min(190px,48vw)!important;margin-top:6px!important}
+ .steps #app .wid .keys{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .steps #app .wid :is([data-again],[data-slow]){min-height:40px;padding:4px 12px;font-size:14px}
+ .steps #app .wid:has(>.fig):has(>.speed){display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 10px;align-items:center}
+ .steps #app .wid:has(>.speed)>:not(.fig,.speed){grid-column:1/-1}
+ .steps #app .wid>.speed{flex-direction:column;align-items:stretch;margin:0!important}
+ .steps #app .wid:has(>.speed)>.fig{margin-inline:0!important;width:100%}
+ .steps #app .wid>.say+.speed{grid-column:1/-1;flex-direction:row}
+ .steps #app .wid:has(>.say+.speed)>.fig{grid-column:1/-1;margin-inline:auto!important}
+ .steps #app .rule{padding:8px 12px;margin-top:8px}
+ .steps #app .rule :is(p,.big){margin:2px 0}
+ .steps #app .rule .big{font-size:36px!important}
+ .steps #app .rule .ear{min-height:40px;padding:2px 12px}
+ html[lang=en] .steps #app .narration{grid-template-columns:auto minmax(0,1fr);gap:10px}
+ html[lang=en] .steps #app .narration>div>small,html[lang=en] .steps #app .narration>details,html[lang=en] .steps #app .narration h2 span[lang=hi]{display:none}
+ html[lang=en] .steps #app .narration h2 span{padding:0;font-size:14px}
+ html[lang=en] .steps #app .narration #hindiAudio{grid-column:2;grid-row:1}
+ #app .lr .lrNote{margin:4px 0 0;max-width:none}
+ .steps #app #rec{padding:0;border:0}
+ .steps #app .exs>div{padding:4px 10px 8px}
+ .steps #app .exs{margin-bottom:8px;gap:8px}
+ .steps #now{bottom:calc(65px + env(safe-area-inset-bottom));padding:5px 3%;gap:10px;font-size:14px;line-height:1.35}
+ .steps #jb-update{bottom:calc(74px + env(safe-area-inset-bottom))}
+ #app .nextQ{display:flex;margin-top:10px}
+ #app .lrWord{min-height:112px;margin:10px 0 4px}
+ #app .lr{padding:8px;border:0}
+ #app .lr .seg button{min-height:44px;font-size:14px;padding:4px 9px}
+ #app .lrGroups{flex-wrap:nowrap}
+ #app .lrGroups button{flex:1;line-height:1.25}
+ #app .lrTimes button{min-width:46px}
+ #app #listen p{margin:4px 0}
+ #app .lrKeys{margin-bottom:10px}
+}

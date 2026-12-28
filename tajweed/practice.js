@@ -24,7 +24,7 @@ const TajPractice=(()=>{
  function silence(){shortAudio?.pause();hush?.()}
  function fromText(text){
   const word=clean(text),clip=AUD[word];
-  if(clip)return excerpt(clip);
+  if(clip&&!shortSounds[word])return excerpt(clip);
   return {word,short:shortSounds[word]}
  }
  function group(name,list){
@@ -44,7 +44,7 @@ const TajPractice=(()=>{
   $('voiceTarget').value=String(i);
   $('voiceRef').textContent=ex.verse?'आयत / Verse '+ex.clip.slice(0,2).join(':'):(ex.short?'आवाज़ / Sound':'मिसाल / Example')+' '+(i+1);
   $('voicePreview').textContent=ex.word;
-  $('voiceNote').hidden=!!(ex.short||ex.clip);
+  $('voiceNote').hidden=!!(ex.short||ex.clip);$('voiceListen').hidden=!(ex.short||ex.clip);
   $('voicePreview').toggleAttribute('data-long',ex.word.length>28);
   $('checkNow').innerHTML=on?bi('जाँच शुरू करें','Start check'):bi('एआई चालू करें','Enable AI');
   $('sizeNote').hidden=on;
@@ -55,6 +55,7 @@ const TajPractice=(()=>{
  }
  function follow(v){
   if(!items.length||!v||session)return;
+  if(v[6]==='short'){const i=items.findIndex(ex=>ex.short&&ex.word===v[5]);if(i>=0)show(i);return}
   const full=!v[5]&&v[2]===0&&v[3]===0;
   let i=items.findIndex(ex=>full?ex.verse&&ex.key===verseKey(v[0],v[1]):ex.clip&&clipKey(ex.clip)===clipKey(v)&&ex.word===v[5]);
   if(i<0&&!full&&v[5]&&v[2]>=0){i=items.length;group('सुना हुआ / Heard in lesson',[excerpt(v)])}
@@ -65,6 +66,7 @@ const TajPractice=(()=>{
   $('lessonAI').innerHTML='<div class="voiceIntro"><h2>'+title+'</h2><div><button id="checkNow" class="primary" aria-haspopup="dialog"></button><small id="sizeNote">पहली बार / First use<br>~144 MB</small></div></div>'+
     '<div class="voiceChooser"><label for="voiceTarget">मिसाल चुनें / Choose an example</label><select id="voiceTarget"></select></div>'+
     '<div class="voiceStrip"><button id="voiceBack" aria-label="पिछली मिसाल / Previous example">‹</button><div><small id="voiceRef"></small><div id="voicePreview" dir="rtl" lang="ar" aria-live="polite"></div></div><button id="voiceNext" aria-label="अगली मिसाल / Next example">›</button></div>'+
+    label('voiceListen','🔊 सुनें','Listen')+
     '<small id="voiceNote" hidden>'+bi('सिर्फ़ पाठ · आवाज़ की मिसाल नहीं है।','Text practice · No model audio for this item.')+'</small>'+
     block('जाँच खोलें। रिकॉर्ड दबाएँ, ऊपर का अरबी पाठ पढ़ें और रोकें दबाएँ।','Open the check. Tap Record, read the Arabic above, then tap Stop.')+
     '<div class="voiceFoot"><small>'+bi('आवाज़ इसी डिवाइस पर रहती है।','Your voice stays on this device.')+'</small><button id="recordOnly" aria-haspopup="dialog"></button></div>';
@@ -75,6 +77,7 @@ const TajPractice=(()=>{
   group('और शब्द / More words',[...(MORE[l.n]||[]).map(v=>v[2]<0?{word:v[5]}:excerpt(v)),...(TYPED[l.n]||[]).map(fromText)]);
   $('rec').innerHTML='<button id="atPractice" class="primary"></button>'+label('recManual','ख़ुद रिकॉर्ड करें','Record yourself');
   bind('atPractice',()=>open(true,true));bind('recManual',()=>open(false));
+  bind('voiceListen',()=>{const ex=items[index];playClip(ex.short?[0,0,0,0,0,ex.word,'short']:ex.clip)});
   bind('voiceBack',()=>show(index-1));bind('voiceNext',()=>show(index+1));
   $('voiceTarget').onchange=e=>show(+e.target.value);
   bind('checkNow',()=>open(true));bind('recordOnly',()=>open(false));
@@ -159,6 +162,7 @@ const TajPractice=(()=>{
    silence();listen.pause();listen.hidden=true;checker.clear();busy(true);
    message('माइक की अनुमति दें।','Allow microphone access.');
    try{
+    try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch{}
     stream=await navigator.mediaDevices.getUserMedia({audio:true});
     if(!active()){drop();return}
     const chunks=[];rec=new MediaRecorder(stream);failed=false;

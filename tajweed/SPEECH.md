@@ -1,8 +1,10 @@
 # Tajweed pronunciation practice
 
-Each of the 18 lessons has an **AI pronunciation check** below the introduction. Pick an example or verse, then press **Enable AI** or **Start check**. Listen to the reference when available. Press **Record**, allow microphone access, read the displayed Arabic and press **Stop**. To practise without the speech model, use **Record yourself** or **Record without AI**.
+Every sound in the lessons plays without the AI check. **Listen and repeat** plays each word, then pauses for the learner to say it. It needs no microphone and no model download.
 
-हर पाठ की शुरुआत में **एआई से उच्चारण की जाँच** देखें। मिसाल या आयत चुनकर **एआई चालू करें** या **जाँच शुरू करें** दबाएँ। मिसाल की आवाज़ उपलब्ध हो तो पहले सुनें। **रिकॉर्ड करें** दबाएँ और माइक की अनुमति दें। पूरा अरबी पाठ पढ़ें और **रोकें** दबाएँ। रंग वाले हर्फ़ को देखें, सुझाव पढ़ें और फिर रिकॉर्ड करें।
+Each of the 18 lessons also has an optional **AI pronunciation check** below *Say it aloud*. On a phone it is the last step. Pick an example or verse, then press **Enable AI** or **Start check**. Listen to the reference when available. Press **Record**, allow microphone access, read the displayed Arabic and press **Stop**. To practise without the speech model, use **Record yourself** or **Record without AI**.
+
+पाठ की सभी आवाज़ें एआई के बिना चलती हैं। **सुनें और दोहराएँ** में हर लफ़्ज़ सुनें और रुकने पर ख़ुद पढ़ें। एआई की जाँच ज़रूरी नहीं है। करनी हो तो **आवाज़ से पढ़ें** के नीचे, या फ़ोन पर आख़िरी भाग में, **एआई से उच्चारण की जाँच** देखें। मिसाल या आयत चुनकर **एआई चालू करें** या **जाँच शुरू करें** दबाएँ। मिसाल की आवाज़ उपलब्ध हो तो पहले सुनें। **रिकॉर्ड करें** दबाएँ और माइक की अनुमति दें। पूरा अरबी पाठ पढ़ें और **रोकें** दबाएँ। रंग वाले हर्फ़ को देखें, सुझाव पढ़ें और फिर रिकॉर्ड करें।
 
 ## What is checked
 
@@ -10,7 +12,7 @@ The browser compares the likely letter and vowel sounds with the selected readin
 
 ## Privacy and offline use
 
-Speech runs locally in the browser. The microphone starts only on Record, and clips are discarded on closing the dialog or leaving a lesson. Enabling AI loads about 144 MB on first use, shared with the bilingual Quran course when stored in the same browser. The service worker caches the lessons, model files and audio bundles as loaded, subject to browser storage. The model needs WebAssembly SIMD and sufficient memory. Serving the site over HTTPS or localhost enables the microphone and offline cache. No API key is needed.
+Speech runs locally in the browser. The microphone starts only on Record, and clips are discarded on closing the dialog or leaving a lesson. Enabling AI loads about 144 MB on first use, shared with the bilingual Quran course when stored in the same browser. The service worker caches the lessons and model files, and each verse once it has been played, subject to browser storage. The model needs WebAssembly SIMD and sufficient memory. Serving the site over HTTPS or localhost enables the microphone and offline cache. No API key is needed.
 
 ## Credits and source
 
