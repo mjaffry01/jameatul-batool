@@ -4,6 +4,10 @@ const shell = 'jb-main-shell-v1'
 const book = 'books/living-islam/'
 const local = path => new URL(path,root).href
 const files = [
+  'studies/welcome.css','studies/editions.css',
+  'studies/garden.webp','studies/hyderabad.webp','studies/moon.webp','studies/water.webp',
+  'studies/recite.webp','studies/flight.webp','studies/lane.webp','studies/lamp.webp',
+  'studies/compass.webp','studies/study.webp','studies/lecture.webp','studies/seed.webp',
   '', 'DenyatClass_of_Hydrabad.html','Twelve_Imams.html','Marifat_e_Khuda.html',
   'studies/reader.css','studies/reader.js','studies/dawn.webp','studies/shrine.webp',
   'studies/cormorant.woff2','namaz/fonts/amiri-arabic.woff2','namaz/fonts/nastaliq-urdu.woff2',
@@ -39,6 +43,8 @@ self.addEventListener('fetch',event=>{
   }
   if(req.mode==='navigate' && (path==='' || path.endsWith('/') || path.endsWith('.html'))){
     appResource(event,shell,local(path.replace(/index\.html$/,'')),local('offline.html'))
+  } else if(path==='books/baqiyat-salihat/book.json' || path==='books/baqiyat-salihat/audio.json'){
+    appResource(event,shell,req.url)
   } else if(files.includes(req.url) || ['script','style'].includes(req.destination)){
     appResource(event,shell,req.url)
   }

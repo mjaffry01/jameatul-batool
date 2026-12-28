@@ -1,0 +1,221 @@
+@font-face{font-family:JBDisplay;src:url(cormorant.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:JBUrdu;src:url(../namaz/fonts/nastaliq-urdu.woff2) format('woff2');font-display:swap}
+@font-face{font-family:JBArabic;src:url(../namaz/fonts/amiri-arabic.woff2) format('woff2');font-display:swap}
+:root{--display:JBDisplay,Georgia,serif;--ivory:#fcfaf4;--honey:#f4d48b}
+
+@media screen{
+/* A walk through Hyderabad */
+[data-edition=deen]{--wine:#662638;--ink:#381d29}
+[data-edition=deen] body{background:var(--ivory);color:var(--ink)}
+[data-edition=deen] .site-header{background:#fffcf6;border-bottom:1px solid #e2d7c7}
+[data-edition=deen] .brand:lang(en){font:600 24px/1.2 var(--display)}
+[data-edition=deen] .class-hero,.mobile-index h1{
+ position:relative;isolation:isolate;color:#fff9ed;background:#431520;border-bottom:2px solid #d29756}
+.class-hero:before,.mobile-index h1:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,#300c1ee0,transparent 74%),url(hyderabad.webp) 72% 45%/cover}
+[dir=rtl] :is(.class-hero,.mobile-index h1):before{transform:scaleX(-1)}
+[data-edition=deen] .class-hero{padding-block:clamp(36px,4vw,70px)}
+.class-hero h1:lang(en){font:600 clamp(44px,5vw,76px)/1 var(--display);max-width:16ch;letter-spacing:-.025em;text-wrap:balance}
+.class-hero h1:lang(ur){font:clamp(26px,3vw,42px)/2 JBUrdu,serif}
+.class-hero a.primary,.mobile-index a.mobile-books{background:#ffe6b6;color:#431822;border-radius:8px;text-decoration:none;font-weight:600}
+[data-edition=deen] .section-head h2:lang(en){font:600 40px/1 var(--display)}
+.lecture-list,.mobile-index ul{counter-reset:lesson}
+.lecture-list .lesson,.mobile-index li{counter-increment:lesson}
+.lecture-list .lesson{border:0;border-bottom:1px solid #ddcfbf;background:transparent;border-radius:0}
+.lecture-list .lesson[open]{background:#fffef9;border-inline-start:3px solid #bb8241}
+.lecture-list summary{display:flex;align-items:center;gap:18px;color:var(--wine)}
+.lecture-list summary:after{content:"+";margin-inline-start:auto;font:25px Georgia}
+.lecture-list [open] summary:after{content:"−"}
+.lecture-list summary:before,.mobile-index button:before{
+ content:counter(lesson,decimal-leading-zero);font:600 18px/1 var(--display);color:#99502b;
+ border-inline-end:1px solid #dcbf93;padding-inline-end:14px}
+.lecture-list .lesson h3:lang(en){font:600 28px/1.15 var(--display)}
+.lecture-list .lesson h4,.mobile-reading h4{color:var(--wine)}
+.lecture-list .lesson p:lang(en),.mobile-reading p:lang(en){font-family:Georgia,serif}
+.lecture-list .lesson p:lang(ur),.mobile-reading p:lang(ur){font-family:JBArabic,serif}
+@media(max-width:700px){
+ [data-edition=deen] .brand:lang(en){font-size:clamp(17px,4.9vw,21px)}
+ .mobile-ready .mobile-reader{padding-top:0}
+ .mobile-index{overflow:auto}
+ .mobile-index h1{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;margin-inline:0;
+  padding:16px;min-height:clamp(105px,22dvh,194px);margin-top:10px;border-radius:12px;overflow:hidden;flex:none}
+ .mobile-index h1:lang(en){font:600 clamp(28px,7.8vw,44px)/1.04 var(--display)}
+ .mobile-index h1:lang(ur){font:clamp(21px,5.8vw,32px)/2 JBUrdu,serif}
+ .mobile-index h1 span{width:60%;text-wrap:balance}
+ .mobile-index h1:before{background:linear-gradient(90deg,#340d20ed,transparent 90%),url(hyderabad.webp) 78% 40%/cover}
+ .mobile-index button{justify-content:start;min-height:clamp(46px,8dvh,66px);padding-inline:6px;gap:14px}
+ .mobile-index button:lang(en){font:600 23px/1.2 var(--display)}
+ .mobile-index button:lang(ur){font:17px/2.3 JBUrdu,serif}
+ .mobile-index button .lesson-icon{margin-inline-start:auto}
+ .mobile-index a.mobile-books{padding-inline:18px;background:var(--wine);color:white;margin-block:4px 10px}
+ .mobile-lesson-heading{border-bottom:1px solid #d8b487;padding-block:5px;color:var(--wine)}
+ .mobile-lesson-heading h1:lang(en){font:600 24px/1.1 var(--display)}
+ .mobile-reading h4:lang(en){font:600 22px/1.1 var(--display)}
+}
+@media(max-height:480px) and (max-width:700px){.mobile-index h1{min-height:60px;padding-block:4px}.mobile-index h1 span{width:auto}}
+
+/* Guided movements. Keep the canvas and its touch targets unobstructed. */
+[data-edition=namaz]{--forest:#143354;--ink:#172c42;--soft:#e5edf5;--paper:#f7f6ef;--art:url(moon.webp);--shade:#091a35}
+[data-edition=wazu]{--forest:#07595b;--ink:#113c40;--soft:#e1f3ef;--paper:#f2f8f5;--art:url(water.webp);--shade:#043d40}
+:is([data-edition=namaz],[data-edition=wazu]) body:not(.with)>header{
+ display:grid;grid-template-columns:auto minmax(150px,1fr) repeat(5,auto);gap:7px;
+ position:relative;isolation:isolate;background:var(--shade);border-bottom:2px solid #c99c5e;padding:8px 1.5%}
+[data-edition=namaz] body:not(.with)>header{grid-template-columns:auto minmax(150px,1fr) repeat(6,auto)}
+:is([data-edition=namaz],[data-edition=wazu]) body>header:before{
+ content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--shade) 5%,transparent 63%),var(--art) 76% center/cover}
+:is([data-edition=namaz],[data-edition=wazu]) header :is(button,.hb):not(#openWith){
+ color:#fffdf3;background:color-mix(in srgb,var(--shade) 88%,transparent);border:1px solid #f9eac578;border-radius:10px;padding-inline:12px}
+:is([data-edition=namaz],[data-edition=wazu]) header :is(button,.hb):not(#openWith):hover{background:var(--forest);border-color:#fff}
+:is([data-edition=namaz],[data-edition=wazu]) #openWith{border-radius:10px;color:#182831;background:var(--honey)}
+:is([data-edition=namaz],[data-edition=wazu]) .ttl h1:lang(en){font:600 30px/1.05 var(--display)}
+:is([data-edition=namaz],[data-edition=wazu]) .ttl{text-shadow:0 1px 5px #081a25}
+:is([data-edition=namaz],[data-edition=wazu]) .transport{box-shadow:0 -2px 18px #0d21330f;background:linear-gradient(var(--paper),#fffefa);border-top:2px solid #d8b479}
+:is([data-edition=namaz],[data-edition=wazu]) .hd h2:lang(en){font:600 32px/1.1 var(--display);color:var(--forest)}
+:is([data-edition=namaz],[data-edition=wazu]) .ctl #play{box-shadow:0 0 0 3px var(--soft)}
+:is([data-edition=namaz],[data-edition=wazu]) .panel{background:#fffef9}
+@media(min-width:901px) and (max-width:1230px){
+ :is([data-edition=namaz],[data-edition=wazu]) header :is(button,.hb):not(#openWith),header #openWith{font-size:14px;padding-inline:7px}
+ :is([data-edition=namaz],[data-edition=wazu]) .back span+span,.ttl p{display:none}
+}
+@media(max-width:900px){
+ :is([data-edition=namaz],[data-edition=wazu]) body:not(.with)>header{
+  grid-template-columns:30px minmax(0,1fr) minmax(0,25%) minmax(0,21%);gap:5px;padding:5px 9px 8px}
+ :is([data-edition=namaz],[data-edition=wazu]) .ttl{order:0;display:block}
+ :is([data-edition=namaz],[data-edition=wazu]) .ttl h1:lang(en){font-size:25px}
+ :is([data-edition=namaz],[data-edition=wazu]) .ttl p{display:none}
+ :is([data-edition=namaz],[data-edition=wazu]) header :is(button,.hb):not(#openWith),header #openWith{font-size:13px;padding-inline:7px;text-align:center;white-space:normal;line-height:1.25}
+ :is([data-edition=namaz],[data-edition=wazu]) header #lang:lang(ur){font-size:17px;line-height:1.6}
+ :is([data-edition=namaz],[data-edition=wazu]) header .back{justify-content:center;padding:0;background:#07182a66;border-radius:8px}
+ :is([data-edition=namaz],[data-edition=wazu]) header .back span+span{display:none}
+ :is([data-edition=namaz],[data-edition=wazu]) header #shareBtn{grid-area:1/3}
+ :is([data-edition=namaz],[data-edition=wazu]) header #lang{grid-area:1/4;min-width:50px}
+ :is([data-edition=namaz],[data-edition=wazu]) header #openWith{grid-area:2/1/3/3}
+ :is([data-edition=namaz],[data-edition=wazu]) header #openGuide{grid-area:2/3/3/4;max-width:110px}
+ :is([data-edition=namaz],[data-edition=wazu]) header .hb{grid-area:2/4/3/5;max-width:90px}
+ [data-edition=namaz] header #openStudio{grid-area:2/3}
+ [data-edition=namaz] body:not(.with)>header{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+ [data-edition=namaz] header .ttl{grid-area:1/2/2/4}
+ [data-edition=namaz] body header #shareBtn{grid-area:1/4}
+ [data-edition=namaz] body header #lang{grid-area:1/5}
+ [data-edition=namaz] body header #openWith{grid-area:2/1/3/3}
+ [data-edition=namaz] body header #openGuide{grid-area:2/4;max-width:none}
+ [data-edition=namaz] body header .hb{grid-area:2/5;max-width:none}
+ :is([data-edition=namaz],[data-edition=wazu]) header:lang(ur) :is(button,.hb){line-height:2!important}
+ :is([data-edition=namaz],[data-edition=wazu]) .left{height:clamp(350px,62dvh,565px)}
+}
+
+
+@media(min-width:901px) and (max-width:1000px){
+ :is([data-edition=namaz],[data-edition=wazu]) header .ttl{visibility:visible;height:auto}
+ :is([data-edition=namaz],[data-edition=wazu]) .ttl h1:lang(en){font-size:24px}
+}
+@media(max-width:900px){
+ [dir=rtl]:is([data-edition=namaz],[data-edition=wazu]) body>header:before{transform:scaleX(-1)}
+ :is([data-edition=namaz],[data-edition=wazu]) .ttl h1{white-space:normal;line-height:2}
+ :is([data-edition=namaz],[data-edition=wazu]) .ttl h1:lang(ur){font-size:18px}
+ :is([data-edition=namaz],[data-edition=wazu]) header #shareBtn{gap:4px;padding-inline:3px}
+}
+@media(max-width:365px){
+ :is([data-edition=namaz],[data-edition=wazu]) header .ttl h1:lang(en){font-size:21px}
+ :is([data-edition=namaz],[data-edition=wazu]) header #shareBtn svg{display:none}
+ [data-edition=wazu] header .hb{padding-inline:2px}
+}
+@media(max-height:500px) and (max-width:900px){
+ :is([data-edition=namaz],[data-edition=wazu]) body:not(.with) .left{position:relative;height:425px}
+}
+
+@media(max-width:389px){
+ [data-edition=wazu] .ctl{flex-wrap:wrap;justify-content:center;gap:4px 14px}
+ [data-edition=wazu] .ctl .spd{flex:1 0 100%;margin:0}
+ [data-edition=wazu] .ctl .spd>span{display:block}
+ [data-edition=wazu] body:not(.with) .left{height:clamp(390px,68dvh,545px)}
+ [data-edition=wazu] #cap{padding-block:2px;font-size:14px}
+}
+@media(max-height:550px){
+ [data-edition=wazu] body:not(.with) .left{position:relative}
+}
+
+/* The reading desk */
+[data-edition=quran]{--deep:#0c3948;--leaf:#0c5d65;--mint:#e3f0ef;--paper:#f9f7ef;--ink:#153846}
+[data-edition=quran] .siteback{background:#0e3746;border-bottom:2px solid #ceab62}
+[data-edition=quran] .siteback a{font:600 18px/1.95 var(--display)}
+[data-edition=quran] :is(#stage,.lessonStage){
+ background:linear-gradient(180deg,#031a2844,#072f40 24%,#083949 70%,#062934),url(recite.webp) 82% top/100% auto no-repeat,#073544}
+[data-edition=quran] #stage>svg{opacity:.07}
+[data-edition=quran] :is(#stage,.lessonStage) .stagebar{color:#fff7e8;text-shadow:0 1px 4px #000}
+[data-edition=quran] :is(#stage,.lessonStage) .focus{text-shadow:0 2px 6px #082029}
+[data-edition=quran] #stage #play{background:#ffdf98;color:#062f3d}
+[data-edition=quran] #lessonAI{border-color:#ddc397;background:#fff8e9}
+[data-edition=quran] #journey{background:#e6eeec}
+[data-edition=quran] #grid .chosen{box-shadow:inset 0 -3px #cda05d}
+[data-edition=quran] article,[data-edition=quran] aside{box-shadow:0 4px 18px #0c394807}
+
+/* Recitation */
+[data-edition=tajweed]{--bg:light-dark(#fcfaf6,#211925);--teal:light-dark(#513158,#42294e);--ink:light-dark(#301f38,#faf2ff);--link:light-dark(#654068,#f6c7f0);--soft:light-dark(#f2eaf3,#402c4c);--line:light-dark(#d8cadf,#63486c);--mut:light-dark(#655468,#c9bace)}
+[data-edition=tajweed] nav{background:#341e40;border-bottom:2px solid #d4a960}
+[data-edition=tajweed] #app .hero{background:#392140;color:white}
+[data-edition=tajweed] #app .hero h1,[data-edition=tajweed] #app .top{
+ background:linear-gradient(90deg,#301835e6 0%,#3018358a 54%,transparent 90%),url(flight.webp) 78% 44%/cover,#392140;
+ color:white;text-shadow:0 1px 6px #220e28}
+[data-edition=tajweed] #app .hero h1{padding:24px 35% 24px 20px;border-radius:10px;border-bottom:1px solid #edae68}
+[data-edition=tajweed] #app :is(h1,h2):lang(en){font-family:var(--display);font-weight:600;letter-spacing:-.015em}
+[data-edition=tajweed] .hero .main{background:#ffe1ae;color:#392140;border-color:#ffe1ae}
+[data-edition=tajweed] .hero .bar b{background:var(--honey)}
+[data-edition=tajweed] #app .hero .cred{color:#f6dfcb;border-color:#d1ae8c75}
+[data-edition=tajweed] #app .top .by{color:#ffe6c6}
+[data-edition=tajweed] #app .ded{padding-block:14px;background:var(--bg)}
+[data-edition=tajweed] .ded .bis{font-size:37px}
+[data-edition=tajweed] .ded h2:lang(en){font-size:30px}
+@media(max-width:800px){
+ [data-edition=tajweed] #app .hero h1{min-height:92px;display:flex;align-items:center;margin:-2px 0 10px;padding:12px 36% 12px 14px;font-size:26px;line-height:1.06}
+ [data-edition=tajweed] #app .hero h1:lang(hi){font-size:22px;line-height:1.5}
+ [data-edition=tajweed] #app .top{background-image:linear-gradient(90deg,#2d133af5,#3018359e),url(flight.webp)}
+ [data-edition=tajweed] #app .top h1:lang(en){font-size:27px}
+ [data-edition=tajweed] #app .band h2:lang(en){font-size:24px}
+}
+/* Living Islam */
+[data-edition=living] body{background:#fbfaf2;color:#273c2d}
+[data-edition=living] .title{background:linear-gradient(90deg,#1c311edb 10%,#1b301dc4 39%,transparent 72%),url(lane.webp) 70% center/cover,#1b3223;
+ text-align:start;padding:clamp(26px,4vw,62px) 6vw;border-bottom:3px solid #c1944d;text-shadow:0 1px 6px #132713}
+[data-edition=living] .title h1{font:600 clamp(46px,5.4vw,82px)/1.1 var(--display);letter-spacing:-.035em;margin:6px 0}
+[data-edition=living] .title p{margin-inline:0}
+[data-edition=living] .title :is(div,p,small){max-width:55%;color:#fff4ce}
+[data-edition=living] .controls{background:#fffdf6;border-color:#e0d8be}
+[data-edition=living] .book h2{font-family:var(--display);font-weight:600;color:#214932}
+[data-edition=living] .context{background:#f3eedc;border-color:#b58b37}
+@media(max-width:740px){
+ [data-edition=living] .title{padding:14px 4%;background:linear-gradient(90deg,#142512f5 6%,transparent 95%),linear-gradient(0deg,#0d220ff5,transparent 78%),url(lane.webp) 78% center/cover}
+ [data-edition=living] .title h1{font-size:39px;margin:3px 0}
+ [data-edition=living] .title :is(p,small,div){max-width:none;line-height:1.35;margin:2px 0}
+ [data-edition=living] .title div{max-width:68%;margin-bottom:9px}
+ [data-edition=living] .reading .title{padding-block:4px}
+ [data-edition=living] .reading .title h1{font-size:24px}
+}
+/* Devotions by lamplight */
+[data-edition=abiding]{--deep:#392013;--brass:#f4ca82;--ink:light-dark(#422717,#f7eee3);--bg:light-dark(#fdfaf3,#211710);--field:light-dark(#f6ecdf,#39271e);--line:light-dark(#dbc9b2,#6b5144);--link:light-dark(#8a4619,#f6c688);--soft:light-dark(#6f5847,#d4c1b3)}
+[data-edition=abiding] .hero{display:block;background:linear-gradient(90deg,#2d120bf5 15%,#301509cc 40%,transparent 70%),url(lamp.webp) 75% 52%/cover,#35180a;color:#fff9ed;border-bottom:2px solid #cc9149}
+[data-edition=abiding] .hero>svg{display:none}
+[data-edition=abiding] .hero>div{padding-block:clamp(24px,3vw,54px);max-width:57%}
+[data-edition=abiding] .hero h1{font:600 clamp(40px,4.7vw,76px)/1 var(--display);letter-spacing:-.03em}
+[data-edition=abiding] .hero .ar{font:clamp(25px,2.6vw,40px)/1.5 JBArabic,serif}
+[data-edition=abiding] .hero .cta{margin-block:3px;border-radius:9px}
+[data-edition=abiding] .hero .cta.b{color:#fff2d6;border-color:#f0d5a9}
+[data-edition=abiding] .player{border-top:2px solid #d2a452}
+[data-edition=abiding] .player button{border-color:#dfc5a488}
+[data-edition=abiding] #main :is(h2,h3){font-family:var(--display);font-weight:600;line-height:1.2}
+@media(max-width:800px){
+ [data-edition=abiding] .hero{background:linear-gradient(0deg,#2f150a 36%,transparent 76%),linear-gradient(90deg,#291107ed 10%,transparent 88%),url(lamp.webp) 82% top/auto 65% no-repeat,#2f150a}
+ [data-edition=abiding] .hero>div{max-width:100%;padding-block:14px 10px}
+ [data-edition=abiding] .hero h1{font-size:clamp(33px,8.7vw,48px);max-width:62%;margin-bottom:20px}
+ [data-edition=abiding] .hero p{font-size:16px;line-height:1.55;margin-bottom:8px;text-shadow:0 1px 5px #2c1704}
+ [data-edition=abiding] .hero .cta{padding:9px 12px;font-size:15px;margin-inline:0 4px;min-height:44px}
+ [data-edition=abiding] .hero #stat{font-size:14px;margin-block:10px 0}
+}
+/* The offline page can appear at a nested URL. */
+[data-edition=offline] body{background:var(--ivory);padding-top:9vh;max-width:34rem}
+[data-edition=offline] h1{background:linear-gradient(90deg,#24132cd6 8%,#24132c91 58%,transparent 95%),url(flight.webp) 76% center/cover,#351931;
+ padding:44px 16px;color:white;border-radius:12px;font:600 31px/1 var(--display)}
+[data-edition=offline] p:lang(ur){font:20px/1.7 JBArabic,serif}
+[data-edition=offline] :is(a,button){background:#4d2c54;margin-block:4px;cursor:pointer}
+}

@@ -5,7 +5,7 @@ const version='jb-tajweed-page-v5',audio='jb-tajweed-audio-v1',model='jb-quran-m
 // The first lesson may start loading before this worker takes control.
 const narration=Array.from({length:18},(_,i)=>new URL('audio/hi-'+String(i+1).padStart(2,'0')+'.mp3',root).href)
 const shared=new URL('../quran/',root).href;
-const assets=['','../app-bridge.js','../app-ui.css','../manifest.webmanifest','../icons/app-192.png','../icons/app-180.png','app.js','hindi.js','audio.js','course.js','extra.js','practice.js','practice.css','speech-data.js','../quran/source/speech.js','../quran/source/feedback.js'].map(s=>new URL(s,root).href);
+const assets=['','../app-bridge.js','../app-ui.css','../studies/editions.css','../studies/cormorant.woff2','../studies/flight.webp','../manifest.webmanifest','../icons/app-192.png','../icons/app-180.png','app.js','hindi.js','audio.js','course.js','extra.js','practice.js','practice.css','speech-data.js','../quran/source/speech.js','../quran/source/feedback.js'].map(s=>new URL(s,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const pages=await caches.open(version);
  await pages.addAll(assets.map(url=>new Request(url,{cache:'reload'})));

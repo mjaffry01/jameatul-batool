@@ -6,7 +6,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  if(!page.ok)throw Error('Course unavailable');
  const cache=await caches.open(current);
  await saveResource(cache,scope,page);
- await cache.addAll(['../app-bridge.js','../app-ui.css','../manifest.webmanifest','../icons/app-192.png','../icons/app-180.png'].map(p=>new Request(new URL(p,scope),{cache:'reload'})));
+ await cache.addAll(['../app-bridge.js','../app-ui.css','../studies/editions.css','../studies/cormorant.woff2','../studies/recite.webp','../manifest.webmanifest','../icons/app-192.png','../icons/app-180.png'].map(p=>new Request(new URL(p,scope),{cache:'reload'})));
  await self.skipWaiting()
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -45,7 +45,7 @@ self.addEventListener('fetch',event=>{
  if(req.mode==='navigate'&&(clean===scope||clean===scope+'index.html')){
   appResource(event,current,scope);return
  }
- if(['../app-bridge.js','../app-ui.css','../manifest.webmanifest','../icons/app-192.png','../icons/app-180.png'].some(p=>new URL(p,scope).href===req.url)){
+ if(['../app-bridge.js','../app-ui.css','../studies/editions.css','../studies/cormorant.woff2','../studies/recite.webp','../manifest.webmanifest','../icons/app-192.png','../icons/app-180.png'].some(p=>new URL(p,scope).href===req.url)){
   appResource(event,current,req.url);return
  }
  if(clean.startsWith(scope+'speech/')&&clean.endsWith('.bin')){
