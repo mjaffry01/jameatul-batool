@@ -19,8 +19,9 @@ export class Clock {
   constructor(S,W,store,changed){ Object.assign(this,{S,W,store,changed}); this.known={}; try{this.known=JSON.parse(store.get('namaz-len'))||{}}catch{} this.parts=[]; this.at=0; this.done=ZERO(); this.kind='w'; this.w=1; this.a=1; this.boost=1; this.gap=Math.min(1,Math.max(.03,+store.get('namaz-gap')||.12)); this.spent=0; this.end=0; this.heardN=0 }
   // real length of a qari's recording, learnt from the recording itself
   learn(url,sec){ if(!(sec>0&&sec<900))return; const ms=Math.round(sec*1000); if(this.known[url]===ms)return; this.known[url]=ms; this.store.set('namaz-len',JSON.stringify(this.known)); this.changed() }
-  measure(urls){ this.queue=[...new Set(urls)].filter(u=>!this.known[u]); const next=()=>{const u=this.queue.shift(); if(!u)return; const a=new Audio(); let over=false; const end=()=>{if(over)return;over=true;clearTimeout(t);a.removeAttribute('src');next()}, t=setTimeout(end,8000)
-      a.preload='metadata'; a.onloadedmetadata=()=>{this.learn(u,a.duration);end()}; a.onerror=end; a.src=u}; next(); next() }
+  // one small player measures them one after another: phones allow only a few players on a page
+  measure(urls){ this.queue=[...new Set(urls)].filter(u=>!this.known[u]); if(this.probing)return; const a=this.probe||=new Audio(); a.preload='metadata'; this.probing=true; let t=0
+    const next=()=>{ clearTimeout(t); const u=this.queue.shift(); if(!u){this.probing=false;a.removeAttribute('src');return} a.onloadedmetadata=()=>{this.learn(u,a.duration);next()}; a.onerror=next; t=setTimeout(next,8000); a.src=u }; next() }
   line(id){ const L=LINES[id],{S}=this
     if(S.mode==='silent')return readTime(L.tr)
     if(!L.q)return (TIMES['ar/'+S.voice]?.[L.clip||id]??0)*10||readTime(L.tr)

@@ -55,14 +55,16 @@ let ctx=null; function bell(){ if(!ctx)return; const n=ctx.currentTime; [[528,.1
 const rateOf=k=>clock.rate(k)
 // Our own clips are fetched once, ahead of time, so that they start at once and repeats need no loading
 const ready_={}, fetching=new Set()
-async function prefetch(urls){ for(const u of new Set(urls)){ if(ready_[u]||fetching.has(u)||u.startsWith('http'))continue; fetching.add(u); try{const r=await fetch(u);if(r.ok)ready_[u]=URL.createObjectURL(await r.blob())}catch{} fetching.delete(u) } }
+async function prefetch(urls){ for(const u of new Set(urls)){ if(ready_[u]||fetching.has(u))continue; fetching.add(u)
+    try{const r=await fetch(u);if(r.ok)ready_[u]=URL.createObjectURL(await r.blob())}catch{ if(u.startsWith('http'))try{await fetch(u,{mode:'no-cors'})}catch{} }   // a qari's site may only allow the browser's own cache
+    fetching.delete(u) } }
 const stepClips=()=>steps.flatMap(s=>s.lines.map(l=>clipUrl('ar',l.id)))
 let skipWait=false
 const wait=(ms,my,kind='w')=>new Promise(r=>{
   clock.kind=kind; let left=ms, last=performance.now()
   const f=()=>{ if(my!==run||skipWait)return r(); const n=performance.now(); if(S.playing)left-=(n-last)*rateOf(kind); last=n
     if(left>0)setTimeout(f,Math.min(40,left/rateOf(kind)+1)); else r() }; f() })
-let sounding=false, voiceKind='t'
+let sounding=false, voiceKind='t', reuse=true, slowNet=false
 for(const e of ['loadedmetadata','playing'])player.addEventListener(e,()=>{setRate(player,rateOf(voiceKind));if(voiceKind==='q')clock.learn(player.clip||player.src,player.duration)})
 let finishSound=null, reading=null
 function sound(url,my,fallback,from=0,kind='t'){
@@ -72,10 +74,22 @@ function sound(url,my,fallback,from=0,kind='t'){
     let done=false, spent=0, at=performance.now()
     const end=()=>{if(done)return;done=true;sounding=false; spent+=Math.min(1000,performance.now()-at); if(my===run&&player.ended&&player.duration)clock.heard(spent-(player.duration-from)*1000/player.playbackRate);player.onended=player.onerror=null;clearInterval(guard);res()}
     finishSound=end
-    const fail=()=>{if(done)return;if(my===run)toast(t('noaudio'));done=true;sounding=false;clearInterval(guard);wait(fallback,my,kind).then(res)}
-    let quiet=0; const guard=setInterval(()=>{const n=performance.now();if(S.playing)spent+=n-at;at=n;if(my!==run)return end();if(S.playing&&player.readyState<2&&(quiet+=300)>9000)fail()},300)
-    player.onended=end; player.onerror=fail; player.clip=url; const src=ready_[url]||url; if(player.src===src&&player.readyState>=2&&!from&&!player.error)player.currentTime=0; else player.src=src; if(from)player.addEventListener('loadedmetadata',()=>{player.currentTime=from},{once:true}); setRate(player,rateOf(kind)); player.preservesPitch=true
-    if(S.playing)player.play().catch(e=>{if(e.name==='NotAllowedError'){setPlaying(false);toast(t('sound'))}})
+    const fail=()=>{if(done)return;if(my===run)toast(t('noaudio'));if(kind==='q')slowNet=true;done=true;sounding=false;player.onended=player.onerror=null;player.pause();clearInterval(guard);wait(fallback,my,kind).then(res)}
+    // The namaz must never stand still. If a phone pauses or stalls a recording, start it again; then load it again; then go on without it.
+    let quiet=0, still=0, pos=-1, tries=0
+    const load=again=>{ const src=!again&&ready_[url]||url; if(!again&&reuse&&player.src===src&&player.readyState>=2&&!from&&!player.error){player.currentTime=0;reused=true}
+        else{ const to=again&&pos>0?pos:from; player.src=src; if(to)player.addEventListener('loadedmetadata',()=>{player.currentTime=to},{once:true}) }
+        setRate(player,rateOf(kind)); player.preservesPitch=true }
+    const start=()=>player.play().catch(e=>{ if(e.name!=='NotAllowedError'||my!==run||done)return; if(W.on)fail(); else{setPlaying(false);toast(t('sound'))} })
+    let reused=false
+    const guard=setInterval(()=>{ const n=performance.now(); if(S.playing)spent+=n-at; at=n; if(my!==run)return end(); if(!S.playing||document.hidden){still=quiet=0;return}
+      if(player.ended||player.duration>0&&player.currentTime>=player.duration-.04)return ++still>1&&end()
+      if(player.currentTime!==pos&&player.currentTime>0&&!player.paused){pos=player.currentTime;still=quiet=0;return}
+      if(player.readyState<2&&!player.paused&&!tries){ if((quiet+=300)>(slowNet&&kind==='q'?3500:8000))fail(); return }
+      if(++still<4)return
+      still=0; tries++; if(reused)reuse=false
+      if(tries<=2)start(); else if(tries===3){load(true);start()} else if(tries>5)fail() },300)
+    player.onended=end; player.onerror=()=>{ if(player.src!==url&&player.src.startsWith('blob:')){load(true);start()} else fail() }; player.clip=url; load(); if(S.playing)start()
   })
 }
 let toastT; function toast(m){const n=$($('studio').open?'sToast':'toast');n.textContent=m;n.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>n.hidden=true,4200)}
@@ -224,11 +238,10 @@ function enterWith(explain){
   W.explain=explain; retime()
   try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch{}
   keepAwake(); if(document.documentElement.requestFullscreen&&matchMedia('(max-width:900px)').matches)document.documentElement.requestFullscreen().catch(()=>{})
-  prefetch(stepClips()); new Set(stepClips().filter(u=>u.startsWith('http'))).forEach(u=>{const a=new Audio();a.preload='auto';a.onloadedmetadata=()=>{if(u.startsWith('http'))clock.learn(u,a.duration)};a.src=u;warm.push(a)})
+  prefetch(stepClips())
   started=false; if(S.playing)S.playing=false; setPlaying(true); scrollTo(0,0) }
-const warm=[]
 function pick(k,v){S[k]=v;store.set('namaz-'+k,v);const i=S.i;rebuild();go(i,false)}
-function leaveWith(){ run++; W.on=false; $('duaBox').hidden=$('readBox').hidden=true; reading=null; skipWait=false; retimeOff=false; if($('afterDlg').open)$('afterDlg').close(); W.phase=''; delete document.body.dataset.phase; document.body.classList.remove('with'); warm.length=0; S.mode=W.mode||S.mode; 
+function leaveWith(){ run++; W.on=false; $('duaBox').hidden=$('readBox').hidden=true; reading=null; skipWait=false; retimeOff=false; if($('afterDlg').open)$('afterDlg').close(); W.phase=''; delete document.body.dataset.phase; document.body.classList.remove('with'); S.mode=W.mode||S.mode; 
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{}); $('countdown').hidden=$('turn').hidden=true; $('status').hidden=false; if(S.playing)setPlaying(false); player.pause(); started=false; settings(); go(0,false); keepAwake() }
 // the name is kept only while this page is open
 let who=''
@@ -247,7 +260,7 @@ function drawWith(){
 async function sayName(my){ $('turn').textContent=t('sayName'); $('turn').hidden=false; await wait(5000,my,'r'); $('turn').hidden=true; $('turn').textContent=t('yourTurn') }
 // ---------- one step after another
 async function play(){
-  if(W.on)return withMe(W.at||0)
+  if(W.on)return withMe(W.at||0).catch(e=>{ console.error(e); if(W.on&&S.playing&&W.phase==='pray'){W.at=Math.min(steps.length-1,S.i+(S.i===lastFault?1:0));lastFault=S.i;play();W.at=0} })   // never stop because of a fault: go on from this step
   if(S.mode!=='silent')prefetch(stepClips())
   const my=++run; if(player.src!==hush)player.pause(); mark(-1)
   const ok=()=>my===run
@@ -271,7 +284,7 @@ async function play(){
     S.i++; jumped=false
   }
 }
-let jumped=false, over=false
+let jumped=false, over=false, lastFault=-1
 function go(i,byUser=true){ const was=S.i; S.i=Math.max(0,Math.min(steps.length-1,i)); jumped=byUser&&!steps[S.i].first; over=false; $('duaBox').hidden=$('readBox').hidden=true; reading=null; skipWait=false; retimeOff=false; clock.enter(S.i)
   if(W.on){ if(W.phase==='explain'){ const back=i<was; while(S.i>0&&S.i<steps.length-1&&!steps[S.i].first)S.i+=back?-1:1 } $('countdown').hidden=$('turn').hidden=true; W.at=S.i }
   if(!S.playing){ run++; player.pause(); player.removeAttribute('src'); draw(); stage?.suggest(steps[S.i].view); moveTo(steps[S.i].pose); u=stageReduced?1:u; started=false } else { play(); W.at=0 } }
