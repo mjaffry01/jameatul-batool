@@ -30,7 +30,7 @@ export class Clock {
   // a dua or surah read after the namaz. Hadith al-Kisa lasts 10 minutes and Dua Kumayl 15 at 1x, so their voices are paced to fit.
   clip(id,i,lang='ar'){ const n=`d-${id}-${i}`, v=TIMES[lang+'/'+this.S.voice]?.[n]?this.S.voice:'m'; return {url:`audio/${lang}/${v}/${n}.mp3?3`,ms:(TIMES[lang+'/'+v]?.[n]??0)*10} }
   reading(id){ const D=DUAS[id],lang=D.voices?this.W.kisa:'ar',n=D.n||1,o={w:900,q:0,d:0,pace:1}
-    D.l.forEach((x,i)=>{const L=lineOf(x); o.w+=GAP*n; if(L.q&&lang==='ar'){const u=quranUrl(L.from?'husary':this.S.qari,L),w=WORDS.husary[L.q]; o.q+=n*((this.known[u]||(w?w[w.length-1][1]+500:1500+L.ar.length*105))-(L.from||0)*1000)} else o.d+=n*(this.clip(id,i,lang).ms||readTime(L.ar)*1.4)})
+    D.l.forEach((x,i)=>{const L=lineOf(x); o.w+=GAP*n; if(L.q&&lang==='ar'){const u=quranUrl(L.from?'husary':this.S.qari,L),w=WORDS.husary[L.q]; const all=this.known[u]||(w?w[w.length-1][1]+500:0); o.q+=n*(all?all-(L.from||0)*1000:1500+L.ar.length*105)} else o.d+=n*(D.own?Math.max(5000,readTime(L.ar)*2):this.clip(id,i,lang).ms||readTime(L.ar)*1.4)})
     if(D.min){ o.pace=Math.min(1.7,Math.max(.7,o.d/Math.max(1,D.min*60000-o.w-o.q))) }
     return o }
   readingTime(id){ const x=this.reading(id),{S}=this; return (x.w+x.d/x.pace)/S.speed+x.q/S.recite }
@@ -48,10 +48,10 @@ export class Clock {
       else { const ms=move(s.pose); if(!s.during)c.w+=ms+250; if(learn&&s.first){c.t+=x(s.exp);c.w+=500} }
       for(let round=1;round<=(withPray?s.rounds||1:1);round++) for(const l of s.lines){ const L=LINES[l.id],k=L.q?'q':'a',ms=this.line(l.id)
         if(l.pose)c.w+=withPray?move(l.pose,1100)*.8:move(l.pose)*.75
-        const times=withPray?(s.exp==='zahra'?(L.n||1):(s.exp==='ruku'||s.exp.startsWith('sajdah'))?+W.dhikr:(l.times||1)):Math.min(l.times||1,l.learn||99)
+        const times=withPray?(s.exp==='zahra'?(L.n||1):(s.exp==='ruku'||s.exp.startsWith('sajdah'))?+W.dhikr:(l.times||1)):s.exp==='zahra'?(L.n||1):Math.min(l.times||1,l.learn||99)
         for(let n=0;n<times;n++){ if(withPray&&l.hush&&n){c.w+=3600;continue}
           c[k]+=ms; if(L.named)c.r+=5000
-          if(!withPray)c.w+=260; else if(W.pace==='repeat'&&s.exp!=='zahra'&&times<8)c[k]+=ms*1.1+500; else c.w+=s.exp==='zahra'||times>8?60:650 }
+          if(!withPray)c.w+=s.exp==='zahra'?60:260; else if(W.pace==='repeat'&&s.exp!=='zahra'&&times<8)c[k]+=ms*1.1+500; else c.w+=s.exp==='zahra'||times>8?60:650 }
         if(learn&&l.first){c.t+=this.talk('m-'+l.id,L[S.lang]);c.w+=320} }
       if(pose!==s.pose&&s.pose==='sit')c.w+=move('sit')*.8
       c.w+=withPray?(s.exp==='takbir'||s.exp==='tk'?300:s.exp==='qiyam'?1200:1300):(s.lines.length?500:1500) })

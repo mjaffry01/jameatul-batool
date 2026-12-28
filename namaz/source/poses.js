@@ -81,6 +81,10 @@ export function buildPoses(woman) {
   P.sitTakbir = at(P.sit, { head:8,
     hand:both(s=>({ pos:V(.325,.70,s*.225-.035), q:frame(V(.05,1,-.06*s), V(-1,.05,0)) })),
     elbow:both(s=>V(.2,-.1,s*.75)) })
+  // the tasbih hangs over the fingers of the right hand
+  P.sitTasbih = at(P.sit, { head:25,
+    hand:{ L:P.sit.hand.L, R:{ pos:V(.355,.455,.150), q:frame(V(1,.10,-.42), V(.30,.42,.85)) } },
+    elbow:{ L:V(-.1,.3,-.55), R:V(-.05,.15,.75) } })
   P.sitDua = at(P.sit, { head:18,
     hand:both(s=>({ pos:V(.455,.615,s*.062-.035), q:frame(V(.86,.5,0), V(.5,-.86,0)) })),
     elbow:both(s=>V(.15,-.2,s*.32)) })

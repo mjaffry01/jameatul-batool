@@ -3,6 +3,8 @@
 // Translations into English and Urdu were written for this site.
 import { KISA } from './kisa.js'
 import { KUMAYL } from './kumayl.js'
+import { ILM } from './ilm.js'
+import { SHIFA } from './shifa.js'
 import { YASIN } from './yasin.js'
 const A={ // after every namaz
  radi:{t:['I am pleased with Allah as my Lord','رضیتُ باللہ'],from:['Shaykh Kaf‘ami, in Mafatih al-Jinan: after every namaz','شیخ کفعمی، مفاتیح الجنان: ہر نماز کے بعد'],l:[
@@ -70,8 +72,11 @@ const ayah=(n)=>'036'+String(n).padStart(3,'0')
 Object.assign(DUAS,{
  kisa:{t:['Hadith al-Kisa','حدیثِ کساء'],min:10,long:true,voices:true,from:['The Event of the Cloak, told by Hazrat Fatima Zahra. From ‘Awalim al-‘Ulum','واقعۂ چادر، حضرت فاطمہ زہرا کی زبانی۔ عوالم العلوم'],l:KISA},
  kumayl:{t:['Dua Kumayl','دعائے کمیل'],min:15,long:true,from:['Taught by Imam Ali to Kumayl ibn Ziyad. Read on the night before Friday. Mafatih al-Jinan','امام علی نے کمیل بن زیاد کو سکھائی۔ شبِ جمعہ میں پڑھی جاتی ہے۔ مفاتیح الجنان'],l:KUMAYL},
+ zidni:{t:['Rabbi zidni ‘ilma','ربِّ زدنی علما'],n:3,quran:true,husary:true,from:['Quran 20:114: “My Lord, increase me in knowledge.” Recited by al-Husary','قرآن ۲۰:۱۱۴: ”اے میرے رب! میرے علم میں اضافہ فرما“۔ تلاوت: الحصری'],l:[{q:'020114',from:23.4,ar:'رَبِّ زِدْنِي عِلْمًا',en:'My Lord, increase me in knowledge.',ur:'اے میرے رب! میرے علم میں اضافہ فرما۔'}]},
+ ilm:{t:['For learning and knowledge','علم اور سیکھنے کے لیے'],long:true,quran:true,from:['Quran: the opening of Surah al-‘Alaq, and the prayers for knowledge in Ta-Ha and al-Baqarah','قرآن: سورۂ علق کی ابتدائی آیات، اور سورۂ طہٰ اور بقرہ میں علم کی دعائیں'],l:ILM},
+ shifa:{t:['For good health','اچھی صحت کے لیے'],long:true,quran:true,from:['Quran: Surah al-Fatiha and verses of healing. Read it alongside a doctor’s treatment, not in place of it','قرآن: سورۂ فاتحہ اور آیاتِ شفا۔ اسے ڈاکٹر کے علاج کے ساتھ پڑھیں، علاج کی جگہ نہیں'],l:SHIFA},
  yasin:{t:['Surah Ya-Sin','سورۂ یٰس'],long:true,quran:true,from:['Quran, surah 36','قرآن، سورہ ۳۶'],l:[{q:'001001',ar:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',en:'In the name of Allah, the All-Merciful, the Ever-Merciful.',ur:'اللہ کے نام سے جو رحمٰن و رحیم ہے۔'},...YASIN.map((x,i)=>({q:ayah(i+1),ar:x[0],en:x[1],ur:x[2]}))]}
 })
 export const FOR={fajr:['hidaya','nur','ahyini'],zuhr:['mujibat','itasamt','azumat'],asr:['istighfar','audhu','yusr'],maghrib:['nabi','subhanak','nur'],isha:['rizq','radi','afw'],shab:['radi','afw','salam'],fishar:['radi','afw','salam'],wahshat:['radi','afw','salam']}
-export const LONG=['kisa','kumayl','yasin']
+export const LONG=['kisa','kumayl','zidni','ilm','shifa','yasin']
 export const lineOf=x=>Array.isArray(x)?{ar:x[0],en:x[1],ur:x[2]}:x

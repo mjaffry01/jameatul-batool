@@ -25,6 +25,18 @@ export class Figure {
       side.position.set(-.013,.088,0);side.scale.set(.1085,.050,.0845);side.rotation.z=.10; top.position.set(-.0155,.1125,0);top.scale.set(.1080,.024,.0842);top.rotation.z=.10 }
     this.sway=V(0,0,0); this.vel=V(0,0,0); this.old=null
   }
+  // thirty-three beads and a tassel; n beads have passed over the finger
+  tasbih(on,n){
+    if(!on){if(this.beads)this.beads.visible=false;return}
+    if(!this.beads){ const g=this.beads=new T.Group(),m=new T.MeshStandardMaterial({color:'#2f6b52',roughness:.28,metalness:.05}); this.group.add(g)
+      this.bead=new T.InstancedMesh(new T.SphereGeometry(.0062,14,10),m,33); this.bead.castShadow=true; this.bead.frustumCulled=false; g.add(this.bead)
+      this.imam=new T.Mesh(new T.CapsuleGeometry(.0052,.018,4,12),new T.MeshStandardMaterial({color:'#c69c52',roughness:.35,metalness:.4})); this.tassel=new T.Mesh(new T.ConeGeometry(.0085,.045,14),new T.MeshStandardMaterial({color:'#a3352b',roughness:.9})); g.add(this.imam,this.tassel); for(const x of[this.imam,this.tassel])x.castShadow=true }
+    this.beads.visible=true
+    const h=this.limb.R.hand,o=V(.088,.002,-.006).applyQuaternion(h.quaternion).add(h.position),side=V(.080,.030,.02).applyQuaternion(h.quaternion).add(h.position).sub(o).setY(0).normalize(),across=V(0,0,1).applyQuaternion(h.quaternion).setY(0).normalize()
+    // a long loop that hangs straight down over the finger
+    const at=u=>{const a=u*Math.PI*2,w=.0165+.010*Math.sin(a/2)**2;return o.clone().addScaledVector(across,Math.sin(a)*w).add(V(0,.0125-.108*(1-Math.cos(a)),0))},M=new T.Matrix4(),step=1/35.4,s0=n*step
+    for(let i=0;i<33;i++){const u=((i+1.7)*step+s0)%1;M.setPosition(at(u));this.bead.setMatrixAt(i,M)} this.bead.instanceMatrix.needsUpdate=true
+    const e=at(s0%1),down=V(0,-1,0); this.imam.position.copy(e); this.imam.quaternion.setFromUnitVectors(V(0,1,0),at((s0+.01)%1).sub(at((s0+.99)%1)).normalize()); this.tassel.position.copy(e).addScaledVector(across,Math.sin(s0*Math.PI*2)*.012).addScaledVector(down,.032) }
   // the hem trails a little behind the body and settles
   drift(p,dt){ if(!this.old||!dt||dt>.2){this.old=p.pel.clone();this.sway.set(0,0,0);this.vel.set(0,0,0);return false}
     const v=p.pel.clone().sub(this.old).divideScalar(dt);this.old.copy(p.pel)

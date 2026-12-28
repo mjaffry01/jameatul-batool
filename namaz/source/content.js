@@ -374,17 +374,17 @@ export function buildSteps(prayer, first='qadr', second='ikhlas', {part='all',sh
       add('rise',r,'stand',[{id:'samia',tag:'mustahab'}])
       add('tk',r,'takbir',['takbir'],{for:['before sajdah','سجدے سے پہلے']})
       add('sajdah',r,'sajdah',['sajdah'],{view:'low'})
-      add('sit',r,'sit',[{id:'takbir',tag:'mustahab',pose:'sitTakbir'},{id:'istighfar',tag:'mustahab',pose:'sit'},{id:'takbir',tag:'mustahab',pose:'sitTakbir'}],{view:'back'})
+      add('sit',r,'sit',[{id:'takbir',tag:'mustahab',pose:'sitTakbir'},{id:'istighfar',tag:'mustahab',pose:'sit'},{id:'takbir',tag:'mustahab',pose:'sitTakbir'}],{view:'sitfeet'})
       add('sajdah2',r,'sajdah',['sajdah'],{view:'side'})
-      if (r===2 || r===n) add('tashahhud',r,'sit',['t1','t2','t3','salawat'],{view:'front'})
-      else add('jalsa',r,'sit',[{id:'takbir',tag:'mustahab',pose:'sitTakbir'}])
+      if (r===2 || r===n) add('tashahhud',r,'sit',['t1','t2','t3','salawat'],{view:'sitfeet'})
+      else add('jalsa',r,'sit',[{id:'takbir',tag:'mustahab',pose:'sitTakbir'}],{view:'sitfeet'})
       if (r<n) add('getup',r,'stand',['hawl'],{during:true})
     }
     add('salam',n,'sit',['s1','s2','s3'],{view:'front'})
     if (final) {
       if (P.gift) add('hadiya',n,'sit',['hadiya'],{view:'front',after:true})
       add('after',n,'sit',[1,2,3].map(()=>({id:'takbir',pose:'sitTakbir'})),{view:'front',after:true})
-      add('zahra',n,'sit',['z1','z2','z3','faraj'],{after:true})
+      add('zahra',n,'sitTasbih',['z1','z2','z3',{id:'faraj',pose:'sit'}],{after:true,view:'beads'})
       add('shukr',n,'sajdah',[{id:'shukr',times:3}],{after:true,view:'low'})
     }
     base+=n

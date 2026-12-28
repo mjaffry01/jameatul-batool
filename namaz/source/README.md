@@ -12,7 +12,7 @@ A 3D, step-by-step Shia (Jafari) namaz for Fajr, Zuhr, Asr, Maghrib and Isha, in
 
 Changing words in `content.js` does not change the recordings in `../audio/`; re-record that clip as well.
 
-- `duas.js`, `kumayl.js`, `kisa.js`, `yasin.js`: what can be read after the namaz, with sources. The English and Urdu of the duas were written for this site.
+- `duas.js`, `kumayl.js`, `kisa.js`, `yasin.js`, `ilm.js`, `shifa.js`: what can be read after the namaz, with sources. The English and Urdu of the duas were written for this site.
 
 ## Rulings
 Based on the English *Islamic Laws* of Ayatollah Sayyid Ali al-Sistani: https://www.sistani.org/english/book/48/ (obligatory components 2229, ruku 2234, sajdah 2235 and 2237, tashahhud 2239, qunut 2243). The page has not been reviewed by a scholar.

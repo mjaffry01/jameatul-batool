@@ -6,7 +6,7 @@
 <link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/app-180.png"><link rel="icon" type="image/png" href="../icons/app-192.png">
 <meta name="apple-mobile-web-app-title" content="Jameatul Batool"><meta name="theme-color" content="#103d33">
 <link rel="stylesheet" href="../app-ui.css"><script src="../app-bridge.js" defer></script>
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=16">
 </head><body>
 <header><a class="back" href="../"><span aria-hidden="true">‹</span> <span data-t="back"></span></a>
  <div class="ttl"><h1 data-t="title"></h1><p data-t="sub"></p></div>
@@ -48,7 +48,8 @@
   <div class="tg"><button id="sMean" data-t="meaning"></button><button id="sHide" data-t="hide"></button></div></aside>
   <div class="mu"><p id="sHint"></p><div id="mushaf" tabindex="0"></div><p id="sToast" role="status" hidden></p>
   <div class="sctl"><button id="sPrev" data-l="prev"><i class="ic p"></i></button><button id="sPlay" data-on="false"><i class="ic"></i></button><button id="sNext" data-l="next"><i class="ic n"></i></button><button id="sRec" class="txt" data-t="rec"></button><button id="sMine" class="txt" data-t="mine" disabled></button><a class="txt" href="../quran/" data-t="check"></a></div></div></div></dialog>
-<dialog id="afterDlg"><div class="gh"><h2 data-t="after"></h2><button id="closeAfter" data-l="close">×</button></div><div class="wd"><p class="aq" data-t="afterQ"></p><div class="afterBox" id="afterList"></div><div class="wgo"><button id="afterGo"></button></div></div></dialog>
+<dialog id="afterDlg"><div class="gh"><h2 data-t="after"></h2><button id="closeAfter" data-l="close">×</button></div><div class="wd"><p class="aq" data-t="afterQ"></p><div class="tabs" id="planTabs" role="group" data-l="prayer"></div><p id="planSum"></p><div class="afterBox" id="afterList"></div><div class="wgo"><button id="afterGo"></button></div></div></dialog>
+<dialog id="ownDlg"><div class="gh"><h2 data-t="ownH"></h2><button id="closeOwn" data-l="close">×</button></div><div class="wd ownF"><label for="ownT" data-t="ownTl"></label><input id="ownT" maxlength="80" autocomplete="off" dir="auto"><label for="ownX" data-t="ownXl"></label><textarea id="ownX" rows="7" maxlength="6000" dir="auto"></textarea><p id="ownErr" role="alert" data-t="ownE" hidden></p><small data-t="ownN"></small><div class="wgo"><button id="ownSave" data-t="saved"></button><button id="ownDel" data-t="del"></button></div></div></dialog>
 <dialog id="withDlg"><div class="gh"><h2 data-t="with"></h2><button id="closeWith" data-l="close">×</button></div><div class="wd">
  <h3 data-t="choose"></h3><div class="sg big" id="wPrayer" role="group" data-l="prayer"></div>
  <div id="partBox" hidden><div class="full"><span data-t="parts"></span><div class="sg big" id="wPart" role="group" data-l="parts"></div></div><div class="full"><span data-t="witrQ"></span><div class="sg big" id="wWitr" role="group" data-l="witrQ"></div></div></div>
@@ -60,5 +61,5 @@
  <div class="rates"><div class="spd" data-rate="speed"></div><div class="spd" data-rate="recite"></div></div>
  <h3 data-t="after"></h3><p class="aq" data-t="afterQ"></p><div class="afterBox" id="wAfter"></div>
  <p class="wn" data-t="withNote"></p><div class="wgo"><button id="goExplain" data-t="explainGo"></button><button id="goPray" data-t="prayGo"></button></div></div></dialog>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=16"></script>
 </body></html>

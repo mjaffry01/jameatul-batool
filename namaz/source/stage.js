@@ -6,7 +6,7 @@ import { tex } from './cloth.js'
 const TIMES = { // sky top, sky horizon, sun colour, sun power, ambient, wall
  fajr:['#24406b','#e9b9a0','#ffe0c8',2.2,1.5,'#a9b8bd'], zuhr:['#5fa3c9','#d9eef0','#fff4dc',3.0,1.7,'#a3b9ac'],
  asr:['#6fa0bb','#f3e2bd','#ffe3b4',2.8,1.55,'#a3b3ae'], maghrib:['#4a3a66','#ee8f5d','#ffc49c',2.4,1.4,'#b39f98'], isha:['#0b1738','#2f4672','#a9c0f0',1.7,1.15,'#5f7088'] }
-const VIEWS = { side:[8,9,3.05,.86], front:[62,8,2.95,.86], low:[26,13,2.6,.42], back:[-38,15,2.9,.55] }
+const VIEWS = { side:[8,9,3.05,.86], front:[62,8,2.95,.86], low:[26,13,2.6,.42], back:[-38,15,2.9,.55], sitback:[16,31,1.42,.30], sitfeet:[-20,30,.86,.12], beads:[62,12,1.30,.42]}
 
 TIMES.shab=TIMES.fishar=TIMES.wahshat=TIMES.isha
 const GOLD='#cfa861',IVORY='#efe2c3',WINE='#6b2331',DEEP='#4a1722',GREEN='#1d4f41'
@@ -97,7 +97,7 @@ export class Stage {
     this.woman=false; this.view={...this.v('side')}; this.goal={...this.view}; this.auto=true; this.size=[0,0]
     this.controls()
   }
-  v(n){const [az,el,d,ty]=VIEWS[n];return{az,el,d,ty,tx:n==='front'||n==='side'?.42:.55}}
+  v(n){const [az,el,d,ty]=VIEWS[n];return{az,el,d,ty,tx:n==='front'||n==='side'?.42:n==='sitback'?.42:n==='sitfeet'?.26:n==='beads'?.30:.55}}
   setPerson(w){this.dirty=true;this.last='';this.woman=w;for(const k in this.fig)this.fig[k].group.visible=false
     if(!this.fig[w]){this.fig[w]=new Figure(w);this.scene.add(this.fig[w].group)}
     this.fig[w].group.visible=true; this.turbah.position.set(this.poses[w].turbah,.017,0)}
@@ -125,12 +125,17 @@ export class Stage {
     // soft contact shadow under whatever is on the ground
     const J=f.joints,x0=Math.min(J.L.ankle.x,J.R.ankle.x)-.10,low=T.MathUtils.smoothstep(.95-p.pel.y,.25,.5),x1=low>.5?Math.max(J.R.knee.x,J.R.wrist.y<.3?J.skull.x:0)+.10:x0+.38;this.blob.position.x+=((x0+x1)/2-this.blob.position.x)*(dt?Math.min(1,dt*6):1);this.blob.scale.set(this.w1=(this.w1||.5)+((x1-x0)*1.35-(this.w1||.5))*(dt?Math.min(1,dt*6):1),.62+.18*low,1)}
   setRukn(on){this.want=on?1:0}
-  showMarks(k){
+  // the tasbih moves on by one bead for every count
+  tasbih(on,n,dt){ if(!on&&!this.beadsOn)return; if(on&&!this.beadsOn)this.beadN=n; const d=n-this.beadN; if(on===this.beadsOn&&Math.abs(d)<.003)return
+    this.beadsOn=on; this.beadN=d<0||d>3?n:this.beadN+d*Math.min(1,dt*7); this.fig[this.woman].tasbih(on,this.beadN); this.dirty=true }
+  showMarks(k,sit){
+    if(sit!==this.sitting){this.sitting=sit;this.dirty=true}
     if(this.want!==this.haloOn){this.haloOn+=(this.want-this.haloOn)*.12;if(Math.abs(this.want-this.haloOn)<.02)this.haloOn=this.want;this.halo.material.opacity=this.haloOn;this.halo.visible=this.haloOn>0;this.dirty=true}
     if(Math.abs(k-(this.k||0))>.002){this.dirty=true;this.k=k}
     this.marks.visible=k>.01; if(k<=.01)return
-    const P=this.poses[this.woman],s=P.sajdah,j=this.fig[this.woman].joints,at=[[P.turbah+.03,.10,0],[s.hand.R.pos.x+.09,.07,s.hand.R.pos.z],[s.hand.L.pos.x+.09,.07,s.hand.L.pos.z],[j.R.knee.x+.05,.05,j.R.knee.z],[j.L.knee.x+.05,.05,j.L.knee.z],[.10,.03,s.foot.R.pos.z],[.10,.03,s.foot.L.pos.z]]
-    at.forEach((p,i)=>{const m=this.markItems[i];m.position.set(...p);m.scale.setScalar(.088*k);m.material.opacity=k})
+    const P=this.poses[this.woman],s=P.sajdah,j=this.fig[this.woman].joints,at=sit?[[P.sit.foot.R.pos.x-.20,.19,P.sit.foot.R.pos.z+.02],[P.sit.pel.x+.02,.30,.18],[P.sit.hand.R.pos.x+.05,P.sit.hand.R.pos.y+.07,P.sit.hand.R.pos.z],[P.sit.hand.L.pos.x+.05,P.sit.hand.L.pos.y+.07,P.sit.hand.L.pos.z]]:[[P.turbah+.03,.10,0],[s.hand.R.pos.x+.09,.07,s.hand.R.pos.z],[s.hand.L.pos.x+.09,.07,s.hand.L.pos.z],[j.R.knee.x+.05,.05,j.R.knee.z],[j.L.knee.x+.05,.05,j.L.knee.z],[.10,.03,s.foot.R.pos.z],[.10,.03,s.foot.L.pos.z]]
+    this.markItems.forEach((m,i)=>{m.visible=i<at.length})
+    at.forEach((p,i)=>{const m=this.markItems[i];m.position.set(...p);m.scale.setScalar(.088*k*(sit?Math.min(1,this.view.d/2.1):1));m.material.opacity=k})
   }
   render(dt,snap){
     const el=this.canvas,w=el.clientWidth,h=el.clientHeight

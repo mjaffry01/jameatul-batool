@@ -14,7 +14,7 @@ const UI={
  back:['Jameatul Batool','جامعۃ البتول'], title:['Learn Namaz','نماز سیکھیے'], sub:['Shia (Jafari) namaz, step by step','شیعہ (جعفری) نماز، قدم بہ قدم'],
  prayer:['Namaz','نماز'], person:['Figure','نمازی'], man:['Man','مرد'], woman:['Woman','عورت'], voice:['Voice','آواز'], male:['Male','مردانہ'], female:['Female','زنانہ'],
  mode:['Sound','انداز'], learn:['Learn: explained','سیکھیں: وضاحت کے ساتھ'], pray:['Arabic only','صرف عربی'], silent:['Silent','خاموش'],
- play:['Play','چلائیں'], pause:['Pause','روکیں'], prev:['Previous step','پچھلا'], next:['Next step','اگلا'], again:['Repeat this step','دوبارہ'], speed:['Namaz speed','نماز کی رفتار'], recite:['Surah speed','سورہ کی رفتار'], remain:['left','باقی'], about:['about','تقریباً'], min:['min','منٹ'], more:['1 more minute','ایک منٹ اور'], after:['After the namaz (optional)','نماز کے بعد (اختیاری)'], afterQ:['Optional. Choose 1, 2 or 3 to read, or none.','اختیاری ہے۔ پڑھنے کے لیے ۱، ۲ یا ۳ چنیں، یا کچھ نہ چنیں۔'], afterBtn:['Duas after namaz','نماز کے بعد کی دعائیں'], begin:['Begin','شروع کریں'], noDua:['No, continue','نہیں، آگے بڑھیں'], skipDua:['Skip this one','اسے چھوڑیں'], thu:['Suggested today, Thursday','آج جمعرات ہے، تجویز کردہ'], thuN:['Suggested tonight, the night before Friday','آج شبِ جمعہ ہے، تجویز کردہ'], kVoice:['Voice for Hadith al-Kisa','حدیثِ کساء کی آواز'], arabic:['Arabic','عربی'], english:['English','انگریزی'], urdu:['Urdu','اردو'], qariV:['recited by the qari you chose','آپ کے چنے ہوئے قاری کی تلاوت'],
+ play:['Play','چلائیں'], pause:['Pause','روکیں'], prev:['Previous step','پچھلا'], next:['Next step','اگلا'], again:['Repeat this step','دوبارہ'], speed:['Namaz speed','نماز کی رفتار'], recite:['Surah speed','سورہ کی رفتار'], remain:['left','باقی'], about:['about','تقریباً'], min:['min','منٹ'], more:['1 more minute','ایک منٹ اور'], after:['After the namaz (optional)','نماز کے بعد (اختیاری)'], afterQ:['Optional. Choose what you want to read after each namaz, or nothing. Your plan is saved on this device.','اختیاری ہے۔ ہر نماز کے بعد جو پڑھنا چاہیں چنیں، یا کچھ نہ چنیں۔ آپ کا انتخاب اسی آلے پر محفوظ رہے گا۔'], addOwn:['Add my own dua','اپنی دعا شامل کریں'], moreDuas:['Show duas of the other namaz','دوسری نمازوں کی دعائیں دکھائیں'], edit:['Edit','تبدیل کریں'], saved:['Save','محفوظ کریں'], nothing:['nothing chosen','کچھ منتخب نہیں'], ownH:['My own dua','میری اپنی دعا'], ownTl:['Name','نام'], ownXl:['The dua, one sentence on each line','دعا، ہر سطر پر ایک جملہ'], ownN:['It is shown line by line for you to read. It has no voice, and it stays on this device.','یہ آپ کے پڑھنے کے لیے سطر بہ سطر دکھائی جائے گی۔ اس کی آواز نہیں، اور یہ اسی آلے پر رہے گی۔'], del:['Delete','حذف کریں'], ownE:['Please write the dua first.','پہلے دعا لکھیں۔'], afterBtn:['My duas after each namaz','ہر نماز کے بعد میری دعائیں'], begin:['Begin','شروع کریں'], noDua:['No, continue','نہیں، آگے بڑھیں'], skipDua:['Skip this one','اسے چھوڑیں'], thu:['Suggested today, Thursday','آج جمعرات ہے، تجویز کردہ'], thuN:['Suggested tonight, the night before Friday','آج شبِ جمعہ ہے، تجویز کردہ'], kVoice:['Voice for Hadith al-Kisa','حدیثِ کساء کی آواز'], arabic:['Arabic','عربی'], english:['English','انگریزی'], urdu:['Urdu','اردو'], qariV:['recited by the qari you chose','آپ کے چنے ہوئے قاری کی تلاوت'],
  finish:['I have finished','میں نے دعا کر لی'], speedReset:['Back to normal speed','معمول کی رفتار'],
  rakat:['Rakat','رکعت'], rukn:['Rukn','رکن'], wajib:['Wajib','واجب'], precaution:['Wajib by precaution','احتیاطِ واجب'], mustahab:['Mustahab','مستحب'], done:['After namaz','نماز کے بعد'],
  guide:['Arkan and wajibat','ارکان اور واجبات'], steps:['All steps','تمام مراحل'], close:['Close','بند کریں'], arkan:['The five arkan','پانچ ارکان'], others:['The other wajibat','باقی واجبات'], listen:['Listen','سنیں'], show:['Show me','دکھائیں'],
@@ -32,16 +32,17 @@ const UI={
  hintWord:['Each word lights up as it is recited. Tap a word to hear it alone, or a verse to start from it.','ہر لفظ تلاوت کے ساتھ روشن ہوتا ہے۔ ایک لفظ سننے کے لیے اسے دبائیں، یا کسی آیت سے شروع کریں۔'], hintVerse:['Each verse lights up as it is recited. For word by word, choose al-Husary or al-Minshawi.','ہر آیت تلاوت کے ساتھ روشن ہوتی ہے۔ لفظ بہ لفظ کے لیے الحصری یا المنشاوی چنیں۔'], check:['Check my pronunciation with AI','اے آئی سے تلفظ جانچیں'], practise:['Practise this surah','اس سورے کی مشق کریں'], s1:['Surah in rakat 1','پہلی رکعت کا سورہ'], s2:['Surah in rakat 2','دوسری رکعت کا سورہ'],
  note:['Rulings follow the published Islamic Laws of Ayatollah Sistani. For any difference, follow your own marja. Quran verses are recited by real qaris, never by AI (EveryAyah, Quran.com). The other Arabic, the Urdu and the English are AI voices, so learn pronunciation with a teacher.','احکام آیت اللہ سیستانی کی توضیح المسائل کے مطابق ہیں۔ اختلاف کی صورت میں اپنے مرجع کے فتوے پر عمل کریں۔ قرآنی آیات حقیقی قاریوں کی تلاوت ہیں، مصنوعی آواز نہیں (EveryAyah، Quran.com)۔ باقی عربی، اردو اور انگریزی آوازیں مصنوعی ذہانت سے بنی ہیں، اس لیے تلفظ استاد سے سیکھیں۔'],
  nogl:['This device cannot show the 3D figure. The recitations and explanations still work.','یہ آلہ تھری ڈی تصویر نہیں دکھا سکتا۔ تلاوت اور وضاحت کام کرتی رہے گی۔'],
+ sitM:['1 Top of the right foot on the sole of the left · 2 Sit on the left thigh · 3, 4 Hands flat on the thighs','۱ دائیں پیر کی پشت بائیں پیر کے تلوے پر · ۲ بائیں ران پر بیٹھیں · ۳، ۴ ہاتھ رانوں پر'],
  seven:['1 forehead · 2, 3 palms · 4, 5 knees · 6, 7 big toes','۱ پیشانی · ۲، ۳ ہتھیلیاں · ۴، ۵ گھٹنے · ۶، ۷ انگوٹھے']
 }
 const t=k=>UI[k][li()]
 const W={on:false,part:['all','sw','w'].includes(store.get('namaz-part'))?store.get('namaz-part'):'all',witr:store.get('namaz-witr')||'full',phase:'',pace:store.get('namaz-pace')||'together',dhikr:store.get('namaz-dhikr')||'1',kisa:['en','ur'].includes(store.get('namaz-kisa'))?store.get('namaz-kisa'):'ar'}
-const ready=k=>!!DUAS[k].quran||TIMES['ar/m']['d-'+k+'-0']&&!!TIMES['ar/m']['d-'+k+'-'+(DUAS[k].l.length-1)]||DUAS[k].l.length<6   // recorded in full
-const chosen=()=>(store.get('namaz-after-'+S.prayer)||'').split(',').filter(k=>DUAS[k]&&ready(k)).slice(0,3)
+const ready=k=>!!DUAS[k].quran||!!DUAS[k].own||TIMES['ar/m']['d-'+k+'-0']&&!!TIMES['ar/m']['d-'+k+'-'+(DUAS[k].l.length-1)]||DUAS[k].l.length<6   // recorded in full
+const chosen=(p=S.prayer)=>(store.get('namaz-after-'+p)||'').split(',').filter(k=>DUAS[k]&&ready(k))
 let stage=null; try{stage=new Stage($('stage'))}catch(e){console.error(e)}
 let steps=[], run=0, from=['stand'], u=1, dur=1, marks=0, poseNow='stand', guideAudio=null
 const clock=new Clock(S,W,store,()=>retime())
-let retimeOff=false
+let retimeOff=false, markSit=false
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 
 // ---------- audio
@@ -106,7 +107,7 @@ async function keepAwake(){
 }
 setInterval(()=>{ if(needAwake()&&!lock)keepAwake() },15000)
 function phase(p){ W.phase=p; document.body.dataset.phase=p; $('phase').textContent=t(p==='explain'?'phE':'phP'); $('skip').hidden=p!=='explain' }
-function showTalk(id){ const E=EXPLAIN[id]; caption(null,E); $('where').textContent=PRAYERS[S.prayer].t[li()]; $('status').hidden=true; $('name').textContent=E.t[li()]; $('arname').textContent=E.a; $('explain').textContent=E[S.lang]; $('lines').replaceChildren(); $('seven').hidden=true; $('scroll').scrollTop=0; mark('x') }
+function showTalk(id){ const E=EXPLAIN[id]; sitNow=false; caption(null,E); $('where').textContent=PRAYERS[S.prayer].t[li()]; $('status').hidden=true; $('name').textContent=E.t[li()]; $('arname').textContent=E.a; $('explain').textContent=E[S.lang]; $('lines').replaceChildren(); $('seven').hidden=true; $('scroll').scrollTop=0; mark('x') }
 async function withMe(startAt=0){
   const my=++run, ok=()=>my===run; lag=0; clock.late=false; if(!player.src.startsWith('blob:'))player.pause()
   if(W.phase==='explain'){
@@ -156,20 +157,37 @@ let duaLeft=0
 const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return s>=3600?`${s/3600|0}:${String((s%3600)/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`:`${s/60|0}:${String(s%60).padStart(2,'0')}`}
 // ---------- what to read after the namaz: up to three, chosen beforehand or when the namaz ends
 const today=k=>new Date().getDay()===4&&(k==='kisa'?'thu':k==='kumayl'?'thuN':'')
-function drawAfter(box){ box.replaceChildren()
-  const ids=[...FOR[S.prayer],...LONG].filter(ready); if(today('kisa'))ids.sort((a,b)=>(today(b)?1:0)-(today(a)?1:0))
-  ids.forEach(id=>{ const D=DUAS[id], on=chosen().includes(id), b=el('button','dua'); b.setAttribute('aria-pressed',on); b.dataset.v=id
-    const m=Math.max(1,Math.round(clock.readingTime(id)/60000)), tx=el('span','dt'); tx.append(el('b',null,D.t[li()]+(D.n?` · ${D.n} ${t('times')}`:'')),el('small',null,D.from[li()]+(D.quran?` · ${t('qariV')}`:'')))
-    if(today(id))tx.append(el('em',null,t(today(id)))); b.append(el('i','tick',on?String(chosen().indexOf(id)+1):''),tx,el('span','mins',`${D.min?'':t('about')+' '}${m} ${t('min')}`))
-    b.onclick=()=>{ let c=chosen(); c=c.includes(id)?c.filter(x=>x!==id):[...c.slice(-2),id]; store.set('namaz-after-'+S.prayer,c.join(',')); document.querySelectorAll('.afterBox').forEach(drawAfter); retime() }
-    box.append(b)
+// each person's own duas are kept only on this device
+let own=[]; try{own=JSON.parse(store.get('namaz-own'))||[]}catch{}
+const addOwn=()=>own.forEach(o=>{DUAS[o.id]={t:[o.t,o.t],own:true,from:['Your own dua, kept on this device','آپ کی اپنی دعا، اسی آلے پر محفوظ'],l:o.x.split(/\n+/).map(v=>v.trim()).filter(Boolean).map(v=>({ar:v,en:'',ur:''}))}})
+addOwn(); const saveOwn=()=>{store.set('namaz-own',JSON.stringify(own));addOwn()}
+let planFor=null, more=false
+const redraw=()=>{document.querySelectorAll('.afterBox').forEach(drawAfter);drawPlan();retime()}
+function drawAfter(box){ box.replaceChildren(); const p=box.id==='afterList'&&planFor||S.prayer, mine=chosen(p)
+  const base=[...FOR[p],...LONG].filter(ready); if(today('kisa'))base.sort((a,b)=>(today(b)?1:0)-(today(a)?1:0))
+  const rest=Object.keys(DUAS).filter(k=>!DUAS[k].own&&ready(k)&&!base.includes(k)), ids=[...own.map(o=>o.id),...base,...rest.filter(k=>more||mine.includes(k))]
+  ids.forEach(id=>{ const D=DUAS[id], on=mine.includes(id), b=el('button','dua'); b.setAttribute('aria-pressed',on); b.dataset.v=id
+    const m=Math.max(1,Math.round(clock.readingTime(id)/60000)), tx=el('span','dt'); tx.append(el('b',null,D.t[li()]+(D.n?` · ${D.n} ${t('times')}`:'')),el('small',null,D.from[li()]+(D.quran&&!D.husary?` · ${t('qariV')}`:'')))
+    if(today(id))tx.append(el('em',null,t(today(id)))); b.append(el('i','tick',on?String(mine.indexOf(id)+1):''),tx,el('span','mins',`${D.min?'':t('about')+' '}${m} ${t('min')}`))
+    b.onclick=()=>{ const c=chosen(p); store.set('namaz-after-'+p,(c.includes(id)?c.filter(x=>x!==id):[...c,id]).join(',')); redraw() }
+    if(D.own){const w=el('div','ownRow'),e=el('button','edit',t('edit'));e.onclick=()=>openOwn(id);w.append(b,e);box.append(w)} else box.append(b)
     if(id==='kisa'&&on){const w=el('div','kv'),g=el('div','sg');g.id=box.id+'K';w.append(el('span',null,t('kVoice')),g);box.append(w);radios(g.id,[['ar','arabic'],['en','english'],['ur','urdu']],()=>W.kisa,v=>{W.kisa=v;store.set('namaz-kisa',v);retime()})} })
-  $('afterGo').textContent=t(chosen().length?'begin':'noDua') }
+  const a=el('button','addDua','+ '+t('addOwn')); a.onclick=()=>openOwn(); box.append(a); if(rest.length&&!more){const r=el('button','addDua',t('moreDuas'));r.onclick=()=>{more=true;redraw()};box.append(r)}
+  $('afterGo').textContent=t(answer?(chosen().length?'begin':'noDua'):planFor&&planFor!==S.prayer?'saved':chosen().length?'begin':'saved') }
+// My plan: a tab for every namaz, with how many readings are planned for it
+function drawPlan(){ const b=$('planTabs'), p=planFor||S.prayer; b.replaceChildren(...Object.entries(PRAYERS).map(([k,v])=>{const x=el('button',null,v.t[li()]),n=chosen(k).length;x.dataset.v=k;x.setAttribute('aria-pressed',String(k===p));if(n)x.append(el('i',null,String(n)));x.onclick=()=>{planFor=k;redraw()};return x})); b.hidden=!!answer
+  $('planSum').hidden=!!answer; const c=chosen(p); $('planSum').textContent=`${PRAYERS[p].t[li()]}: `+(c.length?c.map(k=>DUAS[k].t[li()]).join(' · '):t('nothing')) }
+function openOwn(id){ const o=own.find(x=>x.id===id); $('ownT').value=o?.t||''; $('ownX').value=o?.x||''; $('ownDel').hidden=!o; $('ownErr').hidden=true
+  $('ownSave').onclick=()=>{ const n=$('ownT').value.trim().slice(0,80), x=$('ownX').value.trim().slice(0,6000); if(!x){$('ownErr').hidden=false;$('ownX').focus();return}
+    const title=n||x.slice(0,32); if(o)Object.assign(o,{t:title,x}); else {const k='own-'+Date.now().toString(36);own.push({id:k,t:title,x});const p=$('afterDlg').open&&planFor||S.prayer;saveOwn();store.set('namaz-after-'+p,[...chosen(p),k].join(','))} saveOwn(); $('ownDlg').close(); redraw() }
+  $('ownDel').onclick=()=>{ own=own.filter(x=>x!==o); delete DUAS[o.id]; saveOwn(); $('ownDlg').close(); redraw() }
+  $('ownDlg').showModal() }
+$('closeOwn').onclick=()=>$('ownDlg').close()
 let answer=null
-const openAfter=()=>{drawAfter($('afterList'));$('afterDlg').showModal()}
+const openAfter=()=>{planFor=S.prayer;drawAfter($('afterList'));drawPlan();$('afterDlg').showModal()}
 $('afterDlg').addEventListener('close',()=>{const a=answer;answer=null;a?.()}); $('closeAfter').onclick=()=>$('afterDlg').close()
 $('openAfter').onclick=()=>{if(S.playing)setPlaying(false);openAfter()}
-$('afterGo').onclick=()=>{ const waiting=!!answer; $('afterDlg').close(); if(waiting||!chosen().length)return
+$('afterGo').onclick=()=>{ const waiting=!!answer; $('afterDlg').close(); if(waiting||planFor!==S.prayer||!chosen().length)return
   const my=++run; over=false; started=true; setPlaying(true); (async()=>{await readings(my);if(my===run){over=true;setPlaying(false);moveTo('sit');draw();clock.enter('none')}})() }
 async function readings(my){
   if(!chosen().length){ await wait(moveTo('sit'),my); if(my!==run)return; await new Promise(r=>{answer=r;openAfter()
@@ -180,12 +198,12 @@ async function readings(my){
 async function read(id,my){
   const D=DUAS[id], lang=D.voices?W.kisa:'ar', show=lang==='ar'?S.lang:lang, one=clock.reading(id), box=$('lines'); clock.pace=one.pace; clock.enter('d:'+id); retimeOff=true
   caption(null,{s:'mustahab',t:D.t}); $('where').textContent=t('after'); $('status').hidden=true; $('name').textContent=D.t[li()]; $('arname').textContent=''; $('explain').textContent=D.from[li()]; $('seven').hidden=true; box.replaceChildren(); $('scroll').scrollTop=0
-  D.l.forEach((x,i)=>{const L=lineOf(x),d=el('div','line rd');d.dataset.line=i; const a=el('p','ar',L.ar);a.lang='ar';a.dir='rtl'; const m=el('p','me',L[show]);m.lang=show;m.dir=show==='ur'?'rtl':'ltr'; if(lang==='ar')d.append(a,m);else{d.append(m,a);d.classList.add('tr1')} d.onclick=()=>reading?.to(i); box.append(d)})
+  D.l.forEach((x,i)=>{const L=lineOf(x),d=el('div','line rd');d.dataset.line=i; const a=el('p','ar',L.ar);if(D.own){a.dir='auto';a.className='mineText'}else{a.lang='ar';a.dir='rtl'} const m=el('p','me',L[show]);m.hidden=!L[show];m.lang=show;m.dir=show==='ur'?'rtl':'ltr'; if(lang==='ar')d.append(a,m);else{d.append(m,a);d.classList.add('tr1')} d.onclick=()=>reading?.to(i); box.append(d)})
   stage?.suggest('front'); await wait(moveTo(D.long?'sit':'sitDua'),my,'t'); if(my!==run)return
   let i=0,n=0,jump=-1,stop=false; const wake=()=>{if(!S.playing)setPlaying(true);skipWait=true;finishSound?.()}, to=k=>{jump=Math.max(0,Math.min(D.l.length-1,k));wake()}
   reading={to,move:d=>to(i+d),skip:()=>{stop=true;wake()}}; $('readBox').hidden=false
   while(i<D.l.length&&!stop){ skipWait=false; const L=lineOf(D.l[i]), q=L.q&&lang==='ar', c=clock.clip(id,i,lang); mark(i,0); if(D.n>1)$('where').textContent=`${n+1} / ${D.n}`
-    await sound(q?quranUrl(L.from?'husary':S.qari,L):c.url,my,readTime(L.ar)*1.4,q&&L.from||0,q?'q':'d'); if(my!==run)return
+    if(D.own)await wait(Math.max(5000,readTime(L.ar)*2),my,'t'); else await sound(q?quranUrl(L.from?'husary':S.qari,L):c.url,my,readTime(L.ar)*1.4,q&&L.from||0,q?'q':'d'); if(my!==run)return
     if(stop)break; if(jump>=0){i=jump;jump=-1;continue}
     await wait(GAP,my,'t'); if(my!==run)return
     if(jump>=0){i=jump;jump=-1;continue}
@@ -238,8 +256,8 @@ async function play(){
     for(let k=0;k<s.lines.length;k++){
       const l=s.lines[k], L=LINES[l.id]; if(!ok())return
       if(l.pose) await wait(moveTo(l.pose)*.75,my)
-      const times=Math.min(l.times||1,l.learn||99)
-      for(let n=0;n<times;n++){ mark(k,times>1?n+1:0); await sound(clipUrl('ar',l.id),my,readTime(L.tr),offset(L),L.q?'q':'a'); if(!ok())return; if(L.named)await sayName(my); await wait(260,my) }
+      const tas=s.exp==='zahra', times=tas?(L.n||1):Math.min(l.times||1,l.learn||99)
+      for(let n=0;n<times;n++){ mark(k,times>1?n+1:0); await sound(clipUrl('ar',l.id),my,readTime(L.tr),offset(L),L.q?'q':'a'); if(!ok())return; if(L.named)await sayName(my); await wait(tas?60:260,my) }
       if(S.mode==='learn'&&(l.first||jumped)){ mark(k,0,true); await sound(clipUrl('m',l.id),my,readTime(L[S.lang])); if(!ok())return; await wait(320,my) }
     }
     mark(-1)
@@ -265,7 +283,10 @@ $('play').onclick=()=>{ if(!S.playing&&over){S.i=0;over=started=false} setPlayin
 $('prev').onclick=()=>reading?reading.move(-1):go(S.i-1); $('next').onclick=()=>reading?reading.move(1):go(S.i+1); $('again').onclick=()=>{if(reading)return reading.to(0);go(S.i);jumped=true;if(!S.playing)setPlaying(true)}
 
 // ---------- drawing the panel
-function mark(k,n,meaning,of){ document.querySelectorAll('[data-line]').forEach(x=>{const on=x.dataset.line===String(k);x.classList.toggle('on',on);x.classList.toggle('mean',on&&!!meaning);if(on){const c=x.querySelector('.count');if(c&&n)c.textContent=n+' / '+(of||c.dataset.n);if(!c&&of>1){const m=el('p','meta');m.append(el('span','count',n+' / '+of));x.append(m)}
+// sitting is shown first from close behind, with its parts numbered, and then from the front
+const SITS=['sit','jalsa','tashahhud']; let sitNow=false, bead=0, sitT=0
+function mark(k,n,meaning,of){ const e=steps[S.i]?.exp; if(!reading&&sitNow&&(k===(e==='sit'?2:1))&&e!=='jalsa'){sitNow=false;$('seven').hidden=true;stage?.suggest('front')}
+  if(e==='zahra'&&!reading&&n>0)bead=[0,34,67][k]+n; document.querySelectorAll('[data-line]').forEach(x=>{const on=x.dataset.line===String(k);x.classList.toggle('on',on);x.classList.toggle('mean',on&&!!meaning);if(on){const c=x.querySelector('.count');if(c&&n)c.textContent=n+' / '+(of||c.dataset.n);if(!c&&of>1){const m=el('p','meta');m.append(el('span','count',n+' / '+of));x.append(m)}
     const box=$('scroll'),r=x.getBoundingClientRect(),how=stageReduced?'auto':'smooth';if(matchMedia('(max-width:900px)').matches){const top=document.querySelector('.left').getBoundingClientRect().bottom;if(r.bottom>innerHeight-8||r.top<top)scrollBy({top:r.top-top-12,behavior:how})}else{const b=box.getBoundingClientRect();if(r.bottom>b.bottom-12||r.top<b.top)box.scrollBy({top:r.top-b.top-14,behavior:how})}}}) }
 const nameOf=s=>EXPLAIN[s.exp].t[li()]+(s.name?' · '+s.name[li()]:'')+(s.for?' '+s.for[li()]:'')
 // az-Zilzal is recited 15 times: a row of beads keeps the count
@@ -275,7 +296,7 @@ const ARKAN=[['niyyah',['Niyyah','نیت']],['takbir',['Takbir','تکبیر']],[
 const rukn=s=>s.after?-1:ARKAN.findIndex(([k])=>k==='takbir'||k==='qiyam'?s.exp===k:s.exp.startsWith(k))
 function caption(s,E){
   const now=s?rukn(s):-1, from=s?steps.findIndex(x=>x.unit===s.unit&&x.r===1):0, box=$('arkan'); $('stagebox').classList.toggle('on-rukn',now>=0); stage?.setRukn(now>=0)
-  box.hidden=!s||!!s.after; box.replaceChildren(...ARKAN.map(([k,n],i)=>{ const done=s&&steps.some((x,j)=>j<S.i&&rukn(x)===i&&(i<2?j>=from:x.rak===s.rak))&&i!==now
+  box.hidden=!s||!!s.after; box.replaceChildren(...ARKAN.map(([k,n],i)=>{ const done=s&&steps.some((x,j)=>j<S.i&&rukn(x)===i&&(i<2?j>=from:x.rak===s.rak)&&(i<4||x.exp==='sajdah2'))&&i!==now
     const c=el('span',i===now?'now':done?'done':'',n[li()]); c.prepend(el('i',null,done?'✓':String(i+1))); return c }))
   const b=$('cap'); b.replaceChildren(el('span','tag '+E.s,now>=0?`${t('rukn')} ${now+1} / 5`:t(E.s)),el('b',null,s&&now>=0&&s.exp!=='sajdah2'&&s.exp!=='sajdah'?E.t[li()]:s?nameOf(s):E.t[li()])); b.hidden=!s }
 function draw(){
@@ -295,7 +316,7 @@ function draw(){
     if(m.children.length)d.append(m); box.append(d) })
   if((s.exp==='hamd'||s.open)&&!W.on){const b=el('button','practise',t('practise'));b.onclick=()=>{if(S.playing)setPlaying(false);studio.open(s.open||'fatiha')};box.prepend(b)}
   if(s.rounds){const r=el('p','round');r.id='round';box.prepend(r);showRound(s,W.on&&W.phase==='pray'?1:0)}
-  $('seven').hidden=!s.exp.startsWith('sajdah'); $('scroll').scrollTop=0
+  sitNow=SITS.includes(s.exp); sitT=0; $('seven').hidden=!s.exp.startsWith('sajdah')&&!sitNow; $('seven').textContent=t(sitNow?'sitM':'seven'); $('scroll').scrollTop=0
   document.querySelectorAll('#bar button').forEach((b,i)=>{b.classList.toggle('past',i<S.i);if(i===S.i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
   document.querySelectorAll('#rakats button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===(s.after?0:s.rak))))
   $('count').textContent=`${S.i+1} / ${steps.length}`
@@ -380,7 +401,7 @@ function frame(n){ const real=Math.max(0,n-last), dt=Math.min(.1,real/1000); las
   const moving=S.playing||!started; if(u<1&&moving)u=Math.min(1,u+dt*1000*rateOf('w')/dur)
   const qb=document.querySelector('.line.on[data-q]'); if(qb&&!qb.classList.contains('mean')&&!player.paused){const L=LINES[qb.dataset.q];light(qb,qariFor(S.qari,L),L.q,player.currentTime)} else if(!qb||qb.classList.contains('mean')) unlight($('lines'))
   if(S.playing&&!(sounding&&(player.paused||player.readyState<3)))clock.tick(real); showTime()
-  if(stage){ stage.pose(from,u,dt); const on=u>=1&&poseNow==='sajdah'&&steps[S.i].exp.startsWith('sajdah')?1:0; marks+=(on-marks)*Math.min(1,dt*6); stage.showMarks(marks); stage.render(dt) }
+  if(stage){ stage.pose(from,u,dt); const sits=sitNow&&poseNow==='sit', on=u>=1&&(sits||poseNow==='sajdah'&&steps[S.i].exp.startsWith('sajdah'))?1:0; marks+=(on-marks)*Math.min(1,dt*6); if(on)markSit=sits; if(sits&&u>=1&&sitT<9){sitT+=dt;if(sitT>(S.mode==='learn'?5:2.2)){sitT=9;stage.suggest('sitback')}} stage.showMarks(marks,markSit); stage.tasbih(poseNow==='sitTasbih'&&u>.75,bead,dt); stage.render(dt) }
   requestAnimationFrame(frame) }
 requestAnimationFrame(frame)
 window.__namaz={W,clock,player,readTime,LINES,S,go,steps:()=>steps,setPlaying}
