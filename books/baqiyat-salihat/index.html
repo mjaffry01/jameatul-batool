@@ -21,14 +21,13 @@ button,input{font:inherit;font-size:16px;color:inherit}button{cursor:pointer;min
 .hero .ar{font:700 clamp(26px,3.4vw,36px)/1.5 Amiri,serif;color:var(--brass)}
 .hero>div{padding-block:36px}.home{display:block;background:var(--deep);color:#eef6f3;padding:12px max(5vw,16px);min-height:44px;font-size:16px;text-decoration:none}.home:hover{text-decoration:underline}.about a{color:var(--link)}.about{font-size:15px;color:var(--soft);max-width:70ch}.hero svg{display:block;width:100%;height:auto;align-self:end}
 .cta{background:var(--brass);color:#1d1600;border:0;border-radius:6px;padding:10px 22px;margin:6px 10px 6px 0}.cta.b{background:none;color:#eef6f3;border:1px solid #7fb0ae}
-.prog{height:8px;background:#0f5057;border-radius:4px;margin:16px 0 6px;max-width:380px}.prog i{display:block;height:100%;background:var(--brass);border-radius:4px}
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div{padding-bottom:0}.hero svg{max-height:240px}}
 </style>
 <a class="home" href="../../index.html#books">‹ &nbsp;Jameatul Batool</a>
 <header class="hero"><div><p class="ar" lang="ar" dir="rtl" style="text-align:left">باقيات الصالحات</p><h1>The Abiding Good Works</h1>
 <p>Prayers and devotions for the day and the night, gathered by Shaykh ʿAbbās Qummī. Read them in Arabic and English, or listen.</p>
 <button class="cta" id="start">Listen from the start</button><button class="cta b" id="read">Begin reading</button>
-<div class="prog"><i id="bar" style="width:15%"></i></div><p id="stat" style="font-size:15px">Loading the book…</p></div>
+<p id="stat" style="font-size:15px;margin-top:10px">Loading the book…</p></div>
 <svg viewBox="0 0 560 460" role="img" aria-label="Dawn over a dome and minarets, seen through an arch"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f5a63"/><stop offset=".62" stop-color="#e79a5b"/><stop offset="1" stop-color="#f8d98c"/></linearGradient><clipPath id="c"><path d="M60 460V210C60 110 190 90 280 10 370 90 500 110 500 210V460Z"/></clipPath></defs>
 <path d="M36 460V206C36 92 180 74 280-14 380 74 524 92 524 206V460Z" fill="#0f5057"/><path d="M50 460V208C50 102 186 82 280-2 374 82 510 102 510 208V460Z" fill="#e9b949"/>
 <g clip-path="url(#c)"><rect width="560" height="460" fill="url(#g)"/><g fill="#fdf3d2"><circle cx="190" cy="140" r="2.5"/><circle cx="350" cy="120" r="2"/><circle cx="410" cy="190" r="2.5"/><circle cx="140" cy="215" r="2"/><circle cx="280" cy="86" r="4"/></g><circle cx="280" cy="372" r="92" fill="#fdeeb8"/><circle cx="280" cy="372" r="66" fill="#fffbe6"/>
@@ -44,16 +43,15 @@ main{padding:14px clamp(16px,5vw,64px) 180px}section{max-width:70ch;margin-botto
 h2{font-size:clamp(28px,3.6vw,38px);margin:44px 0 12px}h3{font-size:26px;margin:36px 0 8px}h4{font-size:21px;margin:26px 0 6px}
 .hd{display:flex;gap:12px;align-items:center}.hd>*{margin-block:20px 6px}.hd button{flex:none;border:1px solid var(--line);background:var(--field);border-radius:22px;padding:4px 16px;font-size:15px}
 p{margin:0 0 14px}.a{font:27px/2.15 Amiri,"Noto Naskh Arabic",serif;background:var(--field);margin:16px 0 0;padding:14px 20px;border-radius:6px 6px 0 0}
-.a+p,.a+.qn+p{padding:12px 20px 14px;border:1px solid var(--field);border-top:0;border-radius:0 0 6px 6px;margin-bottom:20px}.qn{font-size:14px;color:var(--soft);background:var(--field);margin:0;padding:0 20px 8px}
+.a+p{padding:12px 20px 14px;border:1px solid var(--field);border-top:0;border-radius:0 0 6px 6px;margin-bottom:20px}
 .on{background:var(--hit)}[data-t]{cursor:pointer}
 .fn{min-height:0;border:0;background:none;color:var(--link);font-size:14px;font-weight:600;vertical-align:super;line-height:1;padding:4px 5px}.note{display:block;font-size:15px;line-height:1.5;background:var(--field);border-radius:6px;padding:10px 14px;margin:6px 0}
 table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font:21px/1.7 Amiri,serif}.scroll{overflow-x:auto}
 #menu{display:none}
-@media(max-width:860px){.wrap{display:block}nav{display:none;position:static;height:auto;max-height:70vh;padding-bottom:16px;border:0;border-bottom:1px solid var(--line)}nav.open{display:block}#menu{display:block;width:calc(100% - 32px);margin:16px;background:var(--field);border:1px solid var(--line);border-radius:6px}.a{font-size:25px;padding-inline:16px}.a+p,.a+.qn+p{padding-inline:16px}}
+@media(max-width:860px){.wrap{display:block}nav{display:none;position:static;height:auto;max-height:70vh;padding-bottom:16px;border:0;border-bottom:1px solid var(--line)}nav.open{display:block}#menu{display:block;width:calc(100% - 32px);margin:16px;background:var(--field);border:1px solid var(--line);border-radius:6px}.a{font-size:25px;padding-inline:16px}.a+p{padding-inline:16px}}
 </style>
 <button id="menu" aria-expanded="false">Contents and search</button>
-<div class="wrap"><nav id="nav" aria-label="Contents"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book"><div id="toc"></div></nav><main id="main"><p class="about">This English translation and its voices were made with AI, from the Lucknow edition of Idāra-yi Riyāḍ al-Qurʾān (2023). No scholar or reciter has checked them yet. The computer voice follows the rules for joining and stopping, but please don’t learn pronunciation from it, and see a doctor about any illness: the remedies here are part of the book, not medical advice.</p>
-<p class="about">Qurʾān verses are recited by Sheikh Mahmoud Khalil al-Husary, from <a href="https://everyayah.com/">everyayah.com</a> by way of <a href="https://github.com/Abdalla-Eldoumani/maqra/blob/main/RIGHTS.md">Maqra</a>, for non-commercial use. Word timings: <a href="https://github.com/cpfair/quran-align">quran-align</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). A few verses inside longer prayers, and the prayers themselves, use the computer voice.</p></main></div>
+<div class="wrap"><nav id="nav" aria-label="Contents"><input id="q" type="search" placeholder="Search the book" aria-label="Search the book"><div id="toc"></div></nav><main id="main"><p class="about">The English translation and the voices were made with AI and have not yet been checked by a scholar or a reciter, so please don’t learn pronunciation from the computer voice. The remedies are part of the book, not medical advice.</p><p class="about" id="credits" hidden>Text: the Lucknow edition of Idāra-yi Riyāḍ al-Qurʾān (2023). Recitation of Qurʾān verses: Sheikh Mahmoud Khalil al-Husary, from <a href="https://everyayah.com/">everyayah.com</a> by way of <a href="https://github.com/Abdalla-Eldoumani/maqra/blob/main/RIGHTS.md">Maqra</a>, for non-commercial use; a few verses within longer prayers use the computer voice. Word timings: <a href="https://github.com/cpfair/quran-align">quran-align</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></main></div>
 <style>
 .player{position:fixed;inset:auto 0 0;background:var(--deep);color:#eef6f3;padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px;align-items:center}
 .player button{background:none;border:1px solid #4d8886;border-radius:22px;min-width:44px;padding:6px 14px;color:inherit}#play{background:var(--brass);color:#1d1600;border:0;min-width:84px}
@@ -67,18 +65,18 @@ const au=$('au'),fmt=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.fl
 let B,A={},list=[],cur=null,lit=null,raw={};const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0670ʿʾ’]/g,'').toLowerCase();
 function fill(p,r){for(const[k,s]of r){if(k==='n'){const b=el('button','fn','note');b.onclick=e=>{e.stopPropagation();const n=b.nextSibling;if(n&&n.className==='note')n.remove();else b.after(el('span','note',s))};p.append(b)}else if(k==='t')p.append(s);else p.append(el(k==='i'?'em':'strong','',s))}}
-function draw(){const m=$('main'),toc=$('toc');for(const s of B.sections.slice(1)){
+function draw(){const m=$('main'),toc=$('toc'),cr=$('credits');for(const s of B.sections.slice(1)){
  const d=el('section');d.id='s-'+s.id;raw[s.id]=fold(s.title+' '+s.blocks.map(b=>b.t||(b.r?b.r.map(x=>x[1]).join(''):b.rows.flat().join(' '))).join(' '));
  const hd=el('div','hd'),h=el('h'+Math.min(4,s.level),'',s.title);hd.append(h);const a=A[s.id];
  if(a){const b=el('button','','Listen');b.setAttribute('aria-label','Listen to '+s.title);b.onclick=()=>load(s.id,0,true);hd.append(b)}d.append(hd);
- let ul;s.blocks.forEach((b,i)=>{let p;if(b.k==='ar'){p=el('p','a',b.t);p.lang='ar';p.dir='rtl';d.append(p);if(a&&a.times[i]<0)d.append(el('p','qn','Qurʾān verse: the Arabic is not voiced here. It awaits a reciter’s recording.'))}
+ let ul;s.blocks.forEach((b,i)=>{let p;if(b.k==='ar'){p=el('p','a',b.t);p.lang='ar';p.dir='rtl';d.append(p)}
   else if(b.k==='tbl'){const w=el('div','scroll'),t=el('table');b.rows.forEach((r,j)=>{const tr=el('tr');r.forEach(c=>tr.append(el(j?'td':'th','',c)));t.append(tr)});w.append(t);d.append(w);d.className='wide'}
   else if(b.k==='li'){if(!ul){ul=el('ul');d.append(ul)}p=el('li');fill(p,b.r);ul.append(p)}else{p=el('p');fill(p,b.r);d.append(p)}
   if(b.k!=='li')ul=null;if(p&&a&&a.times[i]>=0){p.dataset.t=a.times[i];p.title='Click to listen from here';p.onclick=()=>{if(!String(getSelection()))load(s.id,a.times[i],true)}}});
  m.append(d);const n=el('button','l'+s.level,s.title);n.id='n-'+s.id;n.onclick=()=>{d.scrollIntoView();$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false)};toc.append(n)}
+ m.append(cr);cr.hidden=false;
  list=B.sections.filter(s=>A[s.id]).map(s=>s.id);
- const tot=list.reduce((x,i)=>x+A[i].dur,0),done=B.last-B.first+1;$('bar').style.width=B.last/B.total*100+'%';
- $('stat').textContent=B.last>=B.total?(list.length>=B.sections.length-2?`The complete book, with ${fmt(tot)} of audio.`:`The complete text, with ${fmt(tot)} of audio so far. More recordings are being added.`):`Translated to page ${B.last} of ${B.total}, with ${fmt(tot)} of audio so far. More is being added.`}
+ const h=Math.round(list.reduce((x,i)=>x+A[i].dur,0)/3600);$('stat').textContent=`${B.last-B.first+1} pages · ${h} hours of audio`}
 function load(id,t,go){if(cur!==id){cur=id;au.src=A[id].file;au.playbackRate=+(store('abw-rate')||1);$('now').textContent=B.sections.find(s=>s.id===id).title;document.querySelectorAll('nav [aria-current]').forEach(e=>e.removeAttribute('aria-current'));$('n-'+id)?.setAttribute('aria-current','true')}
  const set=()=>{au.currentTime=t};au.readyState>0?set():au.addEventListener('loadedmetadata',set,{once:true});if(go)au.play().catch(()=>{});tick()}
 function step(d){const i=list.indexOf(cur)+d;if(list[i])load(list[i],0,!au.paused||au.ended);}
