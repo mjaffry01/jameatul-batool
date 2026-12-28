@@ -1,7 +1,7 @@
 #jb-actions,#jb-settings,#jb-update{font:15px/1.5 system-ui,sans-serif;color:#103d33;color-scheme:light;box-sizing:border-box}
 #jb-actions{display:flex;justify-content:center;align-items:center;margin:8px auto 0;gap:6px;flex-wrap:wrap}
 .directory[hidden]+#jb-actions,#jb-actions [hidden],#jb-settings [hidden],#jb-update[hidden]{display:none!important}
-#jb-actions button,#jb-settings button,#jb-update button{display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;border:1px solid #b8cbbf;min-height:44px;border-radius:24px;font:600 14px/1.4 system-ui,sans-serif;padding:6px 15px;background:#fffef9;color:#144b3c}
+#jb-actions :is(button,#jb-share),#jb-settings button,#jb-update button{display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;border:1px solid #b8cbbf;min-height:44px;border-radius:24px;font:600 14px/1.4 system-ui,sans-serif;padding:6px 15px;background:#fffef9;color:#144b3c}
 #jb-actions #jb-install,#jb-settings #jb-confirm,#jb-update #jb-reload{background:#144b3c;color:white;border-color:#144b3c}
 #jb-actions #jb-manage{background:none;border-color:transparent;font-size:13px;font-weight:500;padding-inline:9px}
 #jb-settings{width:min(92vw,410px);max-height:88dvh;overflow:auto;padding:20px;border:1px solid #d6d5c7;border-radius:20px;background:#fffef9;text-align:start;box-shadow:0 12px 54px #02211845}
@@ -23,6 +23,23 @@
 #jb-update{display:flex;align-items:center;justify-content:space-between;gap:8px;position:fixed;inset:auto auto max(env(safe-area-inset-bottom),12px) 50%;transform:translateX(-50%);width:min(96vw,445px);background:#fffdf6;border:1px solid #b8cbbf;padding:8px 9px 8px 16px;border-radius:16px;box-shadow:0 5px 30px #001b1540;z-index:9999}
 #jb-update span{font-size:14px;line-height:1.4}
 #jb-update #jb-reload{padding-inline:10px;flex-shrink:0}
-#jb-actions:lang(ur) button,#jb-settings:lang(ur) :is(button,h2,h3,p,li),#jb-update:lang(ur) :is(button,span){font-family:"Urdu Typesetting",Tahoma,serif;line-height:1.8;font-size:17px}
+#jb-actions:lang(ur) :is(button,#jb-share),#jb-settings:lang(ur) :is(button,h2,h3,p,li),#jb-update:lang(ur) :is(button,span){font-family:"Urdu Typesetting",Tahoma,serif;line-height:1.8;font-size:17px}
 @media(display-mode:standalone){#jb-actions #jb-install{display:none}body{padding-bottom:env(safe-area-inset-bottom)}}
 @media(max-width:360px){#jb-settings{padding:14px}#jb-actions{gap:1px}#jb-actions button{padding-inline:10px}}
+
+#jb-actions #jb-share{background:#e5f4e9;color:#075c39;border-color:#96c7ac;text-decoration:none}
+#jb-actions #jb-share:hover{background:#d2ecd9}
+#jb-actions #jb-share:focus-visible{outline:3px solid #a3752e;outline-offset:2px}
+#jb-actions svg{flex:none}
+@media(max-width:460px){
+ #jb-actions{gap:4px}
+ #jb-actions :is(#jb-share,#jb-install,#jb-manage){padding-inline:9px;gap:5px}
+}
+@media(max-width:460px){
+ #jb-actions:lang(ur) :is(#jb-share,#jb-install,#jb-manage){font-weight:500;font-size:16px;padding-inline:6px}
+}
+@media(max-width:360px){
+ #jb-actions :is(#jb-share,#jb-install,#jb-manage){padding-inline:6px;font-size:13px}
+ #jb-actions:lang(ur) :is(#jb-share,#jb-install,#jb-manage){font-size:16px}
+ #jb-install svg{display:none}
+}

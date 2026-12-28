@@ -88,7 +88,32 @@
   actions.id='jb-actions'
   directory.after(actions)
   const install=element('button','jb-install',actions)
+  const share=element('a','jb-share',actions)
+  share.target='_blank'
+  share.rel='noopener noreferrer'
+  share.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1a10.8 10.8 0 0 0-9.36 16.2L1.1 23l5.94-1.55A10.8 10.8 0 1 0 12 1Zm0 1.95a8.85 8.85 0 1 1-4.43 16.52l-.34-.2-3.37.88.89-3.28-.22-.35A8.85 8.85 0 0 1 12 2.95Zm-3.66 4c-.39 0-.7.12-.98.43-.47.48-1.04 1.22-1.04 2.37 0 1.36.93 2.76 1.22 3.14 1.63 2.25 3.53 3.95 6.49 4.72 1.09.27 1.98.05 2.7-.43.62-.42 1.02-1.32 1-1.97-.01-.22-.12-.32-.44-.47l-2.2-1.05c-.31-.13-.5-.1-.7.19l-.98 1.18c-.15.2-.35.24-.65.09-1.46-.68-2.62-1.6-3.47-3.03-.14-.25-.09-.4.1-.6l.73-.93c.13-.21.13-.38.02-.63l-1.01-2.43c-.17-.45-.35-.58-.79-.58Z"/></svg><span></span>'
   const manage=element('button','jb-manage',actions)
+
+  function prepareShare(){
+    const link='https://mjaffry01.github.io/jameatul-batool/'
+    const message=[
+      txt('*Jameatul Batool*','*جامعۃ البتول*'),
+      txt('Learn Qur’an reading and Tajweed, check prayer times and find the Qibla.','قرآن پڑھنا اور تجوید سیکھیں، نماز کے اوقات دیکھیں اور قبلہ معلوم کریں۔'),
+      link,
+      '',
+      '*Android*',
+      txt('Open the link in Chrome and tap Install app. If needed, open the ⋮ menu and choose Install app or Add to Home screen. Confirm with Install or Add.',
+          'لنک کروم میں کھولیں اور ایپ انسٹال کریں کا بٹن دبائیں۔ ضرورت ہو تو ⋮ مینو میں Install app یا Add to Home screen منتخب کریں، پھر Install یا Add دبائیں۔'),
+      '',
+      '*iPhone*',
+      txt('Open the link in Safari. Tap Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add.',
+          'لنک سفاری میں کھولیں۔ Share دبائیں، پھر Add to Home Screen منتخب کریں۔ اگر Open as Web App نظر آئے تو اسے آن کریں، پھر Add دبائیں۔')
+    ].join('\n')
+    share.href='https://wa.me/?text='+encodeURIComponent(message)
+    share.querySelector('span').textContent=txt('Share app','شیئر کریں')
+    share.title=txt('Share app on WhatsApp','واٹس ایپ پر ایپ شیئر کریں')
+    share.setAttribute('aria-label',share.title)
+  }
   const dialog=element('dialog','jb-settings',document.body)
   dialog.setAttribute('aria-labelledby','jb-title')
   dialog.innerHTML='<div class="jb-heading"><img width="50" height="50" src="'+new URL('icons/app-180.png',base)+'" alt=""><h2 id="jb-title"></h2><button id="jb-close">×</button></div><div id="jb-guide"></div><button id="jb-confirm"></button><p class="jb-note"></p><button id="jb-check"></button><p id="jb-status" role="status"></p>'
@@ -102,8 +127,10 @@
   }
   function render(){
     install.hidden=installed()
-    install.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>'+txt('Install app','ایپ انسٹال کریں')
-    manage.textContent=txt('App updates','ایپ اپ ڈیٹس')
+    install.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>'+txt('Install app','انسٹال کریں')
+    install.setAttribute('aria-label',txt('Install app','ایپ انسٹال کریں'))
+    prepareShare()
+    manage.textContent=txt('App updates','اپ ڈیٹس')
     translateNotice()
     find('close').setAttribute('aria-label',txt('Close','بند کریں'))
     find('title').textContent=txt('Jameatul Batool','جامعۃ البتول')
