@@ -5,13 +5,13 @@ import { route } from './poses.js'
 const $=id=>document.getElementById(id), KEY='jameatul-batool-language'
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}}
 const params=new URLSearchParams(location.search)
-const S={ prayer:PRAYERS[params.get('namaz')]?params.get('namaz'):'fajr', woman:store.get('namaz-person')==='woman', voice:store.get('namaz-voice')||'m', lang:store.get(KEY)==='ur'?'ur':'en', mode:store.get('namaz-mode')||'learn', speed:1, i:0, playing:false, qari:QARIS[store.get('namaz-qari')]?store.get('namaz-qari'):'parhizgar', s1:SURAHS[store.get('namaz-s1')]?store.get('namaz-s1'):'qadr', s2:SURAHS[store.get('namaz-s2')]?store.get('namaz-s2'):'ikhlas' }
+const S={ prayer:PRAYERS[params.get('namaz')]?params.get('namaz'):'fajr', woman:store.get('namaz-person')==='woman', voice:store.get('namaz-voice')||'m', lang:store.get(KEY)==='ur'?'ur':'en', mode:store.get('namaz-mode')||'learn', speed:Math.min(1.5,Math.max(.5,+store.get('namaz-speed')||1)), i:0, playing:false, qari:QARIS[store.get('namaz-qari')]?store.get('namaz-qari'):'parhizgar', s1:SURAHS[store.get('namaz-s1')]?store.get('namaz-s1'):'qadr', s2:SURAHS[store.get('namaz-s2')]?store.get('namaz-s2'):'ikhlas' }
 const li=()=>S.lang==='ur'?1:0
 const UI={
  back:['Jameatul Batool','جامعۃ البتول'], title:['Learn Namaz','نماز سیکھیے'], sub:['Shia (Jafari) namaz, step by step','شیعہ (جعفری) نماز، قدم بہ قدم'],
  prayer:['Namaz','نماز'], person:['Figure','نمازی'], man:['Man','مرد'], woman:['Woman','عورت'], voice:['Voice','آواز'], male:['Male','مردانہ'], female:['Female','زنانہ'],
  mode:['Sound','انداز'], learn:['Learn: explained','سیکھیں: وضاحت کے ساتھ'], pray:['Arabic only','صرف عربی'], silent:['Silent','خاموش'],
- play:['Play','چلائیں'], pause:['Pause','روکیں'], prev:['Previous step','پچھلا'], next:['Next step','اگلا'], again:['Repeat this step','دوبارہ'], speed:['Speed','رفتار'],
+ play:['Play','چلائیں'], pause:['Pause','روکیں'], prev:['Previous step','پچھلا'], next:['Next step','اگلا'], again:['Repeat this step','دوبارہ'], speed:['Speed','رفتار'], slow:['Slow','آہستہ'], fast:['Fast','تیز'], speedReset:['Back to normal speed','معمول کی رفتار'],
  rakat:['Rakat','رکعت'], rukn:['Rukn','رکن'], wajib:['Wajib','واجب'], precaution:['Wajib by precaution','احتیاطِ واجب'], mustahab:['Mustahab','مستحب'], done:['After namaz','نماز کے بعد'],
  guide:['Arkan and wajibat','ارکان اور واجبات'], steps:['All steps','تمام مراحل'], close:['Close','بند کریں'], arkan:['The five arkan','پانچ ارکان'], others:['The other wajibat','باقی واجبات'], listen:['Listen','سنیں'], show:['Show me','دکھائیں'],
  view:['View','زاویہ'], auto:['Auto','خودکار'], side:['Side','پہلو'], front:['Front','سامنے'], rear:['Behind','پیچھے'], left:['Turn left','بائیں گھمائیں'], right:['Turn right','دائیں گھمائیں'], zin:['Zoom in','قریب'], zout:['Zoom out','دور'],
@@ -230,7 +230,8 @@ function settings(){
 }
 const setLabel=()=>{$('play').setAttribute('aria-label',t(S.playing?'pause':'play'))}
 $('lang').onclick=()=>{S.lang=S.lang==='ur'?'en':'ur';store.set(KEY,S.lang);settings();rebuild();draw();restart()}
-$('speed').onchange=e=>{S.speed=+e.target.value;player.playbackRate=S.speed}
+function setSpeed(v){ S.speed=v; store.set('namaz-speed',v); player.playbackRate=v; const r=$('speed'); r.value=v; r.style.setProperty('--p',(v-.5)*100+'%'); $('speedOut').textContent=v.toFixed(2).replace(/0$/,'')+'×'; r.setAttribute('aria-valuetext',$('speedOut').textContent) }
+$('speed').oninput=e=>{const v=+e.target.value;setSpeed(Math.abs(v-1)<.03?1:v)}; $('speedOut').onclick=()=>setSpeed(1); setSpeed(S.speed)
 if(stage){ stage.onManual=()=>{S.look='';document.querySelectorAll('#pView button').forEach(b=>b.setAttribute('aria-pressed','false'))}
   $('vl').onclick=()=>stage.nudge(-25,1);$('vr').onclick=()=>stage.nudge(25,1);$('vi').onclick=()=>stage.nudge(0,.84);$('vo').onclick=()=>stage.nudge(0,1.18) }
 document.addEventListener('keydown',e=>{ if($('studio').open||$('guide').open||$('withDlg').open||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select,input'))return
