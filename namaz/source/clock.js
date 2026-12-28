@@ -28,7 +28,7 @@ export class Clock {
     return (this.known[quranUrl(S.qari,L)]||(w?w[w.length-1][1]+500:readTime(L.tr)*1.7))-startAt(L)*1000 }
   talk(name,text){ return this.S.mode==='silent'?readTime(text):(TIMES[this.S.lang+'/'+this.S.voice]?.[name]??0)*10||readTime(text) }
   // a dua or surah read after the namaz. Hadith al-Kisa lasts 10 minutes and Dua Kumayl 15 at 1x, so their voices are paced to fit.
-  clip(id,i,lang='ar'){ const n=`d-${id}-${i}`, v=TIMES[lang+'/'+this.S.voice]?.[n]?this.S.voice:'m'; return {url:`audio/${lang}/${v}/${n}.mp3?3`,ms:(TIMES[lang+'/'+v]?.[n]??0)*10} }
+  clip(id,i,lang='ar'){ const n=`d-${id}-${i}`, v=TIMES[lang+'/'+this.S.voice]?.[n]?this.S.voice:'m'; return {url:`audio/${lang}/${v}/${n}.mp3?4`,ms:(TIMES[lang+'/'+v]?.[n]??0)*10} }
   reading(id){ const D=DUAS[id],lang=D.voices?this.W.kisa:'ar',n=D.n||1,o={w:900,q:0,d:0,pace:1}
     D.l.forEach((x,i)=>{const L=lineOf(x); o.w+=GAP*n; if(L.q&&lang==='ar'){const u=quranUrl(L.from?'husary':this.S.qari,L),w=WORDS.husary[L.q]; const all=this.known[u]||(w?w[w.length-1][1]+500:0); o.q+=n*(all?all-(L.from||0)*1000:1500+L.ar.length*105)} else o.d+=n*(D.own?Math.max(5000,readTime(L.ar)*2):this.clip(id,i,lang).ms||readTime(L.ar)*1.4)})
     if(D.min){ o.pace=Math.min(1.7,Math.max(.7,o.d/Math.max(1,D.min*60000-o.w-o.q))) }
