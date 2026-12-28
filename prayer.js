@@ -284,24 +284,56 @@ el('locate').onclick=()=>{
    zone:Intl.DateTimeFormat().resolvedOptions().timeZone})
  },fail,{timeout:12000,maximumAge:300000})
 }
+// Wide screens keep all three tools visible. Smaller screens share one panel.
+const compact=matchMedia('(max-width:1000px)')
+const tabs=[...root.querySelectorAll('.pr-tabs button')]
+let currentTab=0
+function selectTab(index,focus=false){
+ currentTab=index
+ if(compact.matches && index!==1 && sensor)stopSensor()
+ tabs.forEach((tab,i)=>{
+  const panel=document.getElementById(tab.getAttribute('aria-controls'))
+  const chosen=i===index
+  panel.hidden=compact.matches&&!chosen
+  tab.tabIndex=chosen?0:-1
+  tab.setAttribute('aria-selected',chosen)
+  if(compact.matches){
+   panel.setAttribute('role','tabpanel')
+   panel.setAttribute('aria-labelledby',tab.id)
+   panel.tabIndex=0
+  }else{
+   panel.removeAttribute('role')
+   panel.removeAttribute('aria-labelledby')
+   panel.removeAttribute('tabindex')
+  }
+ })
+ if(compact.matches && focus)tabs[index].focus({preventScroll:true})
+}
+tabs.forEach((tab,index)=>{
+ tab.onclick=()=>selectTab(index)
+ tab.onkeydown=e=>{
+  const next={ArrowLeft:index+(ur()?1:-1),ArrowRight:index+(ur()?-1:1),Home:0,End:2}[e.key]
+  if(typeof next!=='number')return
+  e.preventDefault()
+  selectTab((next+3)%3,true)
+ }
+})
+compact.addEventListener('change',()=>selectTab(sensor?1:currentTab))
 el('days').onclick=e=>{
  const b=e.target.closest('button')
  if(!b)return
  showDate(+b.dataset.stamp)
- if(matchMedia('(max-width:1000px)').matches)el('date').scrollIntoView({block:'center'})
+ if(compact.matches)selectTab(0,true)
 }
 for(const step of [-1,1])el(step===1?'next':'prev').onclick=()=>{
  const first=selected-(hijri(selected).d-1)*day
  const target=step===1 ? first+30*day : first-day
  showDate(target-(hijri(target).d-1)*day)
 }
-el('today').onclick=()=>{today=current().stamp;showDate(today,true)}
-for(const [id,target] of [['toQ','qtitle'],['toC','ctitle']]){
- el(id).onclick=()=>{
-  el(target).tabIndex=-1
-  el(target).focus({preventScroll:true})
-  el(target).parentElement.scrollIntoView({block:'start'})
- }
+el('today').onclick=()=>{
+ today=current().stamp
+ showDate(today,true)
+ if(compact.matches)selectTab(0,true)
 }
 el('retry').onclick=()=>showDate(selected,!manual)
 el('offset').onchange=()=>{
@@ -311,8 +343,9 @@ el('offset').onchange=()=>{
 }
 function labels(){
  text('title',t('Prayer times & Qibla','اوقات نماز اور قبلہ'))
- text('toQ',t('Qibla compass','قبلہ نما'))
- text('toC',t('Islamic calendar','ہجری تقویم'))
+ text('toT',t('Prayer times','اوقات نماز'))
+ text('toQ',t('Qibla','قبلہ'))
+ text('toC',t('Calendar','تقویم'))
  text('method',t('Shia Ithna Ashari · Qum','فقہ جعفریہ · قم'))
  text('retry',t('Try again','پھر کوشش کریں'))
  text('qtitle',t('Qibla compass','قبلہ نما'))
@@ -349,7 +382,7 @@ function tick(){
 function route(){
  if(location.hash==='#prayer'){
   if(active)return
-  active=true;labels();selectPlace(place);clock=setInterval(tick,30000)
+  active=true;labels();selectTab(0);selectPlace(place);clock=setInterval(tick,30000)
  }else if(active){
   active=false;revision++;clearInterval(clock);stopSensor()
   if(el('dialog').open)el('dialog').close()

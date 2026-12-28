@@ -1,6 +1,6 @@
 // Only lesson assets, public audio and the shared on-device model are cached.
 const root=self.registration.scope;
-const version='jb-tajweed-page-v3',audio='jb-tajweed-audio-v1',model='jb-quran-model-v1';
+const version='jb-tajweed-page-v4',audio='jb-tajweed-audio-v1',model='jb-quran-model-v1';
 const shared=new URL('../quran/',root).href;
 const assets=['','app.js','hindi.js','audio.js','course.js','extra.js','practice.js','practice.css','speech-data.js','../quran/source/speech.js','../quran/source/feedback.js'].map(s=>new URL(s,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{

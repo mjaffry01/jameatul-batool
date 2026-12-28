@@ -239,6 +239,7 @@ const sorter = (el, s) => {
 };
 const quiz = (el, Q, key, pass, after) => {
   let got = 0, n = 0; el.innerHTML = Q.map((q, i) => `<div class="q" data-q="${i}"><h3>${i + 1}. ${T(q[0])}</h3><div class="opts">${mix([q[1], ...q[2]]).map(o => `<button data-r="${o === q[1] ? 1 : 0}">${AT(o)}</button>`).join("")}</div><p class="fb" aria-live="polite"></p></div>`).join("") + `<div class="res" aria-live="polite"></div>`;
+  phonePager($$(".q",el),chooseText("Question","सवाल"),1)
   $$(".q", el).forEach(box => $$("button", box).forEach(b => b.onclick = () => {
     const y = b.dataset.r === "1", q = Q[box.dataset.q]; if (y) got++; n++; $$("button", box).forEach(x => { x.disabled = true; if (x.dataset.r === "1") x.classList.add("right"); else if (x === b) x.classList.add("wrong"); else x.classList.add("dim"); }); $(".fb", box).innerHTML = `<b>${y ? tr("Correct.") : tr("Not quite.")}</b> ${T(q[3])}`; if (!y && q.n) $(".fb", box).innerHTML += ` <a href="#lesson-${q.n}">${chooseText("Review lesson","पाठ दोहराएँ")} ${q.n}</a>`;
     if (n === Q.length) { score(key, got); const w = got >= pass; $(".res", el).innerHTML = `<div class="rule"><h3>${got} / ${Q.length} · ${w ? tr("Passed") : chooseText(`You need ${pass} to pass`,`पास होने के लिए ${pass} सही जवाब चाहिए`)}</h3><p class="row" style="margin-top:12px"><button data-re>${tr("Try again")}</button>${w && after ? after : ""}</p></div>`; $("[data-re]", el).onclick = () => { quiz(el, mix(Q), key, pass, after); el.scrollIntoView({ block: "start" }); }; }
@@ -274,10 +275,106 @@ const final = () => { const best = P.s.final; const el = page("Final test", inHi
 const gloss = () => { page("Glossary", "The Arabic terms used in this course, in plain English.", "gl").innerHTML = `<table>${GLOSS.map(g => `<tr><td>${tr(g[0])}</td><td>${T(g[1])}. <a href="#lesson-${g[2]}">${chooseText("Lesson","पाठ")} ${g[2]}</a></td></tr>`).join("")}</table>`; };
 const facts = () => { flip(page("Quran facts", "The questions from the end of the book. Answer in your head, then tap to check.", "qf"), FACTS); };
 const about = () => { page("About the book", `${A("تجوید قرآن کریم")} ${tr("by Hujjat al-Islam Maulana Dr. Syed Rizwan Haider Rizvi")}`, "ab").innerHTML = ABOUT.map(block).join(""); };
+// Keep lesson widgets mounted so changing sections preserves answers and audio.
+function phonePager(nodes, title, perPage=1, names=[], anchor=null) {
+  const list = Array.from(nodes)
+  if (list.length <= perPage) return
+  const bar = document.createElement('div')
+  bar.className = 'phonePager'
+  bar.innerHTML = '<button>‹</button><select></select><button>›</button>'
+  const [prev,menu,next] = bar.children
+  menu.setAttribute('aria-label',title)
+  prev.setAttribute('aria-label',chooseText('Previous','पिछला')+' · '+title)
+  next.setAttribute('aria-label',chooseText('Next','अगला')+' · '+title)
+  const total = Math.ceil(list.length/perPage)
+  for (let i=0;i<total;i++) menu.add(new Option((i+1)+' / '+total+' · '+(names[i] || title)))
+  function select(i,move=true) {
+    menu.selectedIndex=i
+    prev.disabled=i===0
+    next.disabled=i===total-1
+    list.forEach((node,j)=>node.classList.toggle('phoneSkip',Math.floor(j/perPage)!==i))
+    if (move && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({block:'start'})
+  }
+  prev.onclick=()=>select(menu.selectedIndex-1)
+  next.onclick=()=>select(menu.selectedIndex+1)
+  menu.onchange=()=>select(menu.selectedIndex)
+  ;(anchor || list[0]).before(bar)
+  select(0,false)
+  return bar
+}
+function phoneView() {
+  const nav = document.querySelector('nav .in')
+  nav.querySelector('.phoneMenu')?.remove()
+  const jump = document.createElement('select')
+  jump.className = 'phoneMenu'
+  jump.setAttribute('aria-label',chooseText('Menu','मेन्यू'))
+  jump.add(new Option(chooseText('Menu','मेन्यू'),''))
+  for (const a of nav.querySelectorAll('a[href^="#"]')) jump.add(new Option(a.textContent,a.hash))
+  jump.onchange = () => {if (jump.value) location.hash=jump.value; jump.selectedIndex=0}
+  nav.append(jump)
+  const footer = document.querySelector('footer')
+  let credits = document.querySelector('.creditsToggle')
+  if (!credits) {
+    credits=document.createElement('button')
+    credits.className='creditsToggle'
+    footer.before(credits)
+    credits.onclick=()=>credits.setAttribute('aria-expanded',String(credits.getAttribute('aria-expanded')!=='true'))
+  }
+  credits.setAttribute('aria-expanded','false')
+  credits.textContent=chooseText('Book and audio credits','किताब और ऑडियो का विवरण')+' ⌄'
+  const label = chooseText('Section','भाग')
+  const units = $$('.unit',app)
+  if (units.length) {
+    const pages = [...units,$('#map'),$('.ded',app)]
+    const bar=phonePager(pages,label,1,[...units.map(u=>u.querySelector('h2').textContent),chooseText('Mouth diagram','मुँह का चित्र'),chooseText('Al-Fatihah','अल-फ़ातिहा')],$('.ded',app))
+    bar.classList.add('homePager')
+    const request = document.createElement('button')
+    request.className='dedicationLink'
+    request.textContent=chooseText('A request for Surah al-Fatihah','सूरह अल-फ़ातिहा की गुज़ारिश')+' ›'
+    request.onclick=()=>{const menu=bar.querySelector('select');menu.selectedIndex=pages.length-1;menu.onchange()}
+    bar.after(request)
+    const choice=document.createElement('select')
+    choice.className='phoneLessons'
+    choice.setAttribute('aria-label',chooseText('All lessons','सभी पाठ'))
+    choice.add(new Option(chooseText('All 18 lessons','सभी 18 पाठ'),''))
+    LESSONS.forEach(l=>choice.add(new Option(l.n+' · '+tr(l.t),'#lesson-'+l.n)))
+    choice.onchange=()=>{if(choice.value) location.hash=choice.value}
+    $('#prog').after(choice)
+  } else if ($('#lessonAI')) {
+    const sections = $$('#app .col > section')
+    const ai=$('#lessonAI')
+    const examples=chooseText('Examples','मिसालें')
+    for (const section of sections) {
+      for (const group of section.querySelectorAll('.exs,.chips,.cards,ul,ol')) {
+        const count=group.matches('.chips') ? (group.querySelector('.wide')?3:8) : group.matches('.cards')?6:4
+        phonePager(group.children,group.matches('ul,ol')?label:examples,count,[],group)
+      }
+      phonePager(section.querySelectorAll('.pair'),examples,3)
+    }
+    const pages=[...sections,ai]
+    const names=[...sections.map(s=>s.querySelector('h2')?.textContent || label),chooseText('AI pronunciation','एआई उच्चारण जाँच')]
+    const bar=phonePager(pages,label,1,names,ai)
+    bar.classList.add('sectionPager')
+    const quick=document.createElement('button')
+    quick.className='quickAI'
+    quick.textContent=chooseText('AI check','एआई जाँच')
+    quick.onclick=()=>{const menu=bar.querySelector('select');menu.selectedIndex=pages.length-1;menu.onchange()}
+    bar.before(quick)
+    const picker=bar.querySelector('select')
+    const advance=document.createElement('button')
+    advance.className='advanceSection'
+    advance.textContent=chooseText('Next section','अगला भाग')+' ›'
+    advance.onclick=()=>{picker.selectedIndex++;picker.onchange();bar.scrollIntoView({block:'start'})}
+    sections.at(-1).after(advance)
+
+  } else if ($('#gl')) phonePager($$('#gl tr'),chooseText('Terms','शब्द'),5,[],$('#gl table'))
+  else if ($('#qf')) phonePager($$('#qf .cards > button'),chooseText('Facts','जानकारी'),4,[],$('#qf .cards'))
+  else if ($('#ab')) phonePager($$('#ab section'),label,1,$$('#ab section').map(s=>s.querySelector('h2')?.textContent))
+}
 const route = () => {
   hush();
   TajPractice.detach(); live.clear(); const h = location.hash.slice(1), m = /^lesson-(\d+)$/.exec(h); document.title = tr("Quran tajweed course");
-  if (m && LESSONS[m[1] - 1]) lesson(+m[1]); else if (h === "final-test") final(); else if (h === "glossary") gloss(); else if (h === "quran-facts") facts(); else if (h === "about-the-book") about(); else home(); scrollTo(0, 0);
+  if (m && LESSONS[m[1] - 1]) lesson(+m[1]); else if (h === "final-test") final(); else if (h === "glossary") gloss(); else if (h === "quran-facts") facts(); else if (h === "about-the-book") about(); else home(); phoneView(); scrollTo(0, 0);
 };
 addEventListener("taj-language",route); addEventListener("hashchange", route); route();
 }

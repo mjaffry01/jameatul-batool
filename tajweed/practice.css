@@ -86,3 +86,97 @@ button .bi{line-height:1.3}
 @media(max-width:520px){.voiceStrip:has(#voicePreview[data-long]){grid-template-columns:1fr 1fr}.voiceStrip:has(#voicePreview[data-long])>div{grid-column:1/-1;grid-row:1}.voiceStrip:has(#voicePreview[data-long]) button{border-radius:12px!important}}
 
 #voiceNote{display:block;margin-top:8px;color:var(--mut)}
+
+.phoneMenu,.phonePager,.quickAI,.phoneLessons,.creditsToggle{display:none}
+@media screen and (max-width:800px){
+ .phoneSkip,.creditsToggle[aria-expanded=false]+footer,nav:has(.phoneMenu) a[href^="#"]{display:none!important}
+ body nav .in{display:flex;align-items:center;justify-content:space-between;gap:5px;padding-block:4px}
+ body nav .languages{padding:1px}
+ body nav .languages button{padding:4px 9px;min-height:39px;font-size:14px}
+ body nav .in a{font-size:13px}
+ body .band{padding:12px 0}
+ body .in,body .col,body nav .in{width:94%;margin-inline:auto;padding-inline:0;min-width:0}
+ #app .top,#app .top:has(+.band #lessonAI){padding:6px 0 10px}
+ #app .top+.band:has(#lessonAI){padding-top:8px}
+ #app .top h1,#app .hero h1{font-size:23px;line-height:1.2;margin:2px 0}
+ #app .top .a{font-size:20px;line-height:1.4}
+ #app .top p,#app .hero p{margin:4px 0;font-size:15px;line-height:1.4}
+ #app .top .by,#app .hero .cred{font-size:13px;margin:4px 0;padding:2px 0}
+ #app .top .col>span:first-child{float:right;font-size:13px;margin-left:6px}
+ #app .hero .in{display:block}
+ #app .hero #prog{margin:6px 0}
+ #app .hero #prog .btn{min-height:42px;padding:5px 10px}
+ #app .unit{padding:5px 0;margin:0;gap:6px}
+ #app .unit p,#app .unit h2{margin:3px 0}
+ #app .unit li a{min-height:48px;padding:4px 0;gap:5px}
+ #app .unit li .a{font-size:19px}
+ .phonePager{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:5px;margin:6px 0 12px}
+ .phonePager button{font-size:25px;min-width:0;padding:0;min-height:44px;background:var(--teal);color:white}
+ .phonePager button:disabled{opacity:.4}
+ .phonePager select,.phoneMenu,.phoneLessons{display:block;width:100%;min-width:0;font:500 15px/1.4 system-ui;padding:4px 6px;min-height:44px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--soft)}
+ body nav .phoneMenu{width:auto;max-width:24%;font-size:14px;padding:2px}
+ .homePager{width:94%;margin:8px auto}
+ .quickAI{display:block;float:right;min-height:44px;margin:6px 0 0 6px;padding:3px 8px;font-size:14px}
+ .creditsToggle{display:block;margin:5px auto 14px;border:none;font-size:14px}
+ .narration:has(#hindiAudio){padding:6px 10px;margin:0 0 5px;display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center}
+ .narration #hindiAudio{grid-column:1/-1;height:38px;margin:0;grid-row:2}
+ .narration details{grid-column:2;grid-row:1;margin:0}
+ .narration details[open]{grid-column:1/-1;grid-row:3}
+ .narration details summary{font-size:13px;min-height:42px;max-width:15ch;line-height:1.4}
+ #app .narration h2,#app .narration h2 span{font-size:15px;margin:0}
+ #app .narration p{font-size:13px;margin:0}
+ #app #lessonAI{padding:9px;margin-bottom:10px}
+ #lessonAI .voiceIntro h2{font-size:16px}
+ #lessonAI .voiceIntro h2 .bi>[lang=en]{font-size:14px}
+ #app section{margin:6px 0 12px;padding:4px 0;border:0}
+ #app h2{font-size:20px;margin:5px 0}
+ #app section p{margin:6px 0}
+ #app .wid{margin-block:8px;padding:10px}
+ #app .q{margin-bottom:8px}
+ #app .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+ #app .cards button{min-height:90px;padding:6px;overflow-wrap:anywhere}
+ #app .col>.row{margin:10px 0;gap:5px}
+ #app .col>.row a{font-size:14px;padding:5px 10px}
+ #app .keys{gap:4px}
+ #app .keys button{min-width:0;min-height:40px;padding:3px}
+}
+@media(max-width:365px){body nav .in a{max-width:75px;line-height:1.3}}
+
+.dedicationLink{display:none}
+@media screen and (max-width:800px){
+ body>nav{padding-block:0}
+ #app .top .col,#app .hero .in{padding-block:2px}
+ #app .dedicationLink{display:block;padding:2px 8px;border:none;margin:auto;min-height:38px;font-size:14px}
+ #app:has(.ded:not(.phoneSkip)) .dedicationLink{display:none}
+ #app .hero:has(#map:not(.phoneSkip)) .in>div:first-child,#app:has(.ded:not(.phoneSkip)) .hero{display:none}
+ #app .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #app .two>*{min-width:0;overflow-wrap:anywhere}
+ #app .two :is(.f1,.f2)>svg{width:100%;height:auto}
+ #app .two .ear{width:100%;flex-wrap:wrap;gap:4px;padding:4px;font-size:14px}
+ #app .two .ear .a{font-size:22px;flex-basis:100%;overflow-wrap:normal}
+ #app .two .ear svg{width:17px;height:17px}
+ #app .two :is(.f1,.f2){max-width:100%}
+ #app .two p{font-size:15px}
+ #app .wid .fig,#app .map .fig{max-width:min(225px,50vw);margin:0 auto}
+ #app .seg{gap:4px}
+ #app .seg button{font-size:14px;padding:4px 8px;min-height:42px}
+ #app .keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+ #app .keys button{width:100%;height:auto;font-size:24px}
+ #app .phoneSkip{display:none!important}
+ .phonePager select,.phoneLessons,.phoneMenu{font-size:16px}
+ .sectionPager{position:sticky;top:0;z-index:2;background:var(--soft);border-radius:10px}
+ #app .col>.row:has(a.btn){border-top:1px solid var(--line);padding-top:8px}
+ #app .sectionPager select{font-size:14px}
+ #app .quickAI{margin-top:0}
+ #app .narration+button.quickAI{margin-top:0}
+ #app .phonePager:not(.sectionPager){scroll-margin-top:52px}
+}
+
+.advanceSection{display:none}
+@media screen and (max-width:800px){
+ #app .col:has(>section:not(.phoneSkip)) .advanceSection{display:flex;width:100%;margin-top:12px;background:var(--teal);color:white}
+ #app .sectionPager{background:var(--soft);box-shadow:0 2px 5px #164b5012}
+ #app .col:has(>.sectionPager)>.row{margin-top:8px}
+ #app .col:has(>.sectionPager)>.row .btn{font-size:14px}
+ #app .sectionPager+section,#app .sectionPager~section{scroll-margin-top:50px}
+}

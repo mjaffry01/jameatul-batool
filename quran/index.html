@@ -1738,4 +1738,119 @@ function speechControls(ex,listen,replay,prepare){
 </script>
 <script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+</script><style>
+#phonePhase,#phoneViews{display:none}
+@media screen and (max-width:800px){
+ body:has(#phonePhase) header{position:static}
+ body:has(#phonePhase) .topline{padding:3px 0;gap:3px}
+ body:has(#phonePhase) .brand,main[data-panel] #journey,body:has(#foundation[hidden]) #tabs{display:none}
+ #phonePhase{display:block;width:58%;min-width:0;min-height:44px;border:1px solid #a7c5b8;border-radius:10px;background:#f1f6f0;color:#103d36;font:600 15px system-ui;padding:4px}
+ #phoneViews{display:flex;gap:4px;margin:4px 0 6px}
+ #phoneViews button{min-height:44px;min-width:0;flex:1;border-radius:9px;background:#e3ece5;color:#103b35;font-size:13px;padding:3px;line-height:1.35}
+ #phoneViews button[aria-pressed=true]{background:#104a42;color:white}
+ #phoneViews button span{display:block}
+ #phoneViews button span:first-child{font-size:15px}
+ main[data-panel]{padding-block:3px 8px}
+ main[data-panel] .heading{margin:4px 0;padding:0;gap:5px}
+ main[data-panel] .heading .eyebrow,main[data-panel] #foundation .heading>div:first-child{display:none}
+ main[data-panel] .heading h1{font-size:18px;line-height:1.3;margin:0}
+ main[data-panel] .heading h1 .bi{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:3px 9px}
+ main[data-panel] .tools{gap:5px}
+ main[data-panel] .tools button,#tabs button{min-height:44px;padding:3px;font-size:14px}
+ main[data-panel] #lessonAI{padding:6px 9px;margin:6px 0;gap:3px 5px}
+ main[data-panel] #checkSteps{padding-top:3px;margin:0;font-size:13px}
+ main[data-panel] #checkNow{padding:4px 7px;min-height:44px;font-size:14px}
+ main[data-panel] #checkTitle{font-size:16px}
+ main[data-panel] #downloadSize{margin-top:1px}
+ main[data-panel] .layout{margin:0;gap:0}
+ main[data-panel] #stage,main[data-panel] .lessonStage{padding:9px 12px;min-height:0}
+ main[data-panel] #stage .focus{min-height:120px}
+ main[data-panel] #actions{padding:6px;gap:6px;grid-template-columns:1fr 1fr}
+ main[data-panel] #actions button{padding:4px;min-height:44px}
+ main[data-panel] .lessonBody,main[data-panel] aside,main[data-panel] #detail,main[data-panel] .mkBody{padding:10px}
+ main[data-panel] .lessonBody .between{margin:0}
+ main[data-panel] .lessonList{gap:5px}
+ main[data-panel] .lessonList button{min-height:44px;padding:4px}
+ main[data-panel] #grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ main[data-panel] #grid button{padding:3px 0;min-height:56px;overflow-wrap:anywhere}
+ main[data-panel] .mkTop .mkHalf{padding:7px 4px}
+ main[data-panel] .mkBottom{padding:7px}
+ main[data-panel] .note{margin:6px 0;gap:5px}
+ main[data-panel] #stage .focus{height:auto;min-height:125px}
+ main[data-panel] #stage #example{min-height:118px}
+ main[data-panel] #stage #example>.ar:not(.whole){font-size:76px}
+ main[data-panel] #stage .listen{margin:4px 0}
+ main[data-panel] #actions button{height:auto;padding:4px!important}
+ main[data-panel] #advanced .lessonStage{padding-block:6px}
+ main[data-panel] #advanced .lessonStage .heroNote{margin-block:4px}
+ main[data-panel] #advanced .lessonStage .heroWord{line-height:1.45}
+ main[data-panel] #advanced .lessonBody:has(#nextEx,#nextVerse){padding-block:5px}
+ main[data-panel="more"] #foundation:has(#mk:not([hidden])) .heading{display:none}
+ main[data-panel] #mk .mkBody .anatomy{gap:5px}
+ main[data-panel] #mk #drawing{max-width:290px;margin:auto}
+ main[data-panel] .reviewStack{gap:6px}
+ main[data-panel] .progressRow{min-height:44px;margin:3px 0;padding:3px 6px}
+ main[data-panel] #grid button{height:auto}
+ #phoneViews button{transition:none;flex-direction:column;gap:0}
+ #phoneViews{position:sticky;top:0;z-index:3;background:var(--paper,#f8f6ef);padding-block:2px}
+ main[data-panel] #advanced .lessonStage .row{margin-block:6px}
+ main[data-panel] #advanced .lessonStage .heroWord{margin-block:5px}
+ main[data-panel="lesson"] .layout>aside,
+ main[data-panel="more"] .layout:not(:has(.reviewStack))>aside,
+ main[data-panel="list"] .layout>article,
+ main[data-panel="list"] .heading,
+ main[data-panel="list"] #lessonAI,
+ main[data-panel="lesson"] #detail,
+ main[data-panel="lesson"] .mkBody,
+ main[data-panel="lesson"] #advanced .layout>article>.lessonBody>:not(:has(#prevEx,#lastVerse)):not(#phaseStatus),
+ main[data-panel="more"] #stage,
+ main[data-panel="more"] .lessonStage,
+ main[data-panel="more"] #mk .mkTop,
+ main[data-panel="more"] #lessonAI,
+ main[data-panel="more"] .reviewStack,
+ main[data-panel]:not([data-panel="more"]) .note{display:none}
+}
+@media(max-width:360px){main[data-panel] #grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<script>
+(() => {
+ const main=document.querySelector('main')
+ const journey=document.getElementById('journey')
+ const phase=document.createElement('select')
+ phase.id='phonePhase'
+ phase.setAttribute('aria-label','चरण / Phase')
+ document.querySelector('.topline').prepend(phase)
+ const bar=document.createElement('div')
+ bar.id='phoneViews'
+ journey.after(bar)
+ function switchPanel(name){
+   main.dataset.panel=name
+   for(const b of bar.children)b.setAttribute('aria-pressed',String(b.dataset.show===name))
+ }
+ phase.onchange=()=>document.getElementById(phase.value).click()
+ function refresh(){
+   const buttons=[...journey.querySelectorAll('button')]
+   const current=buttons.find(b=>b.getAttribute('aria-pressed')==='true')
+   if(!current)return
+   phase.replaceChildren(...buttons.map(b=>new Option([...b.querySelectorAll('.ordinal,.bi>span')].map(x=>x.textContent).join(' · '),b.id)))
+   phase.value=current.id
+   const review=current.id==='phase6'
+   const diagram=current.id==='phase1' && document.getElementById('mkTab').classList.contains('current')
+   const titles=review ? [['दोहराई','Review'],['शिक्षक','Teacher']] : [
+    ['पाठ','Lesson'], diagram?['मख़रज','Diagram']:current.id==='phase5'?['समीक्षा','Self-check']:['समझें','Details'],['सूची','List']]
+   bar.replaceChildren(...titles.map(([hi,en],i)=>{
+     const b=document.createElement('button')
+     b.dataset.show=['lesson','more','list'][i]
+     b.innerHTML='<span lang="hi">'+hi+'</span><span lang="en">'+en+'</span>'
+     b.onclick=()=>switchPanel(b.dataset.show)
+     return b
+   }))
+   const keepDiagram=diagram && main.dataset.panel==='more' && main.dataset.diagram==='true'
+   main.dataset.diagram=String(diagram)
+   switchPanel(keepDiagram?'more':'lesson')
+ }
+ refresh()
+ new MutationObserver(refresh).observe(journey,{childList:true})
+})()
+</script>
+</body></html>
