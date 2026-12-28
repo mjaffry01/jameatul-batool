@@ -15,6 +15,7 @@ Based on the English *Islamic Laws* of Ayatollah Sayyid Ali al-Sistani: https://
 
 Namaz-e-Fishar-e-Qabr: Shaykh Abbas Qummi, *Manazil al-Akhirah* (from Shaykh Tusi, *Misbah al-Mutahajjid*): https://al-islam.org/last-journey-translation-manazil-al-akhirah-shaykh-abbas-qummi/grave-qabr
 Namaz-e-Wahshat: Ayatollah Sistani, *Islamic Laws*, rulings 627-629: https://www.sistani.org/english/book/48/8296/
+Namaz-e-Shab: Shaykh Abbas Qummi, *al-Baqiyat al-Salihat* (`../../books/baqiyat-salihat/`), and Ayatollah Sistani, rulings 752 and 1103: https://www.sistani.org/english/book/48/2215/
 
 ## Sound
 - Quran verses: real qaris only, streamed from https://everyayah.com and Quran.com (Parhizgar, Mansoori, al-Husary, al-Minshawi). Never an AI voice. The qunut starts partway into 2:201, at Rabbana.

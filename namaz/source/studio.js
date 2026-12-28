@@ -19,11 +19,11 @@ export const startAt=line=>line.dua?5.45:0
 export class Studio {
   constructor({t,li,state,radios,toast,store}){
     Object.assign(this,{t,li,S:state,radios,toast,store}); this.a=new Audio(); this.a.preload='auto'; this.run=0; this.on=false; this.i=0
-    this.surah='fatiha'; this.rep=1; this.rate=1; this.mean=true; this.hide=false; this.mine={}
+    const g=k=>store.get('namaz-st-'+k); this.surah=SURAHS[g('surah')]?g('surah'):'fatiha'; this.rep=[1,3,7].includes(+g('rep'))?+g('rep'):1; this.rate=g('rate')==='0.7'?.7:1; this.mean=g('mean')!=='false'; this.hide=false; this.keep=(k,v)=>store.set('namaz-st-'+k,String(v)); this.mine={}
     const $=this.$=id=>document.getElementById(id)
     $('sPlay').onclick=()=>this.on?this.stop():this.play(this.i)
     $('sPrev').onclick=()=>this.jump(-1); $('sNext').onclick=()=>this.jump(1)
-    $('sMean').onclick=()=>{this.mean=!this.mean;this.flags()}; $('sHide').onclick=()=>{this.hide=!this.hide;this.flags()}
+    $('sMean').onclick=()=>{this.mean=!this.mean;this.keep('mean',this.mean);this.flags()}; $('sHide').onclick=()=>{this.hide=!this.hide;this.flags()}
     $('sRec').onclick=()=>this.record(); $('sMine').onclick=()=>this.compare()
     $('closeStudio').onclick=()=>$('studio').close(); $('studio').addEventListener('close',()=>{this.stop();this.stopRec()})
     const tick=()=>{ if(this.on&&this.cur&&!this.cur.mine){const b=this.boxes[this.cur.i];light(b,this.S.qari,this.lines()[this.cur.i].q,this.a.currentTime);if(this.until&&this.a.currentTime*1000>=this.until){this.a.pause();this.finish?.()}} if($('studio').open)requestAnimationFrame(tick) }; this.tick=tick
@@ -34,10 +34,10 @@ export class Studio {
   flags(){const b=this.$('mushaf');b.classList.toggle('nomean',!this.mean);b.classList.toggle('hidden-words',this.hide);this.$('sMean').setAttribute('aria-pressed',this.mean);this.$('sHide').setAttribute('aria-pressed',this.hide)}
   draw(){
     const {t,li,$}=this,d=this.data()
-    this.radios('sSurah',[['fatiha',FATIHA.t],...Object.entries(SURAHS).map(([k,v])=>[k,v.t])],()=>this.surah,v=>{this.stop();this.surah=v;this.i=0;this.draw()})
+    this.radios('sSurah',[['fatiha',FATIHA.t],...Object.entries(SURAHS).map(([k,v])=>[k,v.t])],()=>this.surah,v=>{this.stop();this.surah=v;this.keep('surah',v);this.i=0;this.draw()})
     this.radios('sQari',Object.entries(QARIS).map(([k,v])=>[k,v.t]),()=>this.S.qari,v=>{const was=this.on;this.stop();this.S.qari=v;this.store.set('namaz-qari',v);this.onQari?.();this.hint();if(was)this.play(this.i)})
-    this.radios('sRep',[['1',['1×','۱×']],['3',['3×','۳×']],['7',['7×','۷×']]],()=>String(this.rep),v=>{this.rep=+v})
-    this.radios('sRate',[['0.7',['Slow','آہستہ']],['1',['Normal','معمول']]],()=>String(this.rate),v=>{this.rate=+v;this.a.playbackRate=this.rate})
+    this.radios('sRep',[['1',['1×','۱×']],['3',['3×','۳×']],['7',['7×','۷×']]],()=>String(this.rep),v=>{this.rep=+v;this.keep('rep',v)})
+    this.radios('sRate',[['0.7',['Slow','آہستہ']],['1',['Normal','معمول']]],()=>String(this.rate),v=>{this.rate=+v;this.keep('rate',v);this.a.playbackRate=this.rate})
     const m=$('mushaf'); m.replaceChildren(); this.boxes=[]
     const h=document.createElement('div');h.className='cart';h.lang='ar';h.dir='rtl';h.textContent=d.a;m.append(h)
     this.lines().forEach((L,i)=>{ const b=document.createElement('div'); b.className='verse'; const basmala=this.surah!=='fatiha'&&!d.verses&&i===0

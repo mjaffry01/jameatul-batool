@@ -7,7 +7,7 @@ const TIMES = { // sky top, sky horizon, sun colour, sun power, ambient, wall
  asr:['#6d9fb8','#f6d99a','#ffd58a',2.8,1.45,'#a3b3ae'], maghrib:['#4a3a66','#ee8f5d','#ffc49c',2.4,1.4,'#b39f98'], isha:['#0b1738','#2f4672','#a9c0f0',1.7,1.15,'#5f7088'] }
 const VIEWS = { side:[8,9,3.05,.86], front:[62,8,2.95,.86], low:[26,13,2.6,.42], back:[-38,15,2.9,.55] }
 
-TIMES.fishar=TIMES.wahshat=TIMES.isha
+TIMES.shab=TIMES.fishar=TIMES.wahshat=TIMES.isha
 function rugTexture() {
   const c=document.createElement('canvas'); c.width=1024; c.height=560; const g=c.getContext('2d')
   g.fillStyle='#5e1f2a'; g.fillRect(0,0,1024,560)

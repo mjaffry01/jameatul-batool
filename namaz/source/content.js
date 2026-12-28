@@ -61,6 +61,18 @@ export const LINES = {
   ur:'اللہ ایمان والوں کا سرپرست ہے، وہ انہیں تاریکیوں سے نکال کر نور کی طرف لاتا ہے۔ اور جنہوں نے کفر کیا، ان کے سرپرست طاغوت ہیں، جو انہیں نور سے نکال کر تاریکیوں کی طرف لے جاتے ہیں۔ وہی آگ والے ہیں، وہ اس میں ہمیشہ رہیں گے۔',
   hi:'अल्लाह ईमान वालों का सरपरस्त है, वो उन्हें तारीकियों से निकालकर नूर की तरफ़ लाता है। और जिन्होंने कुफ़्र किया, उनके सरपरस्त ताग़ूत हैं, जो उन्हें नूर से निकालकर तारीकियों की तरफ़ ले जाते हैं। वही आग वाले हैं, वो उसमें हमेशा रहेंगे।'},
  hadiya:{named:true,ar:'اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَابْعَثْ ثَوَابَهَا إِلَىٰ قَبْرِ',say:'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَابْعَثْ ثَوَابَهَا إِلَى قَبْرِ',tr:'Allahumma salli ala Muhammadin wa ali Muhammadin wab‘ath thawabaha ila qabri …',en:'O Allah, bless Muhammad and the family of Muhammad, and send the reward of this namaz to the grave of …',sayEn:'O Allah, bless Muhammad and the family of Muhammad, and send the reward of this namaz to the grave of this person.',ur:'اے اللہ! محمدؐ اور آلِ محمدؐ پر رحمت نازل فرما، اور اس نماز کا ثواب … کی قبر تک پہنچا دے۔',hi:'ऐ अल्लाह! मोहम्मद और आले मोहम्मद पर रहमत नाज़िल फ़रमा, और इस नमाज़ का सवाब इस मरहूम की क़ब्र तक पहुँचा दे।'},
+ c1:{q:'109001',ar:'قُلْ يَا أَيُّهَا الْكَافِرُونَ',tr:'Qul ya ayyuhal kafirun',en:'Say: O you who disbelieve,',ur:'کہہ دیجیے کہ اے کافرو!',hi:'कह दीजिए कि ऐ काफ़िरो!'},
+ c2:{q:'109002',ar:'لَا أَعْبُدُ مَا تَعْبُدُونَ',tr:'La a‘budu ma ta‘budun',en:'I do not worship what you worship,',ur:'میں اس کی عبادت نہیں کرتا جس کی تم عبادت کرتے ہو،',hi:'मैं उसकी इबादत नहीं करता जिसकी तुम इबादत करते हो,'},
+ c3:{q:'109003',ar:'وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ',tr:'Wa la antum ‘abiduna ma a‘bud',en:'and you do not worship what I worship.',ur:'اور نہ تم اس کی عبادت کرنے والے ہو جس کی میں عبادت کرتا ہوں۔',hi:'और न तुम उसकी इबादत करने वाले हो जिसकी मैं इबादत करता हूँ।'},
+ c4:{q:'109004',ar:'وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ',tr:'Wa la ana ‘abidun ma ‘abadtum',en:'Nor will I worship what you have worshipped,',ur:'اور نہ میں اس کی عبادت کرنے والا ہوں جس کی تم نے عبادت کی،',hi:'और न मैं उसकी इबादत करने वाला हूँ जिसकी तुमने इबादत की,'},
+ c5:{q:'109005',ar:'وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ',tr:'Wa la antum ‘abiduna ma a‘bud',en:'nor will you worship what I worship.',ur:'اور نہ تم اس کی عبادت کرنے والے ہو جس کی میں عبادت کرتا ہوں۔',hi:'और न तुम उसकी इबादत करने वाले हो जिसकी मैं इबादत करता हूँ।'},
+ c6:{q:'109006',ar:'لَكُمْ دِينُكُمْ وَلِيَ دِينِ',tr:'Lakum dinukum wa liya din',en:'You have your religion, and I have mine.',ur:'تمہارے لیے تمہارا دین، اور میرے لیے میرا دین۔',hi:'तुम्हारे लिए तुम्हारा दीन, और मेरे लिए मेरा दीन।'},
+ layl:{ar:'اللّٰهُمَّ اغْفِرْ لَنَا وَارْحَمْنَا وَعَافِنَا وَاعْفُ عَنَّا فِي الدُّنْيَا وَالْآخِرَةِ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',say:'اَللَّهُمَّغْفِرْ لَنَا وَارْحَمْنَا وَعَافِنَا وَاعْفُ عَنَّا فِي الدُّنْيَا وَالْآخِرَةِ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرْ',tr:'Allahummaghfir lana warhamna wa ‘afina wa‘fu ‘anna fid dunya wal akhirah, innaka ‘ala kulli shay’in qadir',en:'O Allah, forgive us, have mercy on us, grant us well-being and pardon us, in this world and the next. You have power over all things.',ur:'اے اللہ! ہمیں بخش دے، ہم پر رحم فرما، ہمیں عافیت دے اور ہم سے درگزر فرما، دنیا میں بھی اور آخرت میں بھی۔ بے شک تو ہر چیز پر قادر ہے۔',hi:'ऐ अल्लाह! हमें बख़्श दे, हम पर रहम फ़रमा, हमें आफ़ियत दे और हमसे दरगुज़र फ़रमा, दुनिया में भी और आख़िरत में भी। बेशक तू हर चीज़ पर क़ादिर है।'},
+ mumin:{ar:'اللّٰهُمَّ اغْفِرْ لِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ',say:'اَللَّهُمَّغْفِرْ لِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتْ',tr:'Allahummaghfir lil mu’minina wal mu’minat',en:'O Allah, forgive the believing men and the believing women.',ur:'اے اللہ! مومنین اور مومنات کو بخش دے۔',hi:'ऐ अल्लाह! मोमिनीन और मोमिनात को बख़्श दे।'},
+ forty:{ar:'اللّٰهُمَّ اغْفِرْ لِـ …',say:'اَللَّهُمَّغْفِرْ',tr:'Allahummaghfir li …',en:'O Allah, forgive … (say a name)',sayEn:'O Allah, forgive this person.',ur:'اے اللہ! … کو بخش دے (نام لیں)',hi:'ऐ अल्लाह! इन्हें बख़्श दे।'},
+ maqam:{ar:'هٰذَا مَقَامُ الْعَائِذِ بِكَ مِنَ النَّارِ',say:'هَذَا مَقَامُ الْعَائِذِ بِكَ مِنَ النَّارْ',tr:'Hadha maqamul ‘a’idhi bika minan nar',en:'Here stands one who seeks refuge in You from the Fire.',ur:'یہ اس کے کھڑے ہونے کی جگہ ہے جو آگ سے تیری پناہ مانگتا ہے۔',hi:'ये उसके खड़े होने की जगह है, जो आग से तेरी पनाह माँगता है।'},
+ afw:{ar:'الْعَفْوَ',say:'اَلْعَفْوْ',tr:'Al-‘afw',en:'Pardon.',sayEn:'I ask Your pardon.',ur:'معاف فرما۔',hi:'माफ़ फ़रमा।'},
+ rabbi:{ar:'رَبِّ اغْفِرْ لِي وَارْحَمْنِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الْغَفُورُ الرَّحِيمُ',say:'رَبِّغْفِرْ لِي وَارْحَمْنِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الْغَفُورُ الرَّحِيمْ',tr:'Rabbighfir li warhamni wa tub ‘alayya, innaka antat tawwabul ghafurur rahim',en:'My Lord, forgive me, have mercy on me, and turn to me. You are the Ever-Relenting, the All-Forgiving, the Ever-Merciful.',ur:'اے میرے رب! مجھے بخش دے، مجھ پر رحم فرما اور میری توبہ قبول کر۔ بے شک تو بڑا توبہ قبول کرنے والا، بخشنے والا، رحم کرنے والا ہے۔',hi:'ऐ मेरे रब! मुझे बख़्श दे, मुझ पर रहम फ़रमा और मेरी तौबा क़ुबूल कर। बेशक तू बड़ा तौबा क़ुबूल करने वाला, बख़्शने वाला, रहम करने वाला है।'},
  qunutA:{q:'002201',dua:true,ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',tr:'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar',en:'Our Lord, give us good in this world and good in the next, and save us from the punishment of the Fire.',ur:'اے ہمارے رب! ہمیں دنیا میں بھی بھلائی دے اور آخرت میں بھی، اور ہمیں آگ کے عذاب سے بچا۔',hi:'ऐ हमारे रब! हमें दुनिया में भी भलाई दे, और आख़िरत में भी, और हमें आग के अज़ाब से बचा।',clip:'ayah'},
  salawat:{ar:'اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ',say:'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدْ',tr:'Allahumma salli ala Muhammadin wa ali Muhammad',en:'O Allah, bless Muhammad and the family of Muhammad.',ur:'اے اللہ! محمدؐ اور آلِ محمدؐ پر رحمت نازل فرما۔',hi:'ऐ अल्लाह! मोहम्मद और आले मोहम्मद पर रहमत नाज़िल फ़रमा।'},
  ruku:{ar:'سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ',say:'سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهْ',tr:'Subhana Rabbiyal Azimi wa bihamdih',en:'Glory be to my Lord, the Magnificent, and I praise Him.',ur:'پاک ہے میرا عظیم رب، اور میں اس کی حمد کرتا ہوں۔',hi:'पाक है मेरा अज़ीम रब, और मैं उसकी हम्द करता हूँ।',hif:'पाक है मेरा अज़ीम रब, और मैं उसकी हम्द करती हूँ।',urf:'پاک ہے میرا عظیم رب، اور میں اس کی حمد کرتی ہوں۔'},
@@ -177,7 +189,60 @@ export const EXPLAIN = {
   en:'After salam, say this dua, and at the end say the name of the person who has died. With it, the reward of this namaz is sent to their grave.',
   ur:'سلام کے بعد یہ دعا پڑھیں، اور آخر میں مرحوم یا مرحومہ کا نام لیں۔ اس کے ذریعے اس نماز کا ثواب ان کی قبر تک پہنچتا ہے۔',
   hi:'सलाम के बाद ये दुआ पढ़ें, और आख़िर में मरहूम या मरहूमा का नाम लें। इसके ज़रिए इस नमाज़ का सवाब उनकी क़ब्र तक पहुँचता है।'},
+ // --- Namaz-e-Shab
+ niyyahLayl:{s:'rukn',t:['Niyyah: Nafilah of the night','نیت: نافلۂ شب'],a:'نَافِلَةُ اللَّيْل',
+  en:'The first eight rakats are the Nafilah of the night, prayed two by two, with a salam after every two. Make your intention for two rakats of the Nafilah of the night, for closeness to Allah.',
+  ur:'پہلی آٹھ رکعتیں نافلۂ شب کی ہیں، جو دو دو کر کے پڑھی جاتی ہیں، ہر دو رکعت کے بعد سلام ہے۔ دو رکعت نافلۂ شب کی نیت کریں، قربۃً الی اللہ۔',
+  hi:'पहली आठ रकतें नाफ़िला ए शब की हैं, जो दो दो करके पढ़ी जाती हैं, हर दो रकत के बाद सलाम है। दो रकत नाफ़िला ए शब की नीयत करें, क़ुर्बतन इलल्लाह।'},
+ surahLayl:{s:'mustahab',t:['Surah','سورہ'],a:'السُّورَة',
+  en:'After al-Fatiha, recite al-Ikhlas in the first rakat, and al-Kafirun in the second. In the other six rakats, recite any surah you wish. If you have time, it is better to recite al-Ikhlas thirty times in each of the first two rakats. In a nafilah, al-Fatiha alone is also enough.',
+  ur:'سورۂ حمد کے بعد پہلی رکعت میں سورۂ اخلاص اور دوسری میں سورۂ کافرون پڑھیں۔ باقی چھ رکعتوں میں جو سورہ چاہیں پڑھیں۔ وقت ہو تو بہتر ہے کہ پہلی دو رکعتوں میں سے ہر ایک میں تیس مرتبہ سورۂ اخلاص پڑھیں۔ نافلہ میں صرف سورۂ حمد بھی کافی ہے۔',
+  hi:'सूरा ए हम्द के बाद पहली रकत में सूरा ए इख़लास, और दूसरी में सूरा ए काफ़िरून पढ़ें। बाक़ी छह रकतों में जो सूरा चाहें पढ़ें। वक़्त हो तो बेहतर है कि पहली दो रकतों में से हर एक में तीस मर्तबा सूरा ए इख़लास पढ़ें। नाफ़िला में सिर्फ़ सूरा ए हम्द भी काफ़ी है।'},
+ qunutLayl:{s:'mustahab',t:['Qunut','قنوت'],a:'الْقُنُوت',
+  en:'Qunut is mustahab in the second rakat of each pair. Saying Subhanallah three times is enough, or recite this dua.',
+  ur:'ہر دو رکعت کی دوسری رکعت میں قنوت مستحب ہے۔ تین مرتبہ سبحان اللہ کہنا بھی کافی ہے، یا یہ دعا پڑھیں۔',
+  hi:'हर दो रकत की दूसरी रकत में क़ुनूत मुस्तहब है। तीन मर्तबा सुब्हानल्लाह कहना भी काफ़ी है, या ये दुआ पढ़ें।'},
+ niyyahShaf:{s:'rukn',t:['Niyyah: Namaz of Shaf‘','نیت: نمازِ شفع'],a:'صَلَاةُ الشَّفْع',
+  en:'Now make your intention for the namaz of Shaf, two rakats, for closeness to Allah.',
+  ur:'اب دو رکعت نمازِ شفع کی نیت کریں، قربۃً الی اللہ۔',
+  hi:'अब दो रकत नमाज़े शफ़ा की नीयत करें, क़ुर्बतन इलल्लाह।'},
+ surahShaf:{s:'mustahab',t:['Surah in Shaf‘','شفع کا سورہ'],a:'السُّورَةُ فِي الشَّفْع',
+  en:'In Shaf, after al-Fatiha, it is mustahab to recite Surah an-Nas in the first rakat, and Surah al-Falaq in the second.',
+  ur:'نمازِ شفع میں سورۂ حمد کے بعد پہلی رکعت میں سورۂ ناس اور دوسری میں سورۂ فلق پڑھنا مستحب ہے۔',
+  hi:'नमाज़े शफ़ा में सूरा ए हम्द के बाद पहली रकत में सूरा ए नास, और दूसरी में सूरा ए फ़लक़ पढ़ना मुस्तहब है।'},
+ qunutShaf:{s:'mustahab',t:['Qunut in Shaf‘','شفع کا قنوت'],a:'قُنُوتُ الشَّفْع',
+  en:'According to Ayatollah Sistani, qunut in Shaf is recited with the intention of raja, in the hope that it is desired by Allah. Some scholars say there is no qunut here, so follow your own marja.',
+  ur:'آیت اللہ سیستانی کے مطابق نمازِ شفع میں قنوت رجاء کی نیت سے پڑھا جائے، یعنی اس امید پر کہ یہ اللہ کو مطلوب ہے۔ بعض علماء کے نزدیک یہاں قنوت نہیں، لہٰذا اپنے مرجع کے فتوے پر عمل کریں۔',
+  hi:'आयतुल्लाह सीस्तानी के मुताबिक़ नमाज़े शफ़ा में क़ुनूत रजा की नीयत से पढ़ा जाए, यानी इस उम्मीद पर कि ये अल्लाह को मतलूब है। कुछ उलमा के नज़दीक यहाँ क़ुनूत नहीं, लिहाज़ा अपने मरजा के फ़तवे पर अमल करें।'},
+ niyyahWitr:{s:'rukn',t:['Niyyah: Namaz of Witr','نیت: نمازِ وتر'],a:'صَلَاةُ الْوِتْر',
+  en:'Now make your intention for the namaz of Witr. It is one rakat, and it is the heart of the night prayer.',
+  ur:'اب نمازِ وتر کی نیت کریں۔ یہ ایک رکعت ہے، اور نمازِ شب کی روح ہے۔',
+  hi:'अब नमाज़े वित्र की नीयत करें। ये एक रकत है, और नमाज़े शब की रूह है।'},
+ surahWitr:{s:'mustahab',t:['Surahs in Witr','وتر کے سورے'],a:'السُّوَرُ فِي الْوِتْر',
+  en:'In Witr, after al-Fatiha, it is mustahab to recite al-Ikhlas three times, then al-Falaq, and then an-Nas.',
+  ur:'نمازِ وتر میں سورۂ حمد کے بعد تین مرتبہ سورۂ اخلاص، پھر سورۂ فلق اور پھر سورۂ ناس پڑھنا مستحب ہے۔',
+  hi:'नमाज़े वित्र में सूरा ए हम्द के बाद तीन मर्तबा सूरा ए इख़लास, फिर सूरा ए फ़लक़, और फिर सूरा ए नास पढ़ना मुस्तहब है।'},
+ q40:{s:'mustahab',t:['Qunut of Witr: forty believers','قنوتِ وتر: چالیس مومنین'],a:'قُنُوتُ الْوِتْر',
+  en:'Raise your hands for the qunut of Witr, and make it long. It is mustahab to pray for forty believers by name, living or dead. Say Allahumma ighfir li, and then a name each time.',
+  ur:'نمازِ وتر کے قنوت کے لیے ہاتھ اٹھائیں، اور اسے طول دیں۔ چالیس مومنین کا نام لے کر دعا کرنا مستحب ہے، زندہ ہوں یا مرحوم۔ ہر بار اللّٰھم اغفر ل کہہ کر ایک نام لیں۔',
+  hi:'नमाज़े वित्र के क़ुनूत के लिए हाथ उठाएँ, और इसे तूल दें। चालीस मोमिनीन का नाम लेकर दुआ करना मुस्तहब है, ज़िंदा हों या मरहूम। हर बार अल्लाहुम्मग़फ़िर लि कहकर एक नाम लें।'},
+ q70:{s:'mustahab',t:['Qunut of Witr: istighfar 70 times','قنوتِ وتر: ستر مرتبہ استغفار'],a:'الِاسْتِغْفَار',
+  en:'Then ask forgiveness seventy times. It is better to keep the left hand raised in dua, and to count with the right.',
+  ur:'پھر ستر مرتبہ استغفار کریں۔ بہتر ہے کہ بایاں ہاتھ دعا کے لیے اٹھا رہے اور دائیں ہاتھ سے گنتی کریں۔',
+  hi:'फिर सत्तर मर्तबा इस्तिग़फ़ार करें। बेहतर है कि बायाँ हाथ दुआ के लिए उठा रहे, और दाएँ हाथ से गिनती करें।'},
+ q7:{s:'mustahab',t:['Qunut of Witr: seeking refuge, 7 times','قنوتِ وتر: سات مرتبہ پناہ'],a:'مَقَامُ الْعَائِذ',
+  en:'Then say this seven times, as the Holy Prophet, peace be upon him and his family, used to say it.',
+  ur:'پھر یہ ذکر سات مرتبہ کہیں، جیسے رسولِ خدا صلی اللہ علیہ وآلہ وسلم کہا کرتے تھے۔',
+  hi:'फिर ये ज़िक्र सात मर्तबा कहें, जैसे रसूले ख़ुदा सल्लल्लाहु अलैहि व आलिही व सल्लम कहा करते थे।'},
+ q300:{s:'mustahab',t:['Qunut of Witr: al-‘Afw 300 times','قنوتِ وتر: تین سو مرتبہ العفو'],a:'الْعَفْو',
+  en:'It is reported that Imam Zayn al-Abidin, peace be upon him, would say al-Afw, pardon, three hundred times in the Witr. Then finish with this dua, and go to ruku.',
+  ur:'روایت ہے کہ امام زین العابدین علیہ السلام نمازِ وتر میں تین سو مرتبہ العفو کہا کرتے تھے۔ پھر اس دعا پر قنوت ختم کریں اور رکوع میں جائیں۔',
+  hi:'रिवायत है कि इमाम ज़ैनुल आबिदीन अलैहिस्सलाम नमाज़े वित्र में तीन सौ मर्तबा अल अफ़्व कहा करते थे। फिर इस दुआ पर क़ुनूत ख़त्म करें, और रुकू में जाएँ।'},
  // --- Pray with me
+ 'about-shab':{s:'mustahab',t:['Namaz-e-Shab','نمازِ شب'],a:'صَلَاةُ اللَّيْل',
+  en:'Namaz-e-Shab, the night prayer, is eleven rakats. First come eight rakats of the Nafilah of the night, two by two. Then two rakats of Shaf, and last, one rakat of Witr. Its time is from midnight until dawn, and the closer to dawn, the better. If you cannot pray all of it, you may pray Shaf and Witr, or Witr alone.',
+  ur:'نمازِ شب گیارہ رکعت ہے۔ پہلے آٹھ رکعت نافلۂ شب، دو دو کر کے۔ پھر دو رکعت نمازِ شفع، اور آخر میں ایک رکعت نمازِ وتر۔ اس کا وقت آدھی رات سے صبحِ صادق تک ہے، اور صبح کے جتنا قریب ہو اتنا بہتر ہے۔ اگر پوری نماز نہ پڑھ سکیں تو شفع اور وتر، یا صرف وتر بھی پڑھ سکتے ہیں۔',
+  hi:'नमाज़े शब ग्यारह रकत है। पहले आठ रकत नाफ़िला ए शब, दो दो करके। फिर दो रकत नमाज़े शफ़ा, और आख़िर में एक रकत नमाज़े वित्र। इसका वक़्त आधी रात से सुबहे सादिक़ तक है, और सुबह के जितना क़रीब हो उतना बेहतर है। अगर पूरी नमाज़ न पढ़ सकें, तो शफ़ा और वित्र, या सिर्फ़ वित्र भी पढ़ सकते हैं।'},
  'about-wahshat':{s:'mustahab',t:['Namaz-e-Wahshat','نمازِ وحشت'],a:'صَلَاةُ الْوَحْشَة',
   en:'Namaz-e-Wahshat is a gift for someone who has died, on their first night in the grave. It is a mustahab namaz of two rakats. It may be prayed at any time on the night of the burial, and it is better after Isha. In the first rakat, after al-Fatiha, recite Ayat al-Kursi once. In the second, after al-Fatiha, recite Surah al-Qadr ten times. After salam, send its reward to their grave. If the burial is delayed, wait until the first night after the burial.',
   ur:'نمازِ وحشت مرحوم کے لیے ایک تحفہ ہے، ان کی قبر کی پہلی رات میں۔ یہ دو رکعت مستحب نماز ہے۔ دفن کی رات کسی بھی وقت پڑھی جا سکتی ہے، اور نمازِ عشاء کے بعد بہتر ہے۔ پہلی رکعت میں سورۂ حمد کے بعد ایک مرتبہ آیت الکرسی پڑھیں۔ دوسری رکعت میں سورۂ حمد کے بعد دس مرتبہ سورۂ قدر پڑھیں۔ سلام کے بعد اس کا ثواب ان کی قبر کو ہدیہ کریں۔ اگر دفن میں تاخیر ہو تو یہ نماز دفن کی پہلی رات تک مؤخر کریں۔',
@@ -239,6 +304,7 @@ export const GUIDE = [['niyyah',1],['qiyam',1],['takbir',1],['ruku',1],['sajdah'
 export const PRAYERS = {
  fajr:{n:2,t:['Fajr','فجر'],loud:true}, zuhr:{n:4,t:['Zuhr','ظہر']}, asr:{n:4,t:['Asr','عصر']},
  maghrib:{n:3,t:['Maghrib','مغرب'],loud:true}, isha:{n:4,t:['Isha','عشاء'],loud:true},
+ shab:{n:11,t:['Namaz-e-Shab','نمازِ شب'],nafl:true,plan:true,parts:true},
  fishar:{n:2,t:['Namaz-e-Fishar-e-Qabr','نمازِ فشارِ قبر'],nafl:true,plan:[['zilzal15','zilzal',15],['zilzal15','zilzal',15]]},
  wahshat:{n:2,t:['Namaz-e-Wahshat','نمازِ وحشت'],nafl:true,plan:[['kursi','kursi'],['qadr10','qadr',10]],gift:true}
 }
@@ -249,6 +315,7 @@ export const SURAHS = {
  nasr:{n:110,t:['an-Nasr','سورۂ نصر'],a:'سُورَةُ النَّصْر',l:['n1','n2','n3']}, falaq:{n:113,t:['al-Falaq','سورۂ فلق'],a:'سُورَةُ الْفَلَق',l:['f1','f2','f3','f4','f5']}, nas:{n:114,t:['an-Nas','سورۂ ناس'],a:'سُورَةُ النَّاس',l:['u1','u2','u3','u4','u5','u6']}
 }
 SURAHS.zilzal={n:99,t:['az-Zilzal','سورۂ زلزال'],a:'سُورَةُ الزَّلْزَلَة',l:['zl1','zl2','zl3','zl4','zl5','zl6','zl7','zl8']}
+SURAHS.kafirun={n:109,t:['al-Kafirun','سورۂ کافرون'],a:'سُورَةُ الْكَافِرُون',l:['c1','c2','c3','c4','c5','c6']}
 SURAHS.kursi={n:2,t:['Ayat al-Kursi','آیت الکرسی'],a:'آيَةُ الْكُرْسِيّ',verses:true,from:255,l:['ak1','ak2','ak3']}
 // a daily namaz needs a whole surah, so Ayat al-Kursi is not offered there
 export const WHOLE=Object.entries(SURAHS).filter(([,v])=>!v.verses).map(([k,v])=>[k,v.t])
@@ -258,36 +325,55 @@ export const QARIS = {
  parhizgar:{t:['Shahriar Parhizgar','شہریار پرہیزگار'],u:'https://everyayah.com/data/Parhizgar_48kbps/'}, mansoori:{t:['Karim Mansoori','کریم منصوری'],u:'https://everyayah.com/data/Karim_Mansoori_40kbps/'},
  husary:{t:['al-Husary · word by word','الحصری · لفظ بہ لفظ'],u:'https://everyayah.com/data/Husary_64kbps/',w:true}, minshawi:{t:['al-Minshawi · word by word','المنشاوی · لفظ بہ لفظ'],u:'https://verses.quran.com/Minshawi/Murattal/mp3/',w:true}
 }
-export function buildSteps(prayer, first='qadr', second='ikhlas') {
-  const { n, plan, gift } = PRAYERS[prayer], out=[]
-  const add=(exp,rak,pose,lines=[],x={})=>out.push({exp,rak,pose,lines:lines.map(l=>typeof l==='string'?{id:l}:l),...x})
-  for (let r=1;r<=n;r++) {
-    if (r===1) { add('niyyah',1,'stand'); add('takbir',1,'takbir',['takbir'],{view:'front'}) }
-    if (r<=2) {
-      add('hamd',r,'stand',HAMD,{view:'front'})
-      const [exp,key,rounds]=plan?plan[r-1]:['surah',r===1?first:second], su=SURAHS[key]
-      add(exp,r,'stand',su.verses?su.l:['h1',...su.l],{view:'side',name:plan?null:su.t,rounds,open:key})
-      if (r===2) { add('tk',r,'takbir',['takbir'],{for:['before qunut','قنوت سے پہلے']}); add('qunut',r,'qunut',['qunutA','salawat'],{view:'front'}) }
-    } else add('tasbihat',r,'stand',[{id:'tasbihat',times:3}],{view:'front'})
-    add('tk',r,'takbir',['takbir'],{for:['before ruku','رکوع سے پہلے']})
-    add('qiyam',r,'stand')
-    add('ruku',r,'ruku',['ruku'])
-    add('rise',r,'stand',[{id:'samia',tag:'mustahab'}])
-    add('tk',r,'takbir',['takbir'],{for:['before sajdah','سجدے سے پہلے']})
-    add('sajdah',r,'sajdah',['sajdah'],{view:'low'})
-    add('sit',r,'sit',[{id:'takbir',tag:'mustahab',pose:'sitTakbir'},{id:'istighfar',tag:'mustahab',pose:'sit'},{id:'takbir',tag:'mustahab',pose:'sitTakbir'}],{view:'back'})
-    add('sajdah2',r,'sajdah',['sajdah'],{view:'side'})
-    const T=['t1','t2','t3','salawat']
-    if (r===2 || r===n) add('tashahhud',r,'sit',T,{view:'front'})
-    else add('jalsa',r,'sit',[{id:'takbir',tag:'mustahab',pose:'sitTakbir'}])
-    if (r<n) add('getup',r,'stand',['hawl'],{during:true})
-  }
-  add('salam',n,'sit',['s1','s2','s3'],{view:'front'})
-  if(gift) add('hadiya',n,'sit',['hadiya'],{view:'front',after:true})
-  add('after',n,'sit',[1,2,3].map(()=>({id:'takbir',pose:'sitTakbir'})),{view:'front',after:true})
-  add('zahra',n,'sit',['z1','z2','z3','faraj'],{after:true})
-  add('shukr',n,'sajdah',[{id:'shukr',times:3}],{after:true,view:'low'})
+// Namaz-e-Shab is six namaz in a row, each with its own niyyah and salam
+const LAYL=['Nafilah of the night','نافلۂ شب']
+const pair=(k,a,b)=>({part:'all',n:2,name:LAYL.map((x,i)=>`${x} ${k}/4`),niyyah:'niyyahLayl',plan:[[['surahLayl',a]],[['surahLayl',b]]],qunut:['qunutLayl',['layl','salawat']]})
+const SHAB=[pair(1,'ikhlas','kafirun'),pair(2,'ikhlas','ikhlas'),pair(3,'ikhlas','ikhlas'),pair(4,'ikhlas','ikhlas'),
+ {part:'sw',n:2,name:['Shaf‘','شفع'],niyyah:'niyyahShaf',plan:[[['surahShaf','nas']],[['surahShaf','falaq']]],qunut:['qunutShaf',['layl','salawat']]},
+ {part:'w',n:1,name:['Witr','وتر'],niyyah:'niyyahWitr',plan:[[['surahWitr','ikhlas',3],['surahWitr','falaq'],['surahWitr','nas']]],witr:true}]
+export function buildSteps(prayer, first='qadr', second='ikhlas', {part='all',short=false}={}) {
+  const P=PRAYERS[prayer], out=[]
+  const units=prayer==='shab' ? SHAB.slice(part==='w'?5:part==='sw'?4:0) : [{n:P.n,plan:P.plan?.map(x=>[x])}]
+  let base=0
+  const total=units.reduce((a,u)=>a+u.n,0)
+  units.forEach((U,ui)=>{
+    const n=U.n, final=ui===units.length-1
+    const add=(exp,r,pose,lines=[],x={})=>out.push({exp,rak:base+r,r,rn:n,unit:U.name,pose,lines:lines.map(l=>typeof l==='string'?{id:l}:l),...x})
+    for (let r=1;r<=n;r++) {
+      if (r===1) { add(U.niyyah||'niyyah',1,'stand'); add('takbir',1,'takbir',['takbir'],{view:'front'}) }
+      if (r<=2) {
+        add('hamd',r,'stand',HAMD,{view:'front'})
+        for (const [exp,key,rounds] of U.plan?U.plan[r-1]:[['surah',r===1?first:second]]) { const su=SURAHS[key]
+          add(exp,r,'stand',su.verses?su.l:['h1',...su.l],{view:'side',name:exp.startsWith('surah')?su.t:null,rounds,open:key}) }
+        if (r===2||U.witr) { add('tk',r,'takbir',['takbir'],{for:['before qunut','قنوت سے پہلے']})
+          if (U.witr) { const c=(id,times)=>({id,times:short?1:times,learn:1})
+            add('q40',r,'qunut',['salawat','mumin',{...c('forty',40),hush:true}],{view:'front'})
+            add('q70',r,'qunut',[c('istighfar',70)],{view:'front'}); add('q7',r,'qunut',[c('maqam',7)],{view:'side'})
+            add('q300',r,'qunut',[c('afw',300),'rabbi'],{view:'front'}) }
+          else add(...(U.qunut?[U.qunut[0],r,'qunut',U.qunut[1]]:['qunut',r,'qunut',['qunutA','salawat']]),{view:'front'}) }
+      } else add('tasbihat',r,'stand',[{id:'tasbihat',times:3}],{view:'front'})
+      add('tk',r,'takbir',['takbir'],{for:['before ruku','رکوع سے پہلے']})
+      add('qiyam',r,'stand')
+      add('ruku',r,'ruku',['ruku'])
+      add('rise',r,'stand',[{id:'samia',tag:'mustahab'}])
+      add('tk',r,'takbir',['takbir'],{for:['before sajdah','سجدے سے پہلے']})
+      add('sajdah',r,'sajdah',['sajdah'],{view:'low'})
+      add('sit',r,'sit',[{id:'takbir',tag:'mustahab',pose:'sitTakbir'},{id:'istighfar',tag:'mustahab',pose:'sit'},{id:'takbir',tag:'mustahab',pose:'sitTakbir'}],{view:'back'})
+      add('sajdah2',r,'sajdah',['sajdah'],{view:'side'})
+      if (r===2 || r===n) add('tashahhud',r,'sit',['t1','t2','t3','salawat'],{view:'front'})
+      else add('jalsa',r,'sit',[{id:'takbir',tag:'mustahab',pose:'sitTakbir'}])
+      if (r<n) add('getup',r,'stand',['hawl'],{during:true})
+    }
+    add('salam',n,'sit',['s1','s2','s3'],{view:'front'})
+    if (final) {
+      if (P.gift) add('hadiya',n,'sit',['hadiya'],{view:'front',after:true})
+      add('after',n,'sit',[1,2,3].map(()=>({id:'takbir',pose:'sitTakbir'})),{view:'front',after:true})
+      add('zahra',n,'sit',['z1','z2','z3','faraj'],{after:true})
+      add('shukr',n,'sajdah',[{id:'shukr',times:3}],{after:true,view:'low'})
+    }
+    base+=n
+  })
   const seen=new Set()
-  for (const s of out){ s.first=!seen.has(s.exp); seen.add(s.exp); s.lines=s.lines.map(l=>{const k=!seen.has('l:'+l.id); seen.add('l:'+l.id); return {...l,first:k}}) }
+  for (const s of out){ s.total=total; s.first=!seen.has(s.exp); seen.add(s.exp); s.lines=s.lines.map(l=>{const k=!seen.has('l:'+l.id); seen.add('l:'+l.id); return {...l,first:k}}) }
   return out
 }

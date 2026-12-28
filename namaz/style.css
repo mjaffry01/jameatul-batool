@@ -113,7 +113,7 @@ html[lang=ur] :is(#openStudio,.practise,.full>span,.sg.col button,.tg button,.sc
 html[lang=ur] .spd>span{font-size:13px;line-height:1.8}
 @media(max-width:900px){.left{height:min(60dvh,560px)}.with .left{height:min(56dvh,500px)}.spd{gap:9px;margin:0}}
 
-#pPrayer,#wPrayer{flex-wrap:wrap}#pPrayer{background:var(--line);gap:1px}#pPrayer button{border:0!important;background:#fff;flex:1 1 17%}#pPrayer [aria-pressed=true]{background:var(--forest)}:is(#pPrayer,#wPrayer) :is([data-v=fishar],[data-v=wahshat]){flex:1 1 40%}
+#pPrayer,#wPrayer{flex-wrap:wrap}#pPrayer{background:var(--line);gap:1px}#pPrayer button{border:0!important;background:#fff;flex:1 1 17%}#pPrayer [aria-pressed=true]{background:var(--forest)}:is(#pPrayer,#wPrayer) :is([data-v=shab],[data-v=fishar],[data-v=wahshat]){flex:1 1 40%}
 .round{display:flex;align-items:center;gap:14px;margin:2px 0 10px;color:#7a5514}.round b{font:400 27px Georgia,serif;white-space:nowrap}.with .round b{font-size:38px}
 .beads{display:flex;flex-wrap:wrap;gap:5px}.beads i{width:13px;height:13px;border-radius:50%;background:#e4dcc2}.beads .d{background:#c69c52}.beads .c{background:var(--rukn);outline:3px solid #a3352b33}
 html[lang=ur] .round b{font-family:"Nastaliq Local",serif;font-size:21px;line-height:2}
@@ -121,3 +121,7 @@ html[lang=ur] .round b{font-family:"Nastaliq Local",serif;font-size:21px;line-he
 #nameBox label,#nameBox small{display:block;font-size:14px;color:var(--mut)}#nameBox input{width:100%;min-height:48px;margin:4px 0;border:1px solid #a9bfb2;border-radius:9px;padding:4px 14px;font:18px "Segoe UI",system-ui,sans-serif;background:#fff;color:var(--ink)}
 .who{color:#a3352b;border-bottom:2px dotted #c69c52}
 html[lang=ur] #nameBox :is(label,small){font-family:"Nastaliq Local",serif;line-height:2}
+
+.with .count{font:400 30px Georgia,serif}#wPart button,#wWitr button{flex-basis:140px!important}
+#bar.many{gap:5px}#bar.many .seg{gap:0}#bar.many button:before{border-radius:0}
+@media(max-width:900px){#bar.many{gap:3px}}
