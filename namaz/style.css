@@ -159,3 +159,6 @@ html[lang=ur] :is(.dua,.aq,#openAfter,#readBox button,.kv){font-family:"Nastaliq
 
 .hb{display:inline-flex;align-items:center;justify-content:center;border:1px solid #f0d79b88;background:#0e382f;color:#fffbed;border-radius:24px;min-height:44px;padding:4px 18px;text-decoration:none}.hb:hover{background:#1b5b49}html[lang=ur] .hb{font-family:"Nastaliq Local",serif;line-height:2}
 @media(max-width:900px){.hb{flex:1 1 auto;padding:3px 14px;font-size:14px}}
+
+.hint{display:block;font-size:12.5px;font-weight:400;line-height:1.35;opacity:.8}html[lang=ur] .hint{font-size:11.5px;line-height:1.9}
+@media(max-width:900px){.panel{display:flex;flex-direction:column}#openAfter{order:-2;margin-top:10px}}

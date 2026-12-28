@@ -320,8 +320,8 @@ export const PRAYERS = {
  fajr:{n:2,t:['Fajr','فجر'],loud:true}, zuhr:{n:4,t:['Zuhr','ظہر']}, asr:{n:4,t:['Asr','عصر']},
  maghrib:{n:3,t:['Maghrib','مغرب'],loud:true}, isha:{n:4,t:['Isha','عشاء'],loud:true},
  shab:{n:11,t:['Namaz-e-Shab','نمازِ شب'],nafl:true,plan:true,parts:true},
- fishar:{n:2,t:['Namaz-e-Fishar-e-Qabr','نمازِ فشارِ قبر'],nafl:true,plan:[['zilzal15','zilzal',15],['zilzal15','zilzal',15]]},
- wahshat:{n:2,t:['Namaz-e-Wahshat','نمازِ وحشت'],nafl:true,plan:[['kursi','kursi'],['qadr10','qadr',10]],gift:true}
+ fishar:{hint:['For yourself, on the night before Friday','اپنے لیے، شبِ جمعہ میں'],n:2,t:['Namaz-e-Fishar-e-Qabr','نمازِ فشارِ قبر'],nafl:true,plan:[['zilzal15','zilzal',15],['zilzal15','zilzal',15]]},
+ wahshat:{hint:['For someone who has died, on the night of burial','مرحوم کے لیے، دفن کی رات'],n:2,t:['Namaz-e-Wahshat','نمازِ وحشت'],nafl:true,plan:[['kursi','kursi'],['qadr10','qadr',10]],gift:true}
 }
 const IQAMAH=[...['takbir','iqTawhid','iqRasul','iqAli','iqSalah','iqFalah','iqAmal','iqQad','takbir'].map(id=>({id,times:2,learn:1})),{id:'iqTahlil'}]
 const HAMD=['h1','h2','h3','h4','h5','h6','h7']
