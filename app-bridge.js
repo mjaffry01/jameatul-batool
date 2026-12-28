@@ -17,69 +17,86 @@
       .then(reg=>{registration=reg}).catch(()=>{})
   }
 
-  // A GitHub Pages rebuild stamps even unchanged files. Use the same small
-  // resource across all routes, independently of the site's content caches.
-  let revision, checking, available=false, lastCheck=0, snoozed=false, missedCheck=false
-  const lastRelease='jb-pages-release'
-  const notice=element('div','jb-update',document.body)
-  notice.setAttribute('role','status')
-  notice.hidden=true
-  const message=element('span','jb-message',notice)
-  const reload=element('button','jb-reload',notice)
-  const later=element('button','jb-later',notice)
-  later.textContent='×'
-  later.onclick=()=>{notice.hidden=true;snoozed=true}
-  reload.onclick=()=>location.reload()
-  function translateNotice(){
-    message.textContent=txt('Update available','نئی اپ ڈیٹ دستیاب ہے','नया अपडेट उपलब्ध है')
-    reload.textContent=txt('Update now','اپ ڈیٹ کریں','अपडेट करें')
-    later.setAttribute('aria-label',txt('Later','بعد میں','बाद में'))
+  // GitHub Pages stamps the manifest on each deployment. Compare within this
+  // document, since another open tab may already be using the newer release.
+  let revision, checking, missedCheck=false, pending=false, refreshing=false
+  let timer, lastAction=0
+  const idleDelay=2500
+  const homeReady=()=>directory && !directory.hidden && !document.hidden &&
+    navigator.onLine && !document.querySelector('dialog[open], :fullscreen') &&
+    ![...document.querySelectorAll('audio,video')].some(media=>!media.paused && !media.ended)
+
+  // Only the directory has no lesson, recorder, prayer or reader state.
+  // Everywhere else the network-first worker updates on normal navigation.
+  function scheduleRefresh(){
+    clearTimeout(timer)
+    if (!pending || refreshing || !homeReady()) return
+    timer=setTimeout(()=>{
+      if (!homeReady() || refreshing) return
+      refreshing=true
+      location.reload()
+    },Math.max(350,lastAction+idleDelay-Date.now()))
   }
-  translateNotice()
-  function check(manual=false){
-    if (checking) return checking
-    if (!manual && Date.now()-lastCheck<30000) return
-    lastCheck=Date.now()
-    checking=(async()=>{
-      if (!navigator.onLine) {missedCheck=true;return 'offline'}
-      const controller=new AbortController()
-      const timer=setTimeout(()=>controller.abort(),10000)
-      try {
-        const probe=new URL('manifest.webmanifest',base)
-        probe.searchParams.set('check',String(Date.now()))
-        const response=await fetch(probe,{method:'HEAD',cache:'no-store',signal:controller.signal})
-        const stamp=response.headers.get('Last-Modified') || response.headers.get('ETag')
-        if (!response.ok || !stamp) {missedCheck=true;return 'unknown'}
-        try {
-          if (!revision && missedCheck) revision=localStorage.getItem(lastRelease)
-          localStorage.setItem(lastRelease,stamp)
-        } catch {}
-        if (!revision && missedCheck) available=true
-        missedCheck=false
-        if (revision && stamp!==revision) {
-          available=true
-          snoozed=false
-        }
-        revision=stamp
-        if (manual || available) {
-          registration?.update().catch(()=>{})
-          const local=await navigator.serviceWorker?.getRegistration()
-          if (local && local.scope!==base.href) local.update().catch(()=>{})
-        }
-        if (available && (!snoozed || manual)) {
-          translateNotice()
-          notice.hidden=false
-        }
-        return available ? 'new' : 'current'
-      } catch { missedCheck=true;return navigator.onLine?'unknown':'offline' }
-      finally { clearTimeout(timer) }
-    })().finally(()=>{checking=null})
+  if(directory){
+    const activity=()=>{lastAction=Date.now();scheduleRefresh()}
+    for(const event of ['pointerdown','keydown','scroll','touchmove']){
+      addEventListener(event,activity,{passive:true})
+    }
+    // The router toggles the directory after the hash has changed.
+    new MutationObserver(activity).observe(directory,{attributes:true,attributeFilter:['hidden']})
+    for(const event of ['close','pause','ended','fullscreenchange']){
+      document.addEventListener(event,scheduleRefresh,true)
+    }
+  }
+
+  async function probeRelease(){
+    if(!navigator.onLine){missedCheck=true;return 'offline'}
+    const controller=new AbortController()
+    const timeout=setTimeout(()=>controller.abort(),10000)
+    try{
+      const probe=new URL('manifest.webmanifest',base)
+      probe.searchParams.set('check',String(Date.now()))
+      const response=await fetch(probe,{method:'HEAD',cache:'no-store',signal:controller.signal})
+      const stamp=response.headers.get('Last-Modified') || response.headers.get('ETag')
+      if(!response.ok || !stamp){missedCheck=true;return 'unknown'}
+      // A page started offline may be stale even if a different tab updated.
+      const changed=revision ? stamp!==revision : missedCheck
+      revision=stamp
+      missedCheck=false
+      if(changed){
+        pending=true
+        registration?.update().catch(()=>{})
+        navigator.serviceWorker?.getRegistration().then(local=>{
+          if(local && local.scope!==base.href)return local.update()
+        }).catch(()=>{})
+      }
+      scheduleRefresh()
+      return pending?'new':'current'
+    }catch{
+      missedCheck=true
+      return navigator.onLine?'unknown':'offline'
+    }finally{clearTimeout(timeout)}
+  }
+  // Some browsers stay "online" through a connection loss. Retry missed
+  // checks with backoff, even when no online event is delivered.
+  let retry, delay=8000
+  function check(){
+    if(!checking){
+      clearTimeout(retry)
+      checking=probeRelease().then(result=>{
+        if(result==='unknown'){
+          retry=setTimeout(()=>{if(!document.hidden)check()},delay)
+          delay=Math.min(delay*2,120000)
+        }else delay=8000
+        return result
+      }).finally(()=>{checking=null})
+    }
     return checking
   }
   check()
-  addEventListener('online',()=>check(true))
-  addEventListener('pageshow',e=>{if(e.persisted)check(true)})
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(true)})
+  addEventListener('online',check)
+  addEventListener('pageshow',event=>{if(event.persisted)check()})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
   setInterval(()=>{if(!document.hidden)check()},5*60*1000)
   if(!directory)return
 
@@ -155,15 +172,14 @@
     qrSave.textContent=txt('Download QR code','کیو آر کوڈ ڈاؤن لوڈ کریں')
     qrHere.textContent=txt('Install on this device','اسی فون پر انسٹال کریں')
     qrHere.hidden=installed()
-    translateNotice()
     find('close').setAttribute('aria-label',txt('Close','بند کریں'))
     find('title').textContent=txt('Jameatul Batool','جامعۃ البتول')
     find('confirm').textContent=txt('Install app','ایپ انسٹال کریں')
     find('confirm').hidden=installed() || !invitation || find('guide').hidden
     find('check').textContent=txt('Check for updates','اپ ڈیٹ چیک کریں')
     dialog.querySelector('.jb-note').textContent=txt(
-      'New versions load when you open the app online. If an update appears during a lesson, finish first. Saved pages work offline. Live prayer times and new downloads need internet.',
-      'آن لائن ایپ کھولنے پر نیا ورژن ملتا ہے۔ سبق کے دوران اپ ڈیٹ آئے تو پہلے سبق مکمل کر لیں۔ محفوظ صفحات آف لائن بھی کھلتے ہیں۔ نماز کے تازہ اوقات اور نئی فائلوں کے لیے انٹرنیٹ ضروری ہے۔')
+      'Updates apply automatically when you open the app online or return to the home screen. Lessons and recordings are never interrupted. Saved pages work offline. Live prayer times and new downloads need internet.',
+      'انٹرنیٹ سے جڑے ہونے پر ایپ کھولتے ہی یا مرکزی صفحے پر واپس آتے ہی اپ ڈیٹ خود بخود ہو جاتی ہے۔ سبق یا ریکارڈنگ میں خلل نہیں پڑتا۔ محفوظ صفحات آف لائن بھی کھلتے ہیں۔ نماز کے تازہ اوقات اور نئی فائلوں کے لیے انٹرنیٹ ضروری ہے۔')
     const apple=txt('iPhone or iPad · Safari','آئی فون یا آئی پیڈ · سفاری')
     const android=txt('Android · Chrome','اینڈرائیڈ · کروم')
     const safari=txt('<ol><li>Open this website in Safari and tap <b>Share</b>.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Turn on <b>Open as Web App</b> if shown, then tap <b>Add</b>.</li></ol>',
@@ -211,9 +227,9 @@
   find('check').onclick=async()=>{
     find('check').disabled=true
     status.textContent=txt('Checking…','چیک ہو رہا ہے…')
-    const result=await check(true)
+    const result=await check()
     find('check').disabled=false
-    if(result==='new'){dialog.close();notice.hidden=false;reload.focus();return}
+    if(result==='new'){dialog.close();scheduleRefresh();return}
     status.textContent=result==='current'?txt('You’re up to date.','آپ کے پاس تازہ ترین ورژن ہے۔'):
       result==='offline'?txt('Connect to the internet to check.','چیک کرنے کے لیے انٹرنیٹ سے جڑیں۔'):
       txt('Unable to check. Check your internet connection and try again.','چیک نہیں ہو سکا۔ دوبارہ کوشش کریں۔')

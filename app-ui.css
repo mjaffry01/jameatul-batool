@@ -1,15 +1,15 @@
-#jb-actions,#jb-settings,#jb-update{font:15px/1.5 system-ui,sans-serif;color:#103d33;color-scheme:light;box-sizing:border-box}
+#jb-actions,#jb-settings{font:15px/1.5 system-ui,sans-serif;color:#103d33;color-scheme:light;box-sizing:border-box}
 #jb-actions{display:flex;justify-content:center;align-items:center;margin:8px auto 0;gap:6px;flex-wrap:wrap}
-.directory[hidden]+#jb-actions,#jb-actions [hidden],#jb-settings [hidden],#jb-update[hidden]{display:none!important}
-#jb-actions :is(button,#jb-share),#jb-settings button,#jb-update button{display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;border:1px solid #b8cbbf;min-height:44px;border-radius:24px;font:600 14px/1.4 system-ui,sans-serif;padding:6px 15px;background:#fffef9;color:#144b3c}
-#jb-actions #jb-install,#jb-settings #jb-confirm,#jb-update #jb-reload{background:#144b3c;color:white;border-color:#144b3c}
+.directory[hidden]+#jb-actions,#jb-actions [hidden],#jb-settings [hidden]{display:none!important}
+#jb-actions :is(button,#jb-share),#jb-settings button{display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;border:1px solid #b8cbbf;min-height:44px;border-radius:24px;font:600 14px/1.4 system-ui,sans-serif;padding:6px 15px;background:#fffef9;color:#144b3c}
+#jb-actions #jb-install,#jb-settings #jb-confirm{background:#144b3c;color:white;border-color:#144b3c}
 #jb-actions #jb-manage{background:none;border-color:transparent;font-size:13px;font-weight:500;padding-inline:9px}
 #jb-settings{width:min(92vw,410px);max-height:88dvh;overflow:auto;padding:20px;border:1px solid #d6d5c7;border-radius:20px;background:#fffef9;text-align:start;box-shadow:0 12px 54px #02211845}
 #jb-settings::backdrop{background:#061d17aa}
 #jb-settings .jb-heading{display:flex;align-items:center;gap:12px}
 #jb-settings img{border:1px solid #d6d5c7;border-radius:12px}
 #jb-settings h2{font:normal 24px/1.3 Georgia,serif;margin:0;flex:1}
-#jb-settings #jb-close,#jb-update #jb-later{width:44px;flex:none;padding:0;font-size:22px;font-weight:400}
+#jb-settings #jb-close{width:44px;flex:none;padding:0;font-size:22px;font-weight:400}
 #jb-settings h3{font:600 16px/1.4 system-ui;margin:16px 0 4px}
 #jb-settings ol{padding-inline-start:21px;margin:7px 0}
 #jb-settings li{padding-inline-start:3px;margin:5px 0}
@@ -20,10 +20,7 @@
 #jb-settings #jb-status:empty{display:none}
 #jb-settings details{margin-block:12px;border-block:1px solid #d6d5c7;padding:10px 0}
 #jb-settings summary{cursor:pointer;font-weight:600}
-#jb-update{display:flex;align-items:center;justify-content:space-between;gap:8px;position:fixed;inset:auto auto max(env(safe-area-inset-bottom),12px) 50%;transform:translateX(-50%);width:min(96vw,445px);background:#fffdf6;border:1px solid #b8cbbf;padding:8px 9px 8px 16px;border-radius:16px;box-shadow:0 5px 30px #001b1540;z-index:9999}
-#jb-update span{font-size:14px;line-height:1.4}
-#jb-update #jb-reload{padding-inline:10px;flex-shrink:0}
-#jb-actions:lang(ur) :is(button,#jb-share),#jb-settings:lang(ur) :is(button,h2,h3,p,li),#jb-update:lang(ur) :is(button,span){font-family:"Urdu Typesetting",Tahoma,serif;line-height:1.8;font-size:17px}
+#jb-actions:lang(ur) :is(button,#jb-share),#jb-settings:lang(ur) :is(button,h2,h3,p,li){font-family:"Urdu Typesetting",Tahoma,serif;line-height:1.8;font-size:17px}
 @media(display-mode:standalone){#jb-actions #jb-install{display:none}body{padding-bottom:env(safe-area-inset-bottom)}}
 @media(max-width:360px){#jb-settings{padding:14px}#jb-actions{gap:1px}#jb-actions button{padding-inline:10px}}
 
