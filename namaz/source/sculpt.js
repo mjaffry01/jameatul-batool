@@ -36,38 +36,44 @@ function skinOf(f, lo, hi, s, colour, uv) {
   if(C)G.setAttribute('color',new T.BufferAttribute(C,3)); if(U)G.setAttribute('uv',new T.BufferAttribute(U,2)); G.setIndex(I); return G
 }
 
-const SKIN=new T.Color('#d3a583'),WARM=new T.Color('#c4866a'),HAIR=new T.Color('#241813'),LIP=new T.Color('#b06f5c')
-function face(x,y,z,w){ const a=Math.abs(z)
+const SKIN=new T.Color('#dcb08d'),WARM=new T.Color('#d08672'),HAIR=new T.Color('#241813'),LIP=new T.Color('#bd6b62')
+const smile=(y,a)=>y-.0052*Math.min(1.2,(a/.019)**2)                                  // the corners of the mouth lift
+const lips=(x,y,z)=>{const a=Math.abs(z),m=smile(y,a);return Math.min(ell(x,m,z,[.0838,-.0592,0],[.0112,.0050,.0195]),ell(x,m,z,[.0835,-.0680,0],[.0110,.0060,.0165]))}
+// young faces: a round forehead, soft brow, full cheeks, small nose and chin
+function face(x,y,z,w){ const a=Math.abs(z), m=smile(y,a)
   let d=ell(x,y,z,[-.010,.034,0],[.104,.092,.079])
-  d=smin(d,ell(x,y,z,[.024,-.030,0],w?[.066,.082,.057]:[.069,.086,.061]),.03)
-  d=smin(d,ell(x,y,z,[.042,-.078,0],w?[.040,.031,.034]:[.045,.035,.042]),.03)
-  d=smin(d,ell(x,y,z,[.070,-.099,0],[.019,.016,.019]),.022)
-  d=smin(d,ell(x,y,a,[.056,-.024,.036],[.027,.022,.024]),.025)                     // cheekbones
-  d=smin(d,cone(x,y,a,[.088,.021,0],[.076,.022,.040],w?.0085:.0115,.009),.016)       // brow
-  d=smax(d,-ell(x,y,a,[.104,-.002,.031],[.020,.013,.018]),.016)                      // eye sockets
-  d=smin(d,ell(x,y,a,[.076,-.003,.0305],[.0125,.0105,.0155]),.004)                   // lowered lids
-  d=smin(d,cone(x,y,z,[.088,.010,0],[.108,-.027,0],.0070,w?.0088:.0100),.012)        // nose
-  d=smin(d,ell(x,y,a,[.096,-.033,.0105],[.0095,.0068,.0062]),.006)
-  d=smin(d,ell(x,y,z,[.086,-.058,0],[.0105,.0052,.019]),.007); d=smin(d,ell(x,y,z,[.084,-.068,0],[.0105,.0062,.016]),.007)
-  d=smax(d,-cone(x,y,a,[.0985,-.063,0],[.0885,-.0632,.018],.0014,.0010),.003)        // line of the mouth
-  let e=ell(x+.12*(y+.005),y,a,[-.006,-.006,.081],[.0185,.030,.0085]); e=smax(e,-ell(x,y,a,[.001,-.004,.090],[.0095,.0175,.0068]),.005)
+  d=smin(d,ell(x,y,z,[.030,.020,0],[.068,.060,.066]),.03)
+  d=smin(d,ell(x,y,z,[.024,-.030,0],w?[.065,.076,.058]:[.067,.080,.0605]),.03)
+  d=smin(d,ell(x,y,z,[.042,-.075,0],w?[.038,.028,.031]:[.043,.032,.038]),.032)
+  d=smin(d,ell(x,y,z,[.070,-.094,0],w?[.015,.012,.014]:[.017,.014,.017]),.024)
+  d=smin(d,ell(x,y,a,[.060,-.034,.034],[.026,.0225,.0235]),.026)                     // full cheeks, lifted by the smile
+  d=smin(d,cone(x,y,a,[.087,.023,.004],[.076,.024,.040],w?.0060:.0085,.007),.022)     // soft brow
+  d=smax(d,-ell(x,y,a,[.104,-.001,.031],[.0185,.0130,.0185]),.020)                   // eye sockets
+  d=smin(d,ell(x,y,a,[.0765,-.002,.0305],[.0128,.0115,.0165]),.004)                  // lowered lids
+  d=smin(d,cone(x,y,z,[.086,.008,0],[.1035,-.0265,0],.0062,w?.0076:.0088),.013)       // nose
+  d=smin(d,ell(x,y,a,[.0925,-.0315,.0092],[.0085,.0058,.0056]),.007)
+  d=smin(d,ell(x,m,z,[.0838,-.0592,0],[.0112,.0050,.0195]),.006); d=smin(d,ell(x,m,z,[.0835,-.0680,0],[.0110,.0060,.0165]),.006)
+  d=smax(d,-cone(x,m,a,[.0970,-.0636,0],[.0845,-.0636,.0205],.0011,.0008),.0030)      // line of the mouth
+  let e=ell(x+.12*(y+.005),y,a,[-.006,-.006,.081],[.0185,.029,.0080]); e=smax(e,-ell(x,y,a,[.001,-.004,.090],[.0095,.0175,.0068]),.005)
   d=smin(d,e,.008)
-  return smin(d,cone(x,y,z,[-.014,-.070,0],[-.028,-.150,0],w?.043:.049,w?.034:.036),.022)
+  return smin(d,cone(x,y,z,[-.014,-.070,0],[-.028,-.150,0],w?.042:.048,w?.034:.036),.022)
 }
-function beard(x,y,z){ const a=Math.abs(z)
-  let b=ell(x,y,z,[.046,-.088,0],[.060,.050,.056]); b=smin(b,cone(x,y,a,[.012,-.030,.063],[.040,-.078,.048],.0095,.020),.02)
-  b=smax(b,-ell(x,y,z,[.098,-.046,0],[.028,.031,.031]),.010)                         // clear the mouth
-  b=smin(b,cone(x,y,a,[.0955,-.0455,.004],[.080,-.066,.029],.0052,.0055),.006)        // moustache
+function beard(x,y,z){ const a=Math.abs(z)                                           // short and trimmed
+  let b=ell(x,y,z,[.045,-.078,0],[.0530,.0425,.0505]); b=smin(b,cone(x,y,a,[.012,-.030,.0605],[.040,-.074,.045],.0075,.016),.02)
+  b=smax(b,-ell(x,y,z,[.098,-.044,0],[.030,.034,.034]),.010)                         // clear the mouth
+  b=smin(b,cone(x,y,a,[.0925,-.0470,.002],[.0800,-.0545,.031],.0046,.0050),.006)        // moustache
   return smax(b,y+.036-.35*Math.max(0,.030-x),.012)
 }
 export function headGeo(w){
   const f=w?(x,y,z)=>face(x,y,z,true):(x,y,z)=>smin(face(x,y,z,false),beard(x,y,z),.004)
   const c=new T.Color()
   return skinOf(f,[-.135,-.19,-.105],[.135,.14,.105],.0034,(x,y,z)=>{const a=Math.abs(z)
-    c.copy(SKIN).lerp(WARM,.35*Math.exp(-(((x-.075)/.03)**2+((y+.026)/.02)**2+((a-.036)/.018)**2))+.25*step(.070,.082,a))
-    c.lerp(LIP,(w?.75:.5)*step(.004,-.001,Math.min(ell(x,y,z,[.086,-.058,0],[.0105,.0052,.019]),ell(x,y,z,[.084,-.068,0],[.0105,.0062,.016]))))
-    c.lerp(HAIR,.9*step(.0035,0,cone(x,y,a,[.091,.0225,.013],[.077,.0255,.042],.0034,.0020)))       // eyebrows
-    c.lerp(HAIR,.8*step(.0016,0,cone(x,y,a,[.0885,-.0085,.020],[.0800,-.0090,.042],.0012,.0008)))   // lashes of lowered eyes
+    c.copy(SKIN).lerp(WARM,.62*Math.exp(-(((x-.075)/.03)**2+((y+.032)/.019)**2+((a-.037)/.017)**2))+.25*step(.070,.082,a))
+    c.lerp(LIP,(w?.85:.6)*step(.0034,-.0008,lips(x,y,z)))
+    const front=step(.045,.06,x), line=(y0,z0,y1,z1,r0,r1)=>cone(0,y,a,[0,y0,z0],[0,y1,z1],r0,r1)     // drawn on the skin, seen from the front
+    c.lerp(HAIR,(w?.8:.92)*front*step(.0012,-.0008,Math.min(line(.0205,.012,.0262,.028,.0024,.0024),line(.0262,.028,.0225,.043,.0024,.0008))))   // eyebrows
+    c.lerp(HAIR,.85*front*step(.0009,-.0004,Math.min(line(-.0088,.018,-.0100,.030,.0012,.0017),line(-.0100,.030,-.0078,.0435,.0017,.0012))))        // lashes of lowered eyes
+    if(!w)c.lerp(HAIR,.92*front*step(.0016,-.0010,Math.min(line(-.0480,.002,-.0500,.018,.0030,.0034),line(-.0500,.018,-.0640,.031,.0034,.0040))))   // moustache
     if(!w){ c.lerp(HAIR,step(.0030,-.0004,beard(x,y,z)-face(x,y,z,false)*.35))
       const ear=ell(x+.12*(y+.005),y,a,[-.006,-.006,.081],[.0215,.033,.0115]); c.lerp(HAIR,step(.034,.022,x+.5*Math.max(0,-y-.01))*step(-.082,-.064,y)*step(-.001,.002,ear)) }
     return c})
