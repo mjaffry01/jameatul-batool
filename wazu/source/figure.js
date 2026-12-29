@@ -28,7 +28,7 @@ function wettable(mat,zone){ const u=mat.userData.u={wet:{value:0},guide:{value:
      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.16,wetK);')}
   mat.customProgramCacheKey=()=>'wazu-'+zone; return mat }
 
-const hairGeo=k=>skinOf((x,y,z)=>{ const a=Math.abs(z)
+export const hairGeo=k=>skinOf((x,y,z)=>{ const a=Math.abs(z)
     let d=ell(x,y,z,[-.014,.036,0],[.1105-k,.1000-k,.0865-k]); d=smin(d,ell(x,y,z,[-.045,-.010,0],[.066,.074,.070]),.03)
     d-=.0011*Math.sin(z*230+18*x)*Math.sin(x*60+2)+.0007*Math.sin(x*310+z*90)
     const line=.0765-.35*Math.max(0,a-.030)-9*Math.max(0,a-.052)**1.6*1.0                     // the hairline over the forehead
@@ -38,7 +38,7 @@ const hairGeo=k=>skinOf((x,y,z)=>{ const a=Math.abs(z)
 
 // curl the fingers toward the palm, and hollow the palm to hold water
 const step=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}
-function curl(mesh,rest,k){ k=Math.round(k*60)/60; if(mesh.userData.k===k)return; mesh.userData.k=k
+export function curl(mesh,rest,k){ k=Math.round(k*60)/60; if(mesh.userData.k===k)return; mesh.userData.k=k
   const p=mesh.geometry.attributes.position,n=mesh.geometry.attributes.normal,R=rest.p,Q=rest.n
   for(let i=0;i<p.count;i++){ let x=R[i*3],y=R[i*3+1],z=R[i*3+2],nx=Q[i*3],ny=Q[i*3+1],nz=Q[i*3+2]
     for(const [at,ang] of [[.108,k*.75],[.072,k*.80]]){ const t=-ang*step(at-.016,at+.016,x); if(t){const c=Math.cos(t),s=Math.sin(t),dx=x-at,dy=y;x=at+dx*c-dy*s;y=dx*s+dy*c;const m=nx*c-ny*s;ny=nx*s+ny*c;nx=m} }
