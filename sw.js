@@ -10,7 +10,7 @@ const files = [
   'studies/compass.webp','studies/study.webp','studies/lecture.webp','studies/seed.webp',
   '', 'DenyatClass_of_Hydrabad.html','Twelve_Imams.html','Marifat_e_Khuda.html',
   'studies/najaf.webp','studies/baqi.webp','studies/karbala.webp','studies/kadhimayn.webp','studies/mashhad.webp','studies/samarra.webp','studies/jamkaran.webp',
-  'studies/reader.css','studies/reader.js','studies/dawn.webp','studies/shrine.webp',
+  'studies/reader.css','studies/reader.js','studies/ziyarat.js','studies/dawn.webp','studies/shrine.webp',
   'studies/cormorant.woff2','namaz/fonts/amiri-arabic.woff2','namaz/fonts/nastaliq-urdu.woff2',
   'manifest.webmanifest','icons/install-qr.png','icons/app-192.png','icons/app-512.png','icons/app-180.png','icons/maskable-512.png',
   'app-bridge.js','app-ui.css','offline.html','directory.css?v=2','directory.js?v=2',

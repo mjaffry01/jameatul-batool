@@ -62,6 +62,83 @@
     }
     close(photo)
     close(prayer)
+    const reader=one('.individual')
+    if(reader && typeof imamZiyarat!=='undefined'){
+      close(reader)
+      const player=reader.querySelector('audio')
+      const body=reader.querySelector('.ziy-body')
+      const source=reader.querySelector('.ziy-foot a')
+      const choices=all('.ziy-choices button')
+      let selected, translation
+      function status(){
+        reader.querySelector('.audio-off').hidden=navigator.onLine&&!player.error
+      }
+      player.addEventListener('error',status)
+      addEventListener('offline',status)
+      addEventListener('online',()=>{
+        if(player.error)player.load()
+        status()
+      })
+      reader.addEventListener('close',()=>player.pause())
+
+      function translate(value){
+        const top=body.getBoundingClientRect().top
+        const anchor=Array.from(body.children).find(el=>el.getBoundingClientRect().bottom>top+2)
+        const offset=anchor?.getBoundingClientRect().top
+        translation=value
+        choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===value)))
+        for(const passage of body.children){
+          const meaning=passage.lastElementChild
+          meaning.hidden=value==='ar'
+          if(meaning.hidden)continue
+          meaning.lang=value
+          meaning.dir=value==='ur'?'rtl':'ltr'
+          meaning.textContent=selected.rows[passage.dataset.row][value==='ur'?2:1]
+        }
+        if(anchor)body.scrollTop+=anchor.getBoundingClientRect().top-offset
+      }
+      choices.forEach(b=>b.onclick=()=>translate(b.dataset.language))
+
+      function readZiyarat(item){
+        const same=selected===item
+        selected=item
+        const name=text(item.name[0]+' (AS)',item.name[1]+' علیہ السلام')
+        one('#ziy-name').textContent=name
+        one('#ziy-form').textContent=text(...item.form)
+        player.setAttribute('aria-label',text('Recitation','آواز')+' · '+name)
+        if(!same){
+          player.src=item.audio
+          source.href=item.href
+          source.textContent=item.label+' ↗'
+          body.replaceChildren(...item.rows.map(([arabic],index)=>{
+            const passage=document.createElement('div')
+            passage.dataset.row=index
+            const line=document.createElement('p')
+            line.lang='ar'
+            line.dir='rtl'
+            line.textContent=arabic
+            passage.append(line,document.createElement('p'))
+            return passage
+          }))
+          body.scrollTop=0
+        }else if(player.error && navigator.onLine)player.load()
+        status()
+        reader.showModal()
+        translate(translation||lang())
+      }
+      entries.forEach(({section},index)=>{
+        const item=imamZiyarat[index]
+        if(!item)return
+        const b=document.createElement('button')
+        b.className='ziy-open'
+        b.type='button'
+        b.setAttribute('aria-haspopup','dialog')
+        b.innerHTML=icon('book')+'<span class="en-copy">Read &amp; listen · Ziyarat</span><span class="ur-copy">زیارت پڑھیں اور سنیں</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v10l7-5z"/></svg>'
+        b.onclick=()=>readZiyarat(item)
+        section.querySelector('.name-script').after(b)
+      })
+      addEventListener('hashchange',()=>{if(reader.open)reader.close()})
+    }
     const zoom=one('.site-zoom')
     zoom.onclick=()=>{
       const figure=one('.shrines figure:not([hidden])')
