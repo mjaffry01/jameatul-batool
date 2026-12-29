@@ -166,6 +166,10 @@ export const EXPLAIN = {
   en:'Tashahhud, the bearing of witness, is wajib after the second rakat, and in the last rakat. Sit still with your hands on your thighs, fingers together, and look at your lap.',
   ur:'تشہد دوسری رکعت کے بعد اور آخری رکعت میں واجب ہے۔ سکون سے بیٹھیں، ہاتھ رانوں پر، انگلیاں ملی ہوئی، اور نگاہ اپنی گود پر ہو۔',
   hi:'तशह्हुद दूसरी रकत के बाद, और आख़िरी रकत में वाजिब है। सुकून से बैठें, हाथ रानों पर, उँगलियाँ मिली हुई, और निगाह अपनी गोद पर हो।'},
+ hamd34:{s:'wajib',t:['Surah al-Fatiha in place of the tasbihat','تسبیحات کی جگہ سورۂ حمد'],a:'سُورَةُ الْفَاتِحَة',
+  en:'In the third and fourth rakats, you may recite Surah al-Fatiha in place of the tasbihat. Recite it once, quietly, with no second surah after it.',
+  ur:'تیسری اور چوتھی رکعت میں تسبیحات کی جگہ سورۂ حمد پڑھ سکتے ہیں۔ اسے ایک مرتبہ آہستہ پڑھیں۔ اس کے بعد دوسرا سورہ نہیں ہے۔',
+  hi:'तीसरी और चौथी रकत में तस्बीहात की जगह सूरा ए हम्द पढ़ सकते हैं। इसे एक मर्तबा आहिस्ता पढ़ें। इसके बाद दूसरा सूरा नहीं है।'},
  tasbihat:{s:'wajib',t:['Tasbihat al-Arba‘ah','تسبیحاتِ اربعہ'],a:'التَّسْبِيحَاتُ الْأَرْبَعَة',
   en:'In the third and fourth rakats, recite these four praises, or Surah al-Fatiha alone, quietly. Saying them three times is better.',
   ur:'تیسری اور چوتھی رکعت میں یہ تسبیحات، یا صرف سورۂ حمد، آہستہ پڑھیں۔ تین مرتبہ پڑھنا بہتر ہے۔',
@@ -273,21 +277,21 @@ export const EXPLAIN = {
   ur:'فجر کی دو رکعتیں ہیں۔ دونوں میں سورۂ حمد اور دوسرا سورہ پڑھیں۔ مرد بلند آواز سے پڑھیں۔ قنوت دوسری رکعت میں رکوع سے پہلے ہے۔ دوسری رکعت کے دونوں سجدوں کے بعد بیٹھ کر تشہد اور سلام پڑھیں۔',
   hi:'फ़ज्र की दो रकतें हैं। दोनों में सूरा ए हम्द और दूसरा सूरा पढ़ें। मर्द बुलंद आवाज़ से पढ़ें। क़ुनूत दूसरी रकत में रुकू से पहले है। दूसरी रकत के दोनों सजदों के बाद बैठकर तशह्हुद और सलाम पढ़ें।'},
  'about-zuhr':{s:'wajib',t:['How Zuhr is prayed','نمازِ ظہر کا طریقہ'],a:'صَلَاةُ الظُّهْر',
-  en:'Zuhr has four rakats, and its recitation is quiet. In the first two, recite Surah al-Fatiha and a second surah. In the third and fourth, recite the tasbihat. Qunut is in the second rakat. Sit for tashahhud after the second rakat, and again after the fourth, followed by salam.',
-  ur:'ظہر کی چار رکعتیں ہیں، اور اس کی قرأت آہستہ ہے۔ پہلی دو میں سورۂ حمد اور دوسرا سورہ پڑھیں۔ تیسری اور چوتھی میں تسبیحات پڑھیں۔ قنوت دوسری رکعت میں ہے۔ تشہد دوسری رکعت کے بعد، اور پھر چوتھی رکعت کے بعد سلام کے ساتھ ہے۔',
-  hi:'ज़ुहर की चार रकतें हैं, और उसकी क़िरात आहिस्ता है। पहली दो में सूरा ए हम्द और दूसरा सूरा पढ़ें। तीसरी और चौथी में तस्बीहात पढ़ें। क़ुनूत दूसरी रकत में है। तशह्हुद दूसरी रकत के बाद, और फिर चौथी रकत के बाद सलाम के साथ है।'},
+  en:'Zuhr has four rakats, and its recitation is quiet. In the first two, recite Surah al-Fatiha and a second surah. In the third and fourth, recite the tasbihat or Surah al-Fatiha. Qunut is in the second rakat. Sit for tashahhud after the second rakat, and again after the fourth, followed by salam.',
+  ur:'ظہر کی چار رکعتیں ہیں، اور اس کی قرأت آہستہ ہے۔ پہلی دو میں سورۂ حمد اور دوسرا سورہ پڑھیں۔ تیسری اور چوتھی میں تسبیحات یا سورۂ حمد پڑھیں۔ قنوت دوسری رکعت میں ہے۔ تشہد دوسری رکعت کے بعد، اور پھر چوتھی رکعت کے بعد سلام کے ساتھ ہے۔',
+  hi:'ज़ुहर की चार रकतें हैं, और उसकी क़िरात आहिस्ता है। पहली दो में सूरा ए हम्द और दूसरा सूरा पढ़ें। तीसरी और चौथी में तस्बीहात या सूरा ए हम्द पढ़ें। क़ुनूत दूसरी रकत में है। तशह्हुद दूसरी रकत के बाद, और फिर चौथी रकत के बाद सलाम के साथ है।'},
  'about-asr':{s:'wajib',t:['How Asr is prayed','نمازِ عصر کا طریقہ'],a:'صَلَاةُ الْعَصْر',
-  en:'Asr has four rakats, and it is prayed just like Zuhr. The recitation is quiet. The tasbihat are in the third and fourth rakats. Tashahhud comes after the second, and after the fourth, followed by salam.',
-  ur:'عصر کی چار رکعتیں ہیں، اور یہ بالکل ظہر کی طرح پڑھی جاتی ہے۔ قرأت آہستہ ہے۔ تیسری اور چوتھی رکعت میں تسبیحات ہیں۔ تشہد دوسری رکعت کے بعد، اور چوتھی کے بعد سلام کے ساتھ ہے۔',
-  hi:'अस्र की चार रकतें हैं, और ये बिल्कुल ज़ुहर की तरह पढ़ी जाती है। क़िरात आहिस्ता है। तीसरी और चौथी रकत में तस्बीहात हैं। तशह्हुद दूसरी रकत के बाद, और चौथी के बाद सलाम के साथ है।'},
+  en:'Asr has four rakats, and it is prayed just like Zuhr. The recitation is quiet. In the third and fourth rakats, recite the tasbihat or Surah al-Fatiha. Tashahhud comes after the second, and after the fourth, followed by salam.',
+  ur:'عصر کی چار رکعتیں ہیں، اور یہ بالکل ظہر کی طرح پڑھی جاتی ہے۔ قرأت آہستہ ہے۔ تیسری اور چوتھی رکعت میں تسبیحات یا سورۂ حمد ہے۔ تشہد دوسری رکعت کے بعد، اور چوتھی کے بعد سلام کے ساتھ ہے۔',
+  hi:'अस्र की चार रकतें हैं, और ये बिल्कुल ज़ुहर की तरह पढ़ी जाती है। क़िरात आहिस्ता है। तीसरी और चौथी रकत में तस्बीहात या सूरा ए हम्द है। तशह्हुद दूसरी रकत के बाद, और चौथी के बाद सलाम के साथ है।'},
  'about-maghrib':{s:'wajib',t:['How Maghrib is prayed','نمازِ مغرب کا طریقہ'],a:'صَلَاةُ الْمَغْرِب',
-  en:'Maghrib has three rakats. In the first two, recite Surah al-Fatiha and a second surah. Men recite them aloud. In the third, recite the tasbihat quietly. Sit for tashahhud after the second rakat, and again after the third, followed by salam.',
-  ur:'مغرب کی تین رکعتیں ہیں۔ پہلی دو میں سورۂ حمد اور دوسرا سورہ پڑھیں، مرد بلند آواز سے پڑھیں۔ تیسری میں تسبیحات آہستہ پڑھیں۔ تشہد دوسری رکعت کے بعد، اور پھر تیسری کے بعد سلام کے ساتھ ہے۔',
-  hi:'मग़रिब की तीन रकतें हैं। पहली दो में सूरा ए हम्द और दूसरा सूरा पढ़ें, मर्द बुलंद आवाज़ से पढ़ें। तीसरी में तस्बीहात आहिस्ता पढ़ें। तशह्हुद दूसरी रकत के बाद, और फिर तीसरी के बाद सलाम के साथ है।'},
+  en:'Maghrib has three rakats. In the first two, recite Surah al-Fatiha and a second surah. Men recite them aloud. In the third, quietly recite the tasbihat or Surah al-Fatiha. Sit for tashahhud after the second rakat, and again after the third, followed by salam.',
+  ur:'مغرب کی تین رکعتیں ہیں۔ پہلی دو میں سورۂ حمد اور دوسرا سورہ پڑھیں، مرد بلند آواز سے پڑھیں۔ تیسری میں تسبیحات یا سورۂ حمد آہستہ پڑھیں۔ تشہد دوسری رکعت کے بعد، اور پھر تیسری کے بعد سلام کے ساتھ ہے۔',
+  hi:'मग़रिब की तीन रकतें हैं। पहली दो में सूरा ए हम्द और दूसरा सूरा पढ़ें, मर्द बुलंद आवाज़ से पढ़ें। तीसरी में तस्बीहात या सूरा ए हम्द आहिस्ता पढ़ें। तशह्हुद दूसरी रकत के बाद, और फिर तीसरी के बाद सलाम के साथ है।'},
  'about-isha':{s:'wajib',t:['How Isha is prayed','نمازِ عشاء کا طریقہ'],a:'صَلَاةُ الْعِشَاء',
-  en:'Isha has four rakats. In the first two, recite Surah al-Fatiha and a second surah. Men recite them aloud. In the third and fourth, recite the tasbihat quietly. Sit for tashahhud after the second rakat, and again after the fourth, followed by salam.',
-  ur:'عشاء کی چار رکعتیں ہیں۔ پہلی دو میں سورۂ حمد اور دوسرا سورہ پڑھیں، مرد بلند آواز سے پڑھیں۔ تیسری اور چوتھی میں تسبیحات آہستہ پڑھیں۔ تشہد دوسری رکعت کے بعد، اور پھر چوتھی کے بعد سلام کے ساتھ ہے۔',
-  hi:'इशा की चार रकतें हैं। पहली दो में सूरा ए हम्द और दूसरा सूरा पढ़ें, मर्द बुलंद आवाज़ से पढ़ें। तीसरी और चौथी में तस्बीहात आहिस्ता पढ़ें। तशह्हुद दूसरी रकत के बाद, और फिर चौथी के बाद सलाम के साथ है।'},
+  en:'Isha has four rakats. In the first two, recite Surah al-Fatiha and a second surah. Men recite them aloud. In the third and fourth, quietly recite the tasbihat or Surah al-Fatiha. Sit for tashahhud after the second rakat, and again after the fourth, followed by salam.',
+  ur:'عشاء کی چار رکعتیں ہیں۔ پہلی دو میں سورۂ حمد اور دوسرا سورہ پڑھیں، مرد بلند آواز سے پڑھیں۔ تیسری اور چوتھی میں تسبیحات یا سورۂ حمد آہستہ پڑھیں۔ تشہد دوسری رکعت کے بعد، اور پھر چوتھی کے بعد سلام کے ساتھ ہے۔',
+  hi:'इशा की चार रकतें हैं। पहली दो में सूरा ए हम्द और दूसरा सूरा पढ़ें, मर्द बुलंद आवाज़ से पढ़ें। तीसरी और चौथी में तस्बीहात या सूरा ए हम्द आहिस्ता पढ़ें। तशह्हुद दूसरी रकत के बाद, और फिर चौथी के बाद सलाम के साथ है।'},
  ready:{s:'rukn',t:['Make your niyyah','نیت کیجیے'],a:'النِّيَّة',
   en:'Now stand, face the qibla, and make your intention for this namaz, for closeness to Allah. A soft tone will tell you when to move. Let us begin.',
   ur:'اب کھڑے ہو جائیں، قبلہ رخ ہوں، اور اس نماز کی نیت کریں، قربۃً الی اللہ۔ ایک ہلکی آواز بتائے گی کہ کب اگلی حالت میں جانا ہے۔ آئیے شروع کرتے ہیں۔',
@@ -347,7 +351,7 @@ const pair=(k,a,b)=>({part:'all',n:2,name:LAYL.map((x,i)=>`${x} ${k}/4`),niyyah:
 const SHAB=[pair(1,'ikhlas','kafirun'),pair(2,'ikhlas','ikhlas'),pair(3,'ikhlas','ikhlas'),pair(4,'ikhlas','ikhlas'),
  {part:'sw',n:2,name:['Shaf‘','شفع'],niyyah:'niyyahShaf',plan:[[['surahShaf','nas']],[['surahShaf','falaq']]],qunut:['qunutShaf',['layl','salawat']]},
  {part:'w',n:1,name:['Witr','وتر'],niyyah:'niyyahWitr',plan:[[['surahWitr','ikhlas',3],['surahWitr','falaq'],['surahWitr','nas']]],witr:true}]
-export function buildSteps(prayer, first='qadr', second='ikhlas', {part='all',short=false}={}) {
+export function buildSteps(prayer, first='qadr', second='ikhlas', {part='all',short=false,rest='tasbihat'}={}) {
   const P=PRAYERS[prayer], out=[]
   const units=prayer==='shab' ? SHAB.slice(part==='w'?5:part==='sw'?4:0) : [{n:P.n,plan:P.plan?.map(x=>[x])}]
   let base=0
@@ -367,7 +371,8 @@ export function buildSteps(prayer, first='qadr', second='ikhlas', {part='all',sh
             add('q70',r,'qunut',[c('istighfar',70)],{view:'front'}); add('q7',r,'qunut',[c('maqam',7)],{view:'side'})
             add('q300',r,'qunut',[c('afw',300),'rabbi'],{view:'front'}) }
           else add(...(U.qunut?[U.qunut[0],r,'qunut',U.qunut[1]]:['qunut',r,'qunut',['qunutA','salawat']]),{view:'front'}) }
-      } else add('tasbihat',r,'stand',[{id:'tasbihat',times:3}],{view:'front'})
+      } else if (rest==='hamd') add('hamd34',r,'stand',HAMD,{view:'front',open:'fatiha'})
+      else add('tasbihat',r,'stand',[{id:'tasbihat',times:3}],{view:'front'})
       add('tk',r,'takbir',['takbir'],{for:['before ruku','رکوع سے پہلے']})
       add('qiyam',r,'stand')
       add('ruku',r,'ruku',['ruku'])
