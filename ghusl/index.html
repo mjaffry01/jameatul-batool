@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Learn Ghusl | Jameatul Batool</title>
-<meta name="description" content="Every type of ghusl by the Shia (Jafari) method, animated step by step with a male and a female figure.">
+<meta name="description" content="Every type of ghusl by the Shia (Jafari) method, animated step by step with a male and a female figure, with the wazu steps, in English and Urdu.">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/app-180.png"><link rel="icon" type="image/png" href="../icons/app-192.png">
 <meta name="apple-mobile-web-app-title" content="Jameatul Batool"><meta name="theme-color" content="#103d33">
 <link rel="stylesheet" href="../app-ui.css"><script src="../app-bridge.js" defer></script>
-<link rel="canonical" href="https://mjaffry01.github.io/jameatul-batool/ghusl/"><meta property="og:type" content="website"><meta property="og:site_name" content="Jameatul Batool"><meta property="og:title" content="Learn Ghusl"><meta property="og:description" content="Every type of ghusl by the Shia (Jafari) method, animated step by step with a male and a female figure."><meta property="og:url" content="https://mjaffry01.github.io/jameatul-batool/ghusl/"><meta property="og:image" content="https://mjaffry01.github.io/jameatul-batool/ghusl/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<script src="../share.js?v=2" defer data-en="Learn Ghusl" data-ur="غسل سیکھیے" data-about-en="Every type of ghusl by the Shia (Jafari) method, animated step by step with a male and a female figure." data-about-ur="شیعہ (جعفری) طریقے سے غسل کی تمام اقسام، قدم بہ قدم۔"></script>
+<link rel="canonical" href="https://mjaffry01.github.io/jameatul-batool/ghusl/"><meta property="og:type" content="website"><meta property="og:site_name" content="Jameatul Batool"><meta property="og:title" content="Learn Ghusl"><meta property="og:description" content="Every type of ghusl by the Shia (Jafari) method, animated step by step with a male and a female figure, with the wazu steps, in English and Urdu."><meta property="og:url" content="https://mjaffry01.github.io/jameatul-batool/ghusl/"><meta property="og:image" content="https://mjaffry01.github.io/jameatul-batool/ghusl/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script src="../share.js?v=2" defer data-en="Learn Ghusl" data-ur="غسل سیکھیے" data-about-en="Every type of ghusl by the Shia (Jafari) method, animated step by step with a male and a female figure, with the wazu steps, in English and Urdu." data-about-ur="شیعہ (جعفری) طریقے سے غسل کی تمام اقسام، قدم بہ قدم۔"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Sans:wght@400;600&display=swap">
 <style>
+@font-face{font-family:"Amiri Local";src:url(../namaz/fonts/amiri-arabic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nastaliq Local";src:url(../namaz/fonts/nastaliq-urdu.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--bg:#f8f6ef;--ink:#103d33;--soft:#53675e;--tile:#103d33;--wash:#eaf1e9;--red:#8a5a14;--line:#d6d5c7}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
@@ -19,11 +21,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .w{max-width:1240px;margin:auto;padding-inline:20px}
 a{color:var(--red)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html[lang=en] body [lang=ur],html[lang=ur] body [lang=en]{display:none!important}
+html[lang=ur] body,html[lang=ur] :is(button,h1,h2,h3,strong){font-family:"Nastaliq Local",serif;line-height:2.1;letter-spacing:0}
 </style></head><body>
 <style>
 header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px;margin-bottom:12px;border-bottom:1px solid #f0d79b55}
 header .back{margin-inline-end:auto}header a{color:#fffbed;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-header .hb,#shareBtn{border:1px solid #f0d79b88;background:#0e382f;color:#fffbed;border-radius:24px;padding:4px 18px}
+header .hb,#shareBtn,#lang{border:1px solid #f0d79b88;background:#0e382f;color:#fffbed;border-radius:24px;padding:4px 18px}
 #shareDlg{border:0;border-radius:16px;padding:0;color:#103d33;background:#fffef9}#shareDlg .gh{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 0}#shareDlg h2{font-size:24px}#shareX{background:none;font-size:26px;width:44px}
 .top{background:var(--tile);color:#fff;padding-block:4px 24px;border-bottom:3px solid #c8a360}
 .top h1{font-size:clamp(32px,5vw,48px)}.top p{margin:4px 0 16px;max-width:65ch}
@@ -34,26 +38,27 @@ header .hb,#shareBtn{border:1px solid #f0d79b88;background:#0e382f;color:#fffbed
 .stage{background:#bfe6e3;border-radius:12px;overflow:hidden;color:#0b2b30;align-self:start}
 .stage svg{display:block;width:100%;height:auto}
 .bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#fff}
-.bar span{display:flex;background:#d9f0ee;border-radius:8px}
+.bar>span{display:flex;background:#d9f0ee;border-radius:8px}
 .bar button{background:none;padding:0 14px}.bar button[aria-pressed=true]{background:#165040;color:#fff}
 .bar button:disabled{opacity:.4;cursor:not-allowed}
 .bar #play{background:#8a5a14;color:#fff;min-width:88px;border-radius:8px}
 .cap{padding:14px 18px 18px;background:#fff;min-height:128px}.cap h3{font-size:25px}.cap p{margin:6px 0 0;max-width:68ch}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr);gap:12px}.pick div{display:flex;overflow-x:auto;margin-bottom:8px;padding:3px}.pick button{flex:none;background:#ffffff1f}.cap{min-height:170px}}
+html[lang=ur] .top h1{font-size:clamp(28px,4vw,40px)}html[lang=ur] .pick button{padding-block:0}html[lang=ur] .cap h3{font-size:22px}html[lang=ur] .cap{min-height:190px}[dir=rtl] .back span:first-child{transform:scaleX(-1);display:inline-block}.cap a{display:inline-block;margin-top:8px}.cap a[hidden]{display:none}
 </style>
 <section class="top"><div class="w">
-<header><a class="back" href="../"><span aria-hidden="true">‹</span>&nbsp;Home</a><a class="hb" href="../wazu/">Learn Wazu</a><a class="hb" href="../namaz/">Learn Namaz</a></header>
-<h1>Learn Ghusl</h1>
-<p>The Ja'fari method. Pick a ghusl and watch how it is done.</p>
+<header><a class="back" href="../"><span aria-hidden="true">‹</span>&nbsp;<span lang="en">Home</span><span lang="ur">ہوم</span></a><a class="hb" href="../wazu/"><span lang="en">Learn Wazu</span><span lang="ur">وضو سیکھیے</span></a><a class="hb" href="../namaz/"><span lang="en">Learn Namaz</span><span lang="ur">نماز سیکھیے</span></a><button id="lang"></button></header>
+<h1><span lang="en">Learn Ghusl</span><span lang="ur">غسل سیکھیے</span></h1>
+<p><span lang="en">The Ja'fari method. Pick a ghusl, or wazu, and watch how it is done.</span><span lang="ur">جعفری طریقہ۔ کوئی غسل یا وضو چنیں اور اس کا طریقہ دیکھیں۔</span></p>
 <div class="grid">
-<nav class="pick" aria-label="Types of ghusl"><h2>Obligatory</h2><div id="ob"></div><h2>Recommended</h2><div id="re"></div></nav>
+<nav class="pick" aria-label="Lessons"><h2><span lang="en">Obligatory</span><span lang="ur">واجب غسل</span></h2><div id="ob"></div><h2><span lang="en">Recommended</span><span lang="ur">مستحب غسل</span></h2><div id="re"></div><h2><span lang="en">Wazu</span><span lang="ur">وضو</span></h2><div id="wz"></div></nav>
 <div class="stage">
 <svg id="svg" viewBox="0 0 640 520" role="img" aria-label="Animated figures performing the current step"></svg>
 <div class="bar">
-<button id="play">Pause</button>
-<span><button id="prev" aria-label="Previous step">Back</button><button id="next" aria-label="Next step">Next</button></span>
-<span id="who"><button data-v="m">Male</button><button data-v="f">Female</button><button data-v="b">Both</button></span>
-<span id="mode"><button data-v="s">Pouring</button><button data-v="i">Immersion</button></span>
+<button id="play"></button>
+<span><button id="prev"><span lang="en">Back</span><span lang="ur">پیچھے</span></button><button id="next"><span lang="en">Next</span><span lang="ur">آگے</span></button></span>
+<span id="who"><button data-v="m"><span lang="en">Male</span><span lang="ur">مرد</span></button><button data-v="f"><span lang="en">Female</span><span lang="ur">عورت</span></button><button data-v="b"><span lang="en">Both</span><span lang="ur">دونوں</span></button></span>
+<span id="mode"><button data-v="s"><span lang="en">Pouring</span><span lang="ur">ترتیبی</span></button><button data-v="i"><span lang="en">Immersion</span><span lang="ur">ارتماسی</span></button></span>
 </div>
 <div class="cap"><h3 id="ct"></h3><p id="cc"></p></div>
 </div></div></div></section>
@@ -64,11 +69,12 @@ header .hb,#shareBtn{border:1px solid #f0d79b88;background:#0e382f;color:#fffbed
 .two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:18px}
 dl{margin:0}dt{font-weight:600}dd{margin:0 0 14px;color:var(--soft)}
 #steps{list-style:none;margin:0;padding:0}#steps button{display:flex;width:100%;gap:14px;align-items:center;background:none;text-align:start;padding:6px 12px}
-#steps b{font:700 20px "Reem Kufi",sans-serif;width:24px;color:var(--red)}#steps [aria-current=step]{background:var(--wash);font-weight:600}
+#steps b{font:700 20px "Reem Kufi",sans-serif;flex:0 0 28px;color:var(--red)}#steps [aria-current=step]{background:var(--wash);font-weight:600}
 @media(max-width:720px){.two{grid-template-columns:1fr;gap:16px}}
+#steps .sep{font-weight:600;padding:14px 12px 4px;color:var(--red)}
 </style>
 <section class="info w">
-<div class="hd"><h2 id="nm"></h2><div class="ar" id="ar" lang="ar" dir="rtl"></div></div>
+<div class="hd"><h2 id="nm"></h2><div class="ar" id="ar" dir="rtl"></div></div>
 <div class="two"><dl id="facts"></dl><ol id="steps"></ol></div>
 </section>
 
@@ -76,127 +82,28 @@ dl{margin:0}dt{font-weight:600}dd{margin:0 0 14px;color:var(--soft)}
 .rules{background:var(--wash);padding-block:30px}.rules h2{font-size:30px;margin-bottom:14px}
 .rules ul{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 32px}
 .rules strong{display:block;font:500 20px/1.3 "Reem Kufi",sans-serif}.rules p{max-width:75ch;margin:0 0 10px}
+.rules ul+h2{margin-top:34px}html[lang=ur] .rules strong{font:600 19px/2.1 "Nastaliq Local",serif}
 </style>
 <section class="rules"><div class="w">
-<h2>True for every ghusl you do yourself</h2>
+<h2><span lang="en">True for every ghusl you do yourself</span><span lang="ur">ہر غسل کے مشترک احکام</span></h2>
 <ul>
-<li><strong>Men and women wash the same way</strong>What differs is which ghusls apply to them.</li>
-<li><strong>One bath can cover several</strong>Intend them together, such as janabah and Friday.</li>
-<li><strong>Water must reach the skin</strong>Clear anything that blocks it first. The inside of the ears and nose need not be washed.</li>
-<li><strong>Pauses are fine</strong>You may wash the head and neck, wait, then wash the body. Any direction works.</li>
-<li><strong>In the shower</strong>By obligatory precaution, step out of the flow before each part, then back in with the intention.</li>
-<li><strong>If you break wudu midway</strong>Finish the ghusl, then also do wudu, by obligatory precaution.</li>
+<li><strong><span lang="en">Men and women wash the same way</span><span lang="ur">مرد اور عورت کا طریقہ ایک ہے</span></strong><span lang="en">What differs is which ghusls apply to them.</span><span lang="ur">فرق صرف یہ ہے کہ کس پر کون سا غسل ہے۔</span></li>
+<li><strong><span lang="en">One bath can cover several</span><span lang="ur">ایک غسل کئی غسلوں کے لیے کافی ہے</span></strong><span lang="en">Intend them together, such as janabah and Friday.</span><span lang="ur">سب کی نیت ایک ساتھ کریں، جیسے جنابت اور جمعہ۔</span></li>
+<li><strong><span lang="en">Water must reach the skin</span><span lang="ur">پانی جلد تک پہنچے</span></strong><span lang="en">Clear anything that blocks it first. The inside of the ears and nose need not be washed.</span><span lang="ur">جو چیز پانی کو روکے اسے پہلے ہٹا دیں۔ کان اور ناک کا اندرونی حصہ دھونا ضروری نہیں۔</span></li>
+<li><strong><span lang="en">Pauses are fine</span><span lang="ur">درمیان میں وقفہ جائز ہے</span></strong><span lang="en">You may wash the head and neck, wait, then wash the body. Any direction works.</span><span lang="ur">سر اور گردن دھو کر کچھ دیر بعد بدن دھو سکتے ہیں۔ اوپر سے نیچے دھونا ضروری نہیں۔</span></li>
+<li><strong><span lang="en">In the shower</span><span lang="ur">شاور میں غسل</span></strong><span lang="en">By obligatory precaution, step out of the flow before each part, then back in with the intention.</span><span lang="ur">احتیاطِ واجب یہ ہے کہ ہر حصہ دھونے سے پہلے پانی کے نیچے سے ہٹیں، پھر غسل کی نیت سے دوبارہ پانی کے نیچے آئیں۔</span></li>
 </ul>
-<p>The figures are clothed and faceless out of modesty. In practice, water has to reach the whole body.</p>
-<p>Rulings follow Sayyid Ali al-Sistani's <a href="https://www.sistani.org/english/book/48/2166/">Islamic Laws</a>. If you follow another marja', check his rulings, especially on right before left and on whether you still need wudu.</p>
+<h2><span lang="en">Wazu and ghusl</span><span lang="ur">وضو اور غسل</span></h2>
+<ul>
+<li><strong><span lang="en">After most ghusls: not needed</span><span lang="ur">اکثر غسلوں کے بعد ضروری نہیں</span></strong><span lang="en">Any obligatory ghusl except the one for medium istihadah is enough for namaz. So are the established recommended ones, such as Friday and Eid.</span><span lang="ur">استحاضۂ متوسطہ کے سوا ہر واجب غسل نماز کے لیے کافی ہے۔ ثابت شدہ مستحب غسل، جیسے جمعہ اور عید کا غسل، بھی کافی ہیں۔</span></li>
+<li><strong><span lang="en">Medium istihadah: do wazu too</span><span lang="ur">استحاضۂ متوسطہ: وضو بھی کریں</span></strong><span lang="en">By obligatory precaution, do the ghusl first and the wazu after it.</span><span lang="ur">احتیاطِ واجب یہ ہے کہ پہلے غسل کریں، پھر وضو۔</span></li>
+<li><strong><span lang="en">Ghusls done as raja': do wazu too</span><span lang="ur">رجاء کی نیت والے غسل: وضو بھی کریں</span></strong><span lang="en">Ziyarah is one of these. The ghusl does not replace wazu.</span><span lang="ur">زیارت کا غسل ان میں سے ہے۔ یہ غسل وضو کی جگہ نہیں لیتا۔</span></li>
+<li><strong><span lang="en">If your wazu breaks during ghusl</span><span lang="ur">غسل کے دوران وضو ٹوٹ جائے</span></strong><span lang="en">Passing wind is an example. Finish the ghusl, then also do wazu, by obligatory precaution.</span><span lang="ur">جیسے ریح خارج ہو جائے۔ غسل مکمل کریں، پھر احتیاطِ واجب کی بنا پر وضو بھی کریں۔</span></li>
+<li><strong><span lang="en">If your wazu breaks after ghusl</span><span lang="ur">غسل کے بعد وضو ٹوٹ جائے</span></strong><span lang="en">The ghusl still stands. Do wazu for the next namaz.</span><span lang="ur">غسل باقی ہے۔ اگلی نماز کے لیے وضو کریں۔</span></li>
+</ul>
+<p><span lang="en">For the duas of wazu and all its rulings, with voices and 3D, open <a href="../wazu/">Learn Wazu</a>.</span><span lang="ur">وضو کی دعاؤں اور تمام احکام کے لیے، آواز اور تھری ڈی کے ساتھ، <a href="../wazu/">وضو سیکھیے</a> کھولیں۔</span></p>
+<p><span lang="en">The figures are clothed and faceless out of modesty. In ghusl, water has to reach the whole body.</span><span lang="ur">حیا کے پیشِ نظر تصویریں لباس میں اور بغیر چہرے کے ہیں۔ غسل میں پانی پورے بدن تک پہنچنا ضروری ہے۔</span></p>
+<p><span lang="en">Rulings follow Sayyid Ali al-Sistani's <a href='https://www.sistani.org/english/book/48/2166/'>Islamic Laws</a>. If you follow another marja', check his rulings, especially on right before left and on whether you still need wazu.</span><span lang="ur">احکام آیت اللہ سیستانی کی <a href='https://www.sistani.org/english/book/48/2166/'>توضیح المسائل</a> کے مطابق ہیں۔ اگر آپ کسی اور مرجع کے مقلد ہیں تو ان کے احکام دیکھیں، خاص طور پر دائیں کو بائیں سے پہلے دھونے اور غسل کے بعد وضو کے بارے میں۔</span></p>
 </div></section>
-<script>
-{
-const $=i=>document.getElementById(i);
-const none='Not needed after this ghusl.';
-const T=[
-{id:'janabah',n:'Janabah',ar:'غسل الجنابة',o:1,when:'After sexual intercourse or the discharge of semen.',who:'Men and women',wudu:none},
-{id:'hayd',n:'Hayd (menstruation)',ar:'غسل الحيض',o:1,f:1,when:'Once menstrual bleeding has stopped, before prayer and other acts that need it.',who:'Women',wudu:none},
-{id:'nifas',n:'Nifas (after childbirth)',ar:'غسل النفاس',o:1,f:1,when:'Once the bleeding that follows childbirth has ended.',who:'Women',wudu:none},
-{id:'istihadah',n:'Istihadah (irregular bleeding)',ar:'غسل الاستحاضة',o:1,f:1,when:'By obligatory precaution. Slight flow: no ghusl. Medium: one a day, before the dawn prayer. Excessive: three a day, for dawn, for zuhr with asr, and for maghrib with isha.',who:'Women',wudu:'Medium flow: yes, do wudu after the ghusl. Excessive flow: the ghusl is enough.'},
-{id:'mass',n:'Touching the deceased',ar:'غسل مسّ الميّت',o:1,when:'After touching a body that has turned cold and has not yet been given all three of its washes.',who:'Men and women',wudu:none},
-{id:'mayyit',n:'Washing the deceased',ar:'غسل الميّت',o:1,d:1,when:'Before shrouding and burial. It is a shared duty: once someone does it, others are relieved.',who:'Given by someone of the same sex. Spouses may wash each other. Other close relatives do so, by precaution, only if nobody of the same sex can.',wudu:'Does not apply.',x:'Keep the private parts covered. For someone who died in ihram, camphor is normally left out. Ask a scholar in that case.'},
-{id:'nadhr',n:'By vow (nadhr)',ar:'غسل النذر',o:1,when:'When you have made a valid vow to perform a ghusl.',who:'Men and women',wudu:'Depends on which ghusl you vowed.'},
-{id:'friday',n:'Friday',ar:'غسل الجمعة',when:'From the dawn prayer to sunset on Friday, best near noon. If missed, make it up before sunset on Saturday.',who:'Men and women',wudu:none},
-{id:'eid',n:'Eid al-Fitr and al-Adha',ar:'غسل العيدين',when:'From dawn to sunset on the day, best before the Eid prayer.',who:'Men and women',wudu:none},
-{id:'ramadan',n:'Nights of Ramadan',ar:'غسل ليالي رمضان',when:'The nights of the 1st, 17th, 19th, 21st, 23rd and 24th.',who:'Men and women',wudu:none},
-{id:'ihram',n:'Ihram',ar:'غسل الإحرام',when:'Before entering ihram for hajj or umrah. Once in ihram, immersion is not allowed.',who:'Men and women',wudu:none},
-{id:'haram',n:'Mecca and Medina',ar:'غسل دخول الحرم',when:'For entering the sacred precinct, the city of Mecca or Medina, and for visiting the Kaaba.',who:'Men and women',wudu:none,noImm:1},
-{id:'arafah',n:'8th and 9th Dhu al-Hijjah',ar:'غسل التروية وعرفة',when:'On each of the two days. On the 9th it is best around noon.',who:'Men and women',wudu:none},
-{id:'ziyarah',n:'Ziyarah',ar:'غسل الزيارة',when:"For visiting the Infallibles, near or far. Done in the hope that it is desired (raja').",who:'Men and women',wudu:'Yes, do wudu as well. A ghusl done as raja\' does not replace it.'}
-];
-const W={pure:'#2a9fd0',sidr:'#5f9440',camphor:'#eef4ff'};
-let ty=T[0],who='b',mode='s',st=[],i=0,p=0,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,flow=0;
-
-function steps(){
- if(ty.d){
-  const a=[{k:'prep',t:'Cover and clean',c:'Lay the body down with the private parts covered. Remove any impurity from each part before washing it.',s:5},
-   {k:'intent',t:'The washer makes the intention',c:'To wash this person in obedience to Allah.',s:5}];
-  for(const [w,n,x] of [['sidr','First wash: sidr water','Water with a little ground lote tree (sidr) leaf mixed in.'],['camphor','Second wash: camphor water','Water with a little camphor mixed in.'],['pure','Third wash: pure water','Plain water, with nothing added.']])
-   a.push({k:'head',w,t:n+', head and neck',c:x+' Begin with the head and neck.',s:4},{k:'right',w,t:n+', right side',c:'Then the whole right side, from neck to foot.',s:4},{k:'left',w,t:n+', left side',c:'Then the whole left side.',s:4});
-  a.push({k:'done',w:'pure',t:'The washing is complete',c:'Camphor is then applied to the places of prostration, and the body is shrouded.',s:5});return a}
- const a=[{k:'prep',t:'Clear anything that blocks water',c:'Remove nail polish, glue, thick cream and the like, so water can reach the skin.',s:5},
-  {k:'intent',t:'Make the intention',c:'In your heart, for closeness to Allah. Saying it aloud is not needed.',s:5}];
- if(mode=='i')a.push({k:'dip',t:'Go fully under the water',c:'With the intention, let the water cover the whole body at once, hair and soles included.',s:7});
- else a.push({k:'head',w:'pure',t:'Wash the head and neck',c:'All of it: scalp, face, outer ears and neck.',s:6},{k:'right',w:'pure',t:'Wash the right side',c:'From the neck down to the sole of the foot, front and back. Right before left is better, not required.',s:6},{k:'left',w:'pure',t:'Wash the left side',c:'The same on the left. Overlap the middle a little so nothing is missed.',s:6});
- a.push({k:'done',w:'pure',t:'Ghusl is complete',c:ty.wudu==none?'You can pray with this ghusl, without wudu.':ty.wudu,s:5});return a}
-
-// one figure, facing the viewer: its right side is on the viewer's left
-function shapes(g){
- const S='#b97f58';
- return g=='m'?`<g stroke-linecap="round"><path data-s d="M-20 250L-22 340M20 250L22 340" stroke="${S}" stroke-width="27"/><path data-s d="M-44 104L-60 212M44 104L60 212" stroke="${S}" stroke-width="22"/></g>
- <ellipse cx="-26" cy="351" rx="19" ry="9" fill="${S}"/><ellipse cx="26" cy="351" rx="19" ry="9" fill="${S}"/>
- <path d="M-11 52H11V88H-11Z" fill="${S}"/><path d="M-13 79Q-50 82 -58 106L-64 148L-42 150L-48 280Q0 292 48 280L42 150L64 148L58 106Q50 82 13 79Q0 92 -13 79Z" fill="#f7f4ea"/>
- <ellipse cx="0" cy="36" rx="25" ry="30" fill="${S}"/><path d="M-26 36C-32 -4 32 -4 26 36Q20 16 0 17Q-20 16 -26 36Z" fill="#2c211d"/><path d="M-25 40Q-22 72 0 72Q22 72 25 40Q18 54 0 53Q-18 54 -25 40Z" fill="#2c211d"/>`
- :`<ellipse cx="-20" cy="352" rx="17" ry="8" fill="${S}"/><ellipse cx="20" cy="352" rx="17" ry="8" fill="${S}"/>
- <circle cx="-62" cy="220" r="10" fill="${S}"/><circle cx="62" cy="220" r="10" fill="${S}"/>
- <path data-s d="M-42 106L-60 204M42 106L60 204" stroke="#8d2440" stroke-width="27" stroke-linecap="round"/>
- <path d="M-14 76Q-48 82 -54 106L-46 190L-64 344Q0 358 64 344L46 190L54 106Q48 82 14 76Z" fill="#a52c4a"/>
- <path d="M0 3C34 3 35 34 33 54C36 74 40 84 0 88C-40 84 -36 74 -33 54C-35 34 -34 3 0 3Z" fill="#f1dfe0"/><ellipse cx="0" cy="40" rx="20" ry="24" fill="${S}"/>`}
-
-function build(){
- const L=ty.f?['f']:who=='b'?['m','f']:[who],two=L.length>1,im=mode=='i'&&!ty.d;
- const pos=(k)=>ty.d?`translate(75 ${two?150+k*215:260}) rotate(-90)`:`translate(${two?190+k*260:320} 150) scale(.92)`;
- $('svg').innerHTML=`<style>.wet *{fill:var(--c)}.wet [data-s]{fill:none;stroke:var(--c)}text{font:600 22px "Noto Sans",sans-serif;fill:#0b2b30}</style>
- <defs><pattern id="pt" width="64" height="64" patternUnits="userSpaceOnUse"><rect width="64" height="64" fill="#bfe6e3"/><path d="M32 8L39 25L56 32L39 39L32 56L25 39L8 32L25 25Z" fill="#a7dad7"/><path d="M0 0H64V64H0Z" fill="none" stroke="#d6f1ef" stroke-width="2"/></pattern>
- ${L.map((g,k)=>`<clipPath id="c${k}"><rect class="h" x="-90" y="0" width="180"/><rect class="r" x="-90" y="80" width="91"/><rect class="l" x="0" y="80" width="90"/></clipPath>`).join('')}</defs>
- <rect width="640" height="520" fill="url(#pt)"/>
- ${ty.d?L.map((g,k)=>`<rect x="45" y="${two?60+k*215:165}" width="430" height="${two?180:190}" rx="10" fill="#f4f1e8"/>`).join(''):im?'':`<path d="M0 455H640V520H0Z" fill="#5fb0b2"/>`}
- ${L.map((g,k)=>`<g transform="${pos(k)}"><g class="mv">${ty.d||im?'':'<ellipse class="pud" cy="356" ry="12" fill="#2a9fd0" opacity=".6"/>'}
- ${shapes(g)}<g class="wet" opacity=".55" clip-path="url(#c${k})">${shapes(g)}</g>
- ${ty.d?'<path d="M-68 175H68V275H-68Z" fill="#fff" stroke="#c9d8d6" stroke-width="2"/>':''}
- <g class="spot" fill="#4a3b2e"><circle cx="-60" cy="206" r="6"/><circle cx="60" cy="206" r="6"/><circle cx="-24" cy="${g=='m'?320:352}" r="6"/></g>
- <g class="rip" fill="none" stroke-width="4"><circle/><circle/></g></g>
- <g class="jug"><path class="str" fill="none" stroke="#2a9fd0" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 9"/><path d="M8 -88L62 -104Q80 -70 62 -50L30 -42Q14 -56 14 -70L-8 -74Z" fill="#a8672f"/><path d="M66 -96Q96 -92 70 -56" fill="none" stroke="#a8672f" stroke-width="7"/></g></g>`).join('')}
- ${im?`<path id="pool" fill="#2a9fd0" opacity=".62"/><path id="surf" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>`:''}
- ${ty.d?['sidr','camphor','pure'].map((w,k)=>`<g class="bowl" data-w="${w}" transform="translate(555 ${115+k*145})"><path d="M-50 0H50Q44 46 0 46Q-44 46 -50 0Z" fill="#a8672f"/><ellipse rx="50" ry="13" fill="${W[w]}" stroke="#a8672f" stroke-width="5"/><text y="74" text-anchor="middle">${w[0].toUpperCase()+w.slice(1)}</text></g>`).join(''):''}
- <g id="lab"><rect x="${ty.d?70:150}" y="8" width="340" height="42" rx="21" fill="#fff"/><text id="lt" x="${ty.d?240:320}" y="37" text-anchor="middle"></text></g>`}
-
-const ease=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
-function draw(){
- const s=st[i],q=ease(Math.min(1,p)),K=['head','right','left'],im=mode=='i'&&!ty.d,v=$('svg');
- // how much of each part is wet in the current wash
- const cur=K.indexOf(s.k),amt=K.map((_,n)=>s.k=='done'?1:cur<0?0:n<cur?1:n==cur?q:0);
- const col=W[s.w||'pure'];
- let dy=0;if(im)dy=s.k=='dip'?200*Math.sin(Math.PI*Math.min(1,p)*.5):s.k=='done'?200*(1-q):0;
- v.querySelectorAll('.wet').forEach(e=>e.style.setProperty('--c',s.w=='camphor'?'#b9cdf5':col));
- v.querySelectorAll('.h').forEach(e=>e.setAttribute('height',80*amt[0]));
- v.querySelectorAll('.r').forEach(e=>e.setAttribute('height',285*amt[1]));
- v.querySelectorAll('.l').forEach(e=>e.setAttribute('height',285*amt[2]));
- v.querySelectorAll('.mv').forEach(e=>e.setAttribute('transform',`translate(0 ${dy})`));
- v.querySelectorAll('.pud').forEach(e=>e.setAttribute('rx',30+75*(amt[0]+amt[1]+amt[2])/3*(amt[0]>0)));
- v.querySelectorAll('.spot').forEach(e=>e.setAttribute('opacity',s.k=='prep'&&!ty.d?1-q:0));
- const pour=cur>=0&&!ty.d,x=[0,-52,52][cur]||0;
- v.querySelectorAll('.jug').forEach(e=>{e.setAttribute('opacity',pour?1:0);if(pour){e.setAttribute('transform',`translate(${x} ${cur?20:12})`);const c=e.querySelector('.str');c.setAttribute('d',`M-6 -70Q-2 -60 0 ${cur?72:0}`);c.setAttribute('stroke-dashoffset',-flow*90)}});
- v.querySelectorAll('.rip').forEach(e=>{const on=ty.d&&cur>=0;e.setAttribute('opacity',on?1:0);if(on)[...e.children].forEach((c,n)=>{const f=(flow*.9+n*.5)%1;c.setAttribute('cx',[0,-34,34][cur]);c.setAttribute('cy',cur?85+265*q:75*q);c.setAttribute('r',5+24*f);c.setAttribute('opacity',1-f);c.setAttribute('stroke',s.w=='camphor'?'#7f9fe0':col)})});
- v.querySelectorAll('.bowl').forEach(e=>e.setAttribute('opacity',cur<0||e.dataset.w==s.w?1:.35));
- if(im){let d='M0 300';for(let a=0;a<=640;a+=20)d+=`L${a} ${300+5*Math.sin(a/38+flow*2.4)}`;$('surf').setAttribute('d',d);$('pool').setAttribute('d',d+'V520H0Z')}
- const lab={intent:'“For closeness to Allah”',head:'Head and neck',right:"Figure's right side",left:"Figure's left side",dip:'Whole body under water'}[s.k];
- $('lab').setAttribute('opacity',lab?1:0);$('lt').textContent=lab||''}
-function say(){const s=st[i];$('ct').textContent=s.t;$('cc').textContent=s.c;
- document.querySelectorAll('#steps button').forEach((b,n)=>n==i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))}
-function go(n){i=(n+st.length)%st.length;p=play?0:1;say();draw()}
-function press(){for(const [id,x] of [['who',ty.f?'f':who],['mode',ty.d?'s':mode]])$(id).querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v==x);b.disabled=id=='who'?!!ty.f&&b.dataset.v!='f':b.dataset.v=='i'&&!!(ty.d||ty.noImm)});
- document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==ty.id));$('play').textContent=play?'Pause':'Play';$('play').dataset.on=play}
-function load(){
- if(ty.noImm)mode='s';st=steps();
- $('nm').textContent=ty.n;$('ar').textContent=ty.ar;
- $('facts').innerHTML=[['When',ty.when],['Who',ty.who],['Do you still need wudu?',ty.wudu],['Status',ty.o?'Obligatory when its cause applies':'Recommended'],...(ty.x?[['Take care',ty.x]]:[]),...(ty.d||ty.noImm?[['Immersion',ty.d?'Avoided, by obligatory precaution, when the body can be washed part by part.':'Not shown here, because a person already in ihram must not immerse.']]:[])].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
- $('steps').innerHTML=st.map((s,n)=>`<li><button data-n="${n}"><b>${n+1}</b>${s.t}</button></li>`).join('');
- build();press();go(0)}
-for(const [id,o] of [['ob',1],['re',0]])$(id).innerHTML=T.filter(t=>!!t.o==!!o).map(t=>`<button data-id="${t.id}">${t.n}</button>`).join('');
-document.querySelector('.pick').onclick=e=>{const b=e.target.closest('button');if(b){ty=T.find(t=>t.id==b.dataset.id);load()}};
-$('who').onclick=e=>{const b=e.target.closest('button');if(b){who=b.dataset.v;build();press();draw()}};
-$('mode').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.v;load()}};
-$('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.n)};
-$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
-$('play').onclick=()=>{play=!play;if(play&&p>=1)p=0;press()};
-function tick(t){const d=Math.min(.1,(t-last)/1000);last=t;if(play){flow+=d;p+=d/st[i].s;if(p>=1.12)go(i+1);else draw()}requestAnimationFrame(tick)}
-load();requestAnimationFrame(tick);
-}
-</script></body></html>
+<script src="ghusl.js?v=1"></script>
+</body></html>
