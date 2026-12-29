@@ -11,8 +11,10 @@ const UI={back:['Jameatul Batool','جامعۃ البتول'],title:['Ziyarat Alb
  rec:['Recitation and text','تلاوت اور متن']}
 const LANDS=[['sa','Saudi Arabia','سعودی عرب'],['iq','Iraq','عراق'],['ir','Iran','ایران'],['sy','Syria','شام'],['ot','Palestine and Egypt','فلسطین اور مصر'],['in','India and Pakistan','ہندوستان اور پاکستان']]
 const t=k=>UI[k][lang], el=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-const photo=(p,w)=>p.g?(p.g.s||'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(p.g.f)+'?width='+w):''
-function picture(img,p,w){ img.className=''; img.onerror=()=>img.className='off'; if(p.g){img.alt=p.n[lang];img.src=photo(p,w)}else{img.className='off';img.removeAttribute('src');img.alt=''} }
+// photographs from Wikimedia Commons, by their direct address, with a second server to fall back on
+const photo=(p,w,host='thumb')=>{const f=encodeURIComponent(p.g.f);return p.g.s||`https://${host}.wikimedia.org/wikipedia/commons/thumb/${p.g.d}/${f}/${w}px-${f}`}
+function picture(img,p,w){ img.className=''; img.onerror=()=>{ if(p.g&&!p.g.s&&!img.dataset.again){img.dataset.again=1;setTimeout(()=>img.src=photo(p,w,'upload'),600)} else img.className='off' }; delete img.dataset.again
+  if(p.g){img.alt=p.n[lang];img.src=photo(p,w)}else{img.className='off';img.removeAttribute('src');img.alt=''} }
 function home(){
   document.documentElement.lang=lang?'ur':'en'; document.documentElement.dir=lang?'rtl':'ltr'; document.title=t('title')+' | '+t('back')
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t)); $('lang').textContent=lang?'English':'اردو'; $('lang').lang=lang?'en':'ur'
