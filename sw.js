@@ -1,3 +1,4 @@
+// Cache the timed Ziyarat reader and its matching passage data together.
 importScripts('./app-network.js')
 const root = self.registration.scope
 const shell = 'jb-main-shell-v1'

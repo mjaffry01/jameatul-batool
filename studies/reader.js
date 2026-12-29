@@ -70,6 +70,68 @@
       const source=reader.querySelector('.ziy-foot a')
       const choices=all('.ziy-choices button')
       let selected, translation
+      const follow=reader.querySelector('.ziy-follow')
+      const position=reader.querySelector('.ziy-position')
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+      let active, cues=[], timer
+      function setFollowing(on){
+        follow.setAttribute('aria-pressed',String(on))
+        follow.querySelector('.en-copy').textContent=on?'Auto-scroll':'Follow audio'
+        follow.querySelector('.ur-copy').textContent=on?'خودکار اسکرول':'آواز کے ساتھ چلیں'
+      }
+      function reveal(instant){
+        if(!active || follow.getAttribute('aria-pressed')!=='true')return
+        const box=active.getBoundingClientRect()
+        const top=body.scrollTop+box.top-body.getBoundingClientRect().top
+        const space=body.clientHeight-box.height
+        body.scrollTo({
+          top:top-Math.max(0,space*.42),
+          behavior:instant||reduced.matches?'instant':'smooth'
+        })
+      }
+      function sync(instant=false){
+        clearTimeout(timer)
+        if(!selected||!reader.open||!cues.length||!follow)return
+        // Always derive the current line from the media clock, including after
+        // seeking, buffering, speed changes or a backgrounded browser tab.
+        const time=player.currentTime
+        const next=cues.findIndex(cue=>cue.start>time)
+        const cue=next===-1?cues[cues.length-1]:cues[next-1]
+        const line=time<selected.until && !player.ended ? cue?.line : undefined
+        if(active!==line){
+          active?.removeAttribute('aria-current')
+          active=line
+          active?.setAttribute('aria-current','true')
+          position.textContent=active?digits(+active.dataset.row+1)+' / '+digits(body.children.length):''
+          if(!active && next===0 && follow.getAttribute('aria-pressed')==='true')body.scrollTop=0
+          reveal(instant)
+        }else if(instant)reveal(true)
+        const boundary=next===-1?selected.until:cues[next].start
+        if(!player.paused && !player.seeking && boundary>time && player.playbackRate>0){
+          timer=setTimeout(()=>sync(),Math.max(45,1000*(boundary-time)/player.playbackRate))
+        }
+      }
+      function browse(){
+        if(follow&&(!player.paused||active))setFollowing(false)
+      }
+      if(follow)follow.onclick=()=>{
+        const on=follow.getAttribute('aria-pressed')!=='true'
+        setFollowing(on)
+        if(on)sync(true)
+      }
+      body.addEventListener('wheel',browse,{passive:true})
+      body.addEventListener('touchmove',browse,{passive:true})
+      body.addEventListener('keydown',e=>{
+        if(['ArrowUp','ArrowDown','Home','End','PageUp','PageDown',' '].includes(e.key))browse()
+      })
+      body.addEventListener('pointerdown',e=>{
+        if(e.target===body && body.offsetWidth>body.clientWidth)browse()
+      })
+      for(const event of ['timeupdate','pause','playing','ended','ratechange','loadedmetadata']){
+        player.addEventListener(event,()=>sync())
+      }
+      for(const event of ['seeking','seeked'])player.addEventListener(event,()=>sync(true))
+      new ResizeObserver(()=>{if(reader.open)reveal(true)}).observe(body)
       function status(){
         reader.querySelector('.audio-off').hidden=navigator.onLine&&!player.error
       }
@@ -79,7 +141,7 @@
         if(player.error)player.load()
         status()
       })
-      reader.addEventListener('close',()=>player.pause())
+      reader.addEventListener('close',()=>{clearTimeout(timer);player.pause()})
 
       function translate(value){
         const top=body.getBoundingClientRect().top
@@ -96,6 +158,7 @@
           meaning.textContent=selected.rows[passage.dataset.row][value==='ur'?2:1]
         }
         if(anchor)body.scrollTop+=anchor.getBoundingClientRect().top-offset
+        sync(true)
       }
       choices.forEach(b=>b.onclick=()=>translate(b.dataset.language))
 
@@ -107,16 +170,28 @@
         one('#ziy-form').textContent=text(...item.form)
         player.setAttribute('aria-label',text('Recitation','آواز')+' · '+name)
         if(!same){
+          active=undefined
+          if(position)position.textContent=''
+          cues=[]
+          if(follow)setFollowing(true)
           player.src=item.audio
+          source.title=text('Arabic text and recitation','عربی متن اور آواز')
           source.href=item.href
           source.textContent=item.label+' ↗'
-          body.replaceChildren(...item.rows.map(([arabic],index)=>{
+          body.replaceChildren(...item.rows.map(([arabic,,,start],index)=>{
             const passage=document.createElement('div')
             passage.dataset.row=index
             const line=document.createElement('p')
             line.lang='ar'
             line.dir='rtl'
             line.textContent=arabic
+            if(Number.isFinite(start))cues.push({start,line:passage})
+            else if(start===null){
+              const note=document.createElement('small')
+              note.className='unvoiced'
+              note.textContent=text('Not recited in this recording','اس ریکارڈنگ میں یہ سطر نہیں پڑھی گئی')
+              passage.append(note)
+            }
             passage.append(line,document.createElement('p'))
             return passage
           }))
@@ -124,6 +199,7 @@
         }else if(player.error && navigator.onLine)player.load()
         status()
         reader.showModal()
+        if(!same)body.scrollTop=0
         translate(translation||lang())
       }
       entries.forEach(({section},index)=>{
