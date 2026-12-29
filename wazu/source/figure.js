@@ -1,8 +1,8 @@
 // The namaz figure, seated for wazu: sleeves rolled, head and feet bare, and skin that shows where water has reached.
 import * as T from 'three'
 import { L, spine, ik, tilt } from '../../namaz/source/poses.js'
-import { Cloth, weave, kurta } from '../../namaz/source/cloth.js'
-import { headGeo, handGeo, footGeo, skinOf, smin, smax, ell } from '../../namaz/source/sculpt.js'
+import { Cloth, weave, kurta, floral } from '../../namaz/source/cloth.js'
+import { headGeo, hoodGeo, handGeo, footGeo, skinOf, smin, smax, ell } from '../../namaz/source/sculpt.js'
 const V=(x,y,z)=>new T.Vector3(x,y,z), Z=V(0,0,1), lerp=(a,b,t)=>a.clone().lerp(b,t), {smoothstep,clamp}=T.MathUtils
 
 // Each place that is washed or wiped: r = how surely this point belongs to it, p = 0 where the hand starts, 1 where it ends
@@ -28,8 +28,8 @@ function wettable(mat,zone){ const u=mat.userData.u={wet:{value:0},guide:{value:
      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.16,wetK);')}
   mat.customProgramCacheKey=()=>'wazu-'+zone; return mat }
 
-const hairGeo=()=>skinOf((x,y,z)=>{ const a=Math.abs(z)
-    let d=ell(x,y,z,[-.014,.036,0],[.1105,.1000,.0865]); d=smin(d,ell(x,y,z,[-.045,-.010,0],[.066,.074,.070]),.03)
+const hairGeo=k=>skinOf((x,y,z)=>{ const a=Math.abs(z)
+    let d=ell(x,y,z,[-.014,.036,0],[.1105-k,.1000-k,.0865-k]); d=smin(d,ell(x,y,z,[-.045,-.010,0],[.066,.074,.070]),.03)
     d-=.0011*Math.sin(z*230+18*x)*Math.sin(x*60+2)+.0007*Math.sin(x*310+z*90)
     const line=.0765-.35*Math.max(0,a-.030)-9*Math.max(0,a-.052)**1.6*1.0                     // the hairline over the forehead
     d=smax(d,-(y-line)*Number(x>.02)-9*Number(x<=.02)*0-(x<=.02?(y+.075+.9*Math.max(0,x+.045)):0),.006)
@@ -47,18 +47,19 @@ function curl(mesh,rest,k){ k=Math.round(k*60)/60; if(mesh.userData.k===k)return
   p.needsUpdate=n.needsUpdate=true }
 
 export class Figure {
-  constructor(){ const G=this.group=new T.Group(), add=(g,m,p=G)=>{const q=new T.Mesh(g,m);q.castShadow=q.receiveShadow=true;p.add(q);return q}
+  constructor(woman=false){ this.woman=woman; const G=this.group=new T.Group(), add=(g,m,p=G)=>{const q=new T.Mesh(g,m);q.castShadow=q.receiveShadow=true;p.add(q);return q}
     const fabric=(o,rx,ry)=>new T.MeshStandardMaterial({roughness:.94,side:T.DoubleSide,bumpMap:weave(rx,ry),bumpScale:1.1,...o}), skin=()=>new T.MeshStandardMaterial({color:'#d3a583',roughness:.6})
     const cloth=(m,r,c,o)=>{const x=new Cloth(m,r,c,o);G.add(x.mesh);return x}
-    this.robe=cloth(fabric({map:kurta(),color:'#f7f4ec'},3,3),84,72); this.limb={}
-    const sleeve=fabric({color:'#f7f4ec'},1,1.4), leg=fabric({color:'#efebe0'},1.4,2.4)
+    this.robe=cloth(woman?fabric({color:'#cfe0da'},3,3):fabric({map:kurta(),color:'#f7f4ec'},3,3),84,72); this.robe.round=woman; this.limb={}
+    const sleeve=fabric({color:woman?'#cfe0da':'#f7f4ec'},1,1.4), leg=fabric({color:'#efebe0'},1.4,2.4)
     for(const s of ['L','R']){ const k=s==='R'?1:-1, hm=wettable(skin(),'hand'), am=wettable(skin(),'arm'), fm=wettable(skin(),'foot'), sm=skin(); am.side=sm.side=T.DoubleSide
-      const hand=add(handGeo(k),hm), a=hand.geometry.attributes
+      const hand=add(handGeo(k),hm), a=hand.geometry.attributes; for(let i=0;i<a.position.count;i++)if(a.position.getX(i)<0)a.position.setX(i,a.position.getX(i)*.35)
       this.limb[s]={sleeve:cloth(sleeve,34,30,{flat:false}),arm:cloth(am,46,30,{flat:false}),leg:cloth(leg,44,30,{flat:false}),shin:cloth(sm,16,28,{flat:false}),hand,foot:add(footGeo(k,false),fm),rest:{p:a.position.array.slice(),n:a.normal.array.slice()},hm,am,fm} }
     this.neck=cloth(skin(),10,28); this.neck.mesh.material.side=T.DoubleSide
     const H=this.head=new T.Group(); G.add(H)
-    this.faceM=wettable(new T.MeshStandardMaterial({vertexColors:true,roughness:.62}),'head'); add(headGeo(false),this.faceM,H)
-    this.hairM=wettable(new T.MeshStandardMaterial({color:'#2a1d17',roughness:.78}),'hair'); add(hairGeo(),this.hairM,H)
+    this.faceM=wettable(new T.MeshStandardMaterial({vertexColors:true,roughness:.62}),'head'); add(headGeo(woman),this.faceM,H)
+    this.hairM=wettable(new T.MeshStandardMaterial({color:'#2a1d17',roughness:.78}),'hair'); add(hairGeo(woman?.0025:0),this.hairM,H)
+    if(woman){ const o={roughness:.94,side:T.DoubleSide,transparent:true}; this.hoodM=[new T.MeshStandardMaterial({...o,map:floral(1.4,1.2)}),new T.MeshStandardMaterial({...o,map:floral(3,1.2)})]; const hg=hoodGeo(),P=hg.attributes.position,U=new Float32Array(P.count*2); for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);U[i*2]=(z+.8*x)*2.7;U[i*2+1]=(y-.75*x)*2.7} hg.setAttribute('uv',new T.BufferAttribute(U,2)); this.hood=add(hg,this.hoodM[0],H); this.cape=cloth(this.hoodM[1],40,72) }
   }
   // p = posture, st = {wet:{face,R,L,head,footR,footL}, guide:'face', curl:{L,R}}
   apply(p,st){ const S=spine(p), j={}, bend=(a,b,c)=>1-Math.max(-1,b.clone().sub(a).normalize().dot(c.clone().sub(b).normalize()))
@@ -67,7 +68,7 @@ export class Figure {
       // rolled sleeve: a thicker band above the elbow
       m.sleeve.shape([[inner,.062,.062],[lerp(inner,sh,.72),.066,.066],[at(.16),.063,.063],[at(.42),.058,.058],[at(.58),.058,.058],[at(.63),.064,.064],[at(.72),.065,.065],[at(.745),.056,.056],[at(.73),.045,.045]],
         (t,a)=>.0022*Math.sin(t*88+2.4*Math.cos(a)+Math.sin(3*a))*(t>.55?.55:1),Z)
-      m.arm.shape([[at(.56),.044,.044],[at(.80),.043,.042],[arm.joint,.0425,.0420],[fa(.22),.0430,.0410],[fa(.55),.0360,.0335],[fa(.84),.0270,.0240],[fa(1.0),.0245,.0212],[fa(1.05),.0215,.0190]],(t,a)=>.0016*Math.min(1,eb)*Math.exp(-(((t-.29)/.05)**2))*Math.sin(t*140),Z)
+      m.arm.shape([[at(.56),.044,.044],[at(.80),.043,.042],[arm.joint,.0425,.0420],[fa(.22),.0430,.0410],[fa(.55),.0360,.0335],[fa(.84),.0270,.0240],[fa(1.0),.0245,.0212],[arm.end.clone().add(V(.013,0,0).applyQuaternion(p.hand[s].q)),.0215,.0190]],(t,a)=>.0016*Math.min(1,eb)*Math.exp(-(((t-.29)/.05)**2))*Math.sin(t*140),Z)
       const sd=leg.end.clone().sub(leg.joint).normalize(), sn=f=>lerp(leg.joint,leg.end,f)
       m.leg.shape([[hip.clone(),.070,.070],[lerp(hip,leg.joint,.30),.086,.086],[lerp(hip,leg.joint,.72),.076,.076],[leg.joint,.066,.066],[sn(.30),.064,.062],[sn(.55),.059,.057],[sn(.62),.063,.061],[sn(.66),.061,.059]],
         (t,a)=>.0045*Math.min(1,kb)*Math.exp(-(((t-.43)/.10)**2))*Math.sin(t*105+2*Math.cos(a))+.0024*Math.sin(t*60+2*Math.sin(a)),Z)
@@ -81,6 +82,9 @@ export class Figure {
     this.faceM.userData.u.wet.value=st.wet.face; this.faceM.userData.u.guide.value=st.guide.face||0; this.hairM.userData.u.wet.value=st.wet.head; this.hairM.userData.u.guide.value=st.guide.head||0
     const hd=(d,f)=>S.skull.clone().addScaledVector(S.up,d).addScaledVector(S.face,f)
     this.neck.shape([[hd(-.060,-.013),.040,.040],[hd(-.085,-.015),.0505,.0495],[lerp(S.neck,S.skull,.40).addScaledVector(S.face,-.010),.0515,.0505],[S.neck.clone(),.054,.056],[lerp(S.neck,S.waist,.14),.060,.070]])
+    if(this.woman){ // the scarf: loosened and drawn see-through for masah, so that the hand under it can be seen
+      const v=st.veil||0, b=d=>lerp(S.neck,S.waist,d/L.spine2); this.hood.scale.set(1+.15*v,1+.17*v,1+.10*v); this.hood.position.set(.004*v,.012*v,0); this.hoodM[0].opacity=1-.70*v; this.hoodM[0].depthWrite=v<.02; this.hood.castShadow=v<.5
+      this.cape.shape([[hd(-.075,-.006),.074,.074],[hd(-.112,-.010),.099,.099],[lerp(hd(-.14,-.012),S.neck,.5),.103,.112],[b(.012),.112,.150],[b(.050),.130,.206],[b(.095),.140,.222],[b(.150),.146,.214]],(t,a)=>.007*smoothstep(t,.35,1)*(Math.sin(a*7+.8)+.6*Math.sin(a*12+2.1))) }
     // the kurta lies over the lap and hangs a little past the stool
     const low=j.L.knee.y<j.R.knee.y?j.L:j.R, knee=V((j.L.knee.x+j.R.knee.x)/2,Math.min(j.L.knee.y,j.R.knee.y),0), along=f=>lerp(p.pel,knee,f), body=d=>d<L.spine2?lerp(S.neck,S.waist,d/L.spine2):lerp(S.waist,p.pel,(d-L.spine2)/L.spine1), th=knee.clone().sub(p.pel).normalize()
     this.robe.shape([[S.neck.clone().addScaledVector(tilt(p.a2),.034),.0560,.0575],[S.neck.clone().addScaledVector(tilt(p.a2),.008),.0585,.0610],[body(.012),.070,.090],[body(.038),.084,.142],[body(.080),.103,.178],[body(.16),.117,.180],[body(.30),.114,.162],[body(.42),.124,.172],[p.pel.clone().addScaledVector(th,.03),.132,.190],[along(.34),.112,.200],[along(.60),.100,.212],[along(.80),.097,.220]],

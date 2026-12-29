@@ -20,9 +20,9 @@ function facePose(t){ // t 0 = hairline, 1 = chin
   const n=s.face.clone().addScaledVector(s.up,.45*Math.max(0,(y-.03)/.05)-.35*Math.max(0,(-.06-y)/.04))
   p.hand.R=lay(onHead(p,y,prof,.004),n,s.up.clone().multiplyScalar(.62).add(V(0,0,-.80)),.070); p.elbow.R=V(.36,.62,.42); p.curl.R=.20; p.curl.L=.25; return p }
 function mouthPose(nose){ const p=seat(20,30,44), s=spine(p); p.hand.R=lay(onHead(p,nose?-.052:-.088,.128),s.face.clone().multiplyScalar(.75).addScaledVector(s.up,-.70),s.up.clone().multiplyScalar(.35).addScaledVector(s.face,-.15).add(V(0,0,-.85)),.085); p.elbow.R=V(.30,.45,.42); p.curl.R=.6; return p }
-function armPose(w,t,over=0){ // w = arm being washed, t from just above the elbow to past the fingertips
+function armPose(w,t,over=0,inner=false){ // w = arm being washed, t from just above the elbow to past the fingertips
   const o=other[w],k=S2[w],p=seat(16,22,42), turn=.5*Math.sin(t*Math.PI)
-  p.hand[w]={pos:V(.590,.660,k*.075),q:frame(V(.93,-.20,-.14*k),V(.18,.92,k*(.25+turn)))}; p.elbow[w]=V(.24,.55,k*.42); p.curl[w]=.06
+  p.hand[w]={pos:V(.590,.660,k*.075),q:frame(V(.93,-.20,-.14*k),inner?V(-.18,-.92,-k*(.10+turn)):V(.18,.92,k*(.25+turn)))}; p.elbow[w]=V(.24,.55,k*.42); p.curl[w]=.06
   const S=spine(p), A=ik(S.shoulder[w],p.hand[w].pos,L.upper,L.fore,p.elbow[w],.052), d=A.end.clone().sub(A.joint).normalize(), tip=V(.93,-.20,-.14*k).normalize()
   const m=mix(-.055,.385,t), P=m<0?A.joint.clone().addScaledVector(A.joint.clone().sub(S.shoulder[w]).normalize(),m):m<.26?A.joint.clone().addScaledVector(d,m):A.end.clone().addScaledVector(tip,m-.26)
   const r=m<.05?.043:m<.26?mix(.043,.023,(m-.05)/.21):.0125, n=V(-.10,1,-.30*k)
@@ -30,6 +30,10 @@ function armPose(w,t,over=0){ // w = arm being washed, t from just above the elb
 function headPose(t,off=0){ const p=seat(8,12,26), s=spine(p), a=mix(.06,.84,t), n=s.up.clone().multiplyScalar(Math.cos(a)).addScaledVector(s.face,Math.sin(a)), back=s.up.clone().multiplyScalar(Math.sin(a)).addScaledVector(s.face,-Math.cos(a))
   const P=s.skull.clone().addScaledVector(s.up,.036+.100*Math.cos(a)).addScaledVector(s.face,-.014+.1105*Math.sin(a)).addScaledVector(n,off)
   p.hand.R=lay(P,n,back.multiplyScalar(.36).add(V(0,0,-.93)),.100,.0095); p.elbow.R=V(.28,1.05,.62); p.curl.R=.16; return p }
+// under the scarf: the fingers go in from the front and are drawn forward to the hairline
+function veilPose(t,off=0){ const p=seat(8,12,24), s=spine(p), a=mix(.10,.72,t), n=s.up.clone().multiplyScalar(Math.cos(a)).addScaledVector(s.face,Math.sin(a)), back=s.up.clone().multiplyScalar(Math.sin(a)).addScaledVector(s.face,-Math.cos(a))
+  const P=s.skull.clone().addScaledVector(s.up,.036+.0935*Math.cos(a)).addScaledVector(s.face,-.014+.104*Math.sin(a)).addScaledVector(n,off)
+  p.hand.R=lay(P,n,back.addScaledVector(s.face,.10).add(V(0,0,-.30)),.112,.0095); p.elbow.R=V(.62,.72,.34); p.curl.R=.34; return p }
 function footPose(w,t,off=0){ const k=S2[w], p=seat(38,50,72)
   p.foot[w]={pos:V(.455,.318,k*.035),q:frame(V(1,0,k*.10),V(0,1,0)),toe:0}; p.knee[w]=V(.28,1.0,k*.05)
   const u=mix(.150,.012,t), top=u>.09?mix(-.0425,-.052,(u-.09)/.06):mix(.012,-.0425,Math.max(0,(u-.012)/.078)), F=p.foot[w]
@@ -46,7 +50,7 @@ const path=(list)=>{ let T=0; const K=list.map(([d,f,n])=>{const a=T;T+=d;return
 const rest=REST(), still=(d,p,n)=>[d,()=>p,n]
 const rub=u=>{const p=TAKE(),w=u*Math.PI*8;for(const s of['L','R']){const k=S2[s];p.hand[s]={pos:V(.645+.016*k*Math.sin(w),.700+.016*k,.018*k),q:frame(V(.97,-.05,-.30*k),V(0,s==='R'?1:-1,0))};p.curl[s]=.2}return p}
 const rinse=n=>[[1.1,TAKE('R')],still(.8,TAKE('R'),'fill'),[1.0,mouthPose(n),'carry'],still(1.1,mouthPose(n),n?'nose':'mouth'),[.9,seat(24,34,58),'spit']]
-const wash=(w,o)=>[[1.2,TAKE(o)],still(.9,TAKE(o),'fill'),[1.1,armPose(w,0,.05),'carry'],[.4,armPose(w,0),'pour'],[3.4,t=>armPose(w,t),'wipe'],[.5,armPose(w,1,.05),'off']]
+const wash=(w,o,inn)=>[[1.2,TAKE(o)],still(.9,TAKE(o),'fill'),[1.1,armPose(w,0,.05,inn),'carry'],[.4,armPose(w,0,0,inn),'pour'],[3.4,t=>armPose(w,t,0,inn),'wipe'],[.5,armPose(w,1,.05,inn),'off']]
 export const MOVES={
  prep:path([[.01,rest],still(3,rest)]), niyyah:path([[.01,rest],still(3,rest)]), done:path([[1.2,rest],still(3,rest)]),
  water:path([[1.4,seat(15,20,44)],still(3,seat(15,20,44))]),
@@ -57,13 +61,18 @@ export const MOVES={
  head:path([[1.4,headPose(0,.05)],[.4,headPose(0)],[2.4,headPose,'wipe'],[.35,headPose(1,.05),'off'],[1.0,rest,'off']]),
  footR:path([[1.6,footPose('R',0,.05)],[.4,footPose('R',0)],[2.6,t=>footPose('R',t),'wipe'],[.4,footPose('R',1,.05),'off'],[1.3,rest,'off']]),
  footL:path([[1.6,footPose('L',0,.05)],[.4,footPose('L',0)],[2.6,t=>footPose('L',t),'wipe'],[.4,footPose('L',1,.05),'off'],[1.3,rest,'off']]) }
+// a woman starts on the inner side of the arms, and does masah under her scarf; every movement takes as long as his
+const front=()=>{const p=veilPose(1,.03);p.hand.R.pos.add(V(.13,.02,.03));return p}
+export const WOMAN={...MOVES,right:path([...wash('R','L',true),[.8,rest,'off']]),left:path([...wash('L','R',true),[.8,rest,'off']]),
+ head:path([[.9,front()],[.7,veilPose(0,.012)],[.2,veilPose(0)],[2.4,veilPose,'wipe'],[.55,front(),'off'],[.8,rest,'off']])}
 const ORDER=['face','R','L','head','footR','footL'], KEY={face:'face',right:'R',left:'L',head:'head',footR:'footR',footL:'footL'}
 const STEP=['prep','niyyah','water','hands','mouth','nose','face','right','left','head','footR','footL','done'], AT={face:6,R:7,L:8,head:9,footR:10,footL:11}
 // the whole picture at step `id`, t seconds in, on the first or second washing
-export function scene(id,t,round=1){ const M=MOVES[id],i=STEP.indexOf(id),{p,n,u}=M.at(Math.min(t,M.T)),wet={},guide={},key=KEY[id]
+export function scene(id,t,round=1,woman=false){ const M=(woman?WOMAN:MOVES)[id],i=STEP.indexOf(id),{p,n,u}=M.at(Math.min(t,M.T)),wet={},guide={},key=KEY[id]
   for(const k of ORDER)wet[k]=AT[k]<i?1:0
   if(key){ const w=n==='wipe'?ease(u)*.5+u*.5:n==='off'||t>=M.T?1:0; wet[key]=round>1?1:w; guide[key]=w>=1||round>1?0:Math.min(1,t/.8) }
   let hands=i>3?1:id==='hands'?(n==='rub'?u:t>6?1:0):0
   const with_={face:'R',right:'L',left:'R',mouth:'R',nose:'R'}[id]
-  return {p,wet,guide,hands,curl:p.curl,phase:n,u,hand:with_,key,running:!['head','footR','footL','done','prep','niyyah'].includes(id),hold:(n==='fill'?u:['carry','pour'].includes(n)?1:n==='mouth'||n==='nose'?1-u:0)} }
+  const veil=woman&&id==='head'?Math.min(seg(t,0,.7),1-seg(t,M.T-.75,M.T-.05)):0
+  return {p,wet,guide,hands,veil,curl:p.curl,phase:n,u,hand:with_,key,running:!['head','footR','footL','done','prep','niyyah'].includes(id),hold:(n==='fill'?u:['carry','pour'].includes(n)?1:n==='mouth'||n==='nose'?1-u:0)} }
 export { blend }

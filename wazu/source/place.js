@@ -42,8 +42,9 @@ export class Place extends Stage {
     this.stream=add(new T.CylinderGeometry(.0088,.0066,1,20,30,true).translate(0,-.5,0),wet,TAP.x,TAP.y,0); this.stream.castShadow=false
     this.held=add(new T.SphereGeometry(1,28,16),new T.MeshStandardMaterial({color:'#cfeaf3',roughness:.03,envMap:this.env,envMapIntensity:1.6,transparent:true,opacity:.55,depthWrite:false})); this.held.castShadow=false
     this.N=260; this.drops=new T.InstancedMesh(new T.SphereGeometry(1,10,8),new T.MeshStandardMaterial({color:'#e8f6fc',roughness:.04,envMap:this.env,envMapIntensity:1.9,transparent:true,opacity:.80}),this.N); this.drops.frustumCulled=false; s.add(this.drops)
-    this.D=Array.from({length:this.N},()=>({life:0,p:V(0,-9,0),v:V(0,0,0),r:.003})); this.di=0; this.rip=[]; this.acc=0; this.fig0=new Figure(); s.add(this.fig0.group); this.time=0
+    this.D=Array.from({length:this.N},()=>({life:0,p:V(0,-9,0),v:V(0,0,0),r:.003})); this.di=0; this.rip=[]; this.acc=0; this.figs={}; this.setPerson(false); this.time=0
     this.view={...this.v('wide')}; this.goal={...this.view} }
+  setPerson(w){ for(const k in this.figs)this.figs[k].group.visible=false; if(!this.figs?.[w]){this.figs=this.figs||{};this.figs[w]=new Figure(w);this.scene.add(this.figs[w].group)} this.fig0=this.figs[w]; this.fig0.group.visible=true; this.dirty=true }
   v(n){const [az,el,d,tx,ty,tz]=VIEWS[n]||VIEWS.wide;return{az,el,d,tx,ty,tz}}
   suggest(n){ if(this.auto){this.goal={...this.v(n||'wide')}; let q=(this.goal.az-this.view.az)%360; if(q>180)q-=360; if(q<-180)q+=360; this.goal.az=this.view.az+q} }
   look(n){ this.auto=n==='auto'; if(!this.auto)this.goal={...this.v(n)} }

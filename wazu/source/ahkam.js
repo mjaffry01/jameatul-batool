@@ -45,6 +45,15 @@ export const AHKAM = [
   ['wajib','The place of masah must be dry. Slight dampness that is lost in the wetness of the hand does no harm.','مسح کی جگہ خشک ہو۔ اتنی کم نمی جو ہاتھ کی تری میں گم ہو جائے نقصان نہیں دیتی۔','255'],
   ['info','If your hands have dried completely, take wetness from your beard.','اگر ہاتھ بالکل خشک ہو جائیں تو داڑھی سے تری لیں۔','256'],
   ['precaution','Wetness taken from anywhere other than the beard is not enough.','داڑھی کے علاوہ کہیں اور سے تری لینا کافی نہیں۔','256']]],
+ ['women',['Men and women: what differs','مرد اور عورت کے وضو میں فرق'],[
+  ['info','The wajib acts and their order are the same for men and women.','واجب اعمال اور ان کی ترتیب مرد اور عورت کے لیے ایک ہی ہیں۔','235'],
+  ['mustahab','When washing the arms, it is mustahab for a man to begin on the outer side of the forearm and for a woman to begin on the inner side, in both the first and the second washing.','بازو دھوتے وقت مستحب ہے کہ مرد بازو کے باہر والے حصے سے اور عورت اندر والے حصے سے شروع کرے، پہلی اور دوسری دونوں بار۔','Minhaj','right'],
+  ['wajib','A woman’s masah of the head must be on the hair or skin at the front of the head. Wiping over the scarf does not count, so slide the hand under it.','عورت کے سر کا مسح سر کے اگلے حصے کے بالوں یا جلد پر ہو۔ اسکارف کے اوپر مسح کافی نہیں، اس لیے ہاتھ اس کے نیچے لے جائیں۔','249, 250','head'],
+  ['wajib','If the front hair is long enough to fall on the face or reach other parts of the head, wipe its roots, not the loose ends.','اگر سامنے کے بال اتنے لمبے ہوں کہ چہرے پر یا سر کے دوسرے حصوں تک آئیں تو ان کی جڑوں پر مسح کریں، لٹکے ہوئے حصے پر نہیں۔','250','head'],
+  ['wajib','Remove nail polish from the fingers before wazu. Polish sold as breathable must come off too, unless you are certain that water reaches the whole nail.','وضو سے پہلے ہاتھوں کے ناخنوں سے نیل پالش اتاریں۔ جس نیل پالش کے بارے میں کہا جائے کہ پانی گزر جاتا ہے، اسے بھی اتاریں، سوائے اس کے کہ پورے ناخن تک پانی پہنچنے کا یقین ہو۔','QA','prep'],
+  ['wajib','For masah of the feet, at least one toenail on each foot must be free of polish, and the masah starts from that toe.','پاؤں کے مسح کے لیے ہر پاؤں کی کم از کم ایک انگلی کے ناخن پر نیل پالش نہ ہو، اور مسح اسی انگلی سے شروع کریں۔','QA','footR'],
+  ['wajib','Make-up that forms a layer on the skin must be removed from the face and arms.','جو میک اپ جلد پر تہہ بنا دے اسے چہرے اور بازوؤں سے صاف کریں۔','238, 289','prep'],
+  ['wajib','A woman should uncover her hair, arms and feet for wazu only where no non-mahram man can see her.','عورت وضو کے لیے بال، بازو اور پاؤں ایسی جگہ کھولے جہاں کوئی نامحرم نہ دیکھے۔','Hijab','prep']]],
  ['conditions',['Conditions for a valid wazu','وضو صحیح ہونے کی شرطیں'],[
   ['wajib','1. The water is pure (tahir). If it was najis, the wazu is batil even if you did not know, and the namaz must be repeated.','۱۔ پانی پاک ہو۔ اگر نجس تھا تو وضو باطل ہے چاہے معلوم نہ ہو، اور نماز دوبارہ پڑھنی ہو گی۔','264'],
   ['precaution','The water should also be free of anything people find disgusting, even if that thing is pure in Islamic law.','پانی میں ایسی چیز بھی نہ ملی ہو جس سے لوگوں کو گھن آتی ہو، چاہے وہ شرعاً پاک ہو۔','Condition 1'],
