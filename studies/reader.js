@@ -44,6 +44,51 @@
     }
     return {section,button,heading,share:section.querySelector('button')}
   })
+  const photo = one('.site-view')
+  const prayer = one('.warisa')
+  function showSite(section){
+    if(!photo)return
+    const id='site-'+section.dataset.site
+    all('.shrines figure').forEach(item=>item.hidden=item.id!==id)
+  }
+  if(photo && prayer){
+    const close=dialog=>{
+      dialog.querySelector('.close-view').onclick=()=>dialog.close()
+      dialog.onclick=e=>{
+        if(e.target!==dialog)return
+        const r=dialog.getBoundingClientRect()
+        if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+      }
+    }
+    close(photo)
+    close(prayer)
+    const zoom=one('.site-zoom')
+    zoom.onclick=()=>{
+      const figure=one('.shrines figure:not([hidden])')
+      const label=figure.querySelector('strong .'+lang()+'-copy').textContent+' · '+figure.querySelector('.place .'+lang()+'-copy').textContent
+      photo.querySelector('img').src=figure.querySelector('img').src
+      photo.querySelector('img').alt=label
+      photo.querySelector('h2').textContent=label
+      photo.querySelector('p').innerHTML=figure.querySelector('.site-info').innerHTML
+      photo.querySelector('.credit').innerHTML=figure.querySelector('.credit').innerHTML
+      photo.showModal()
+      photo.scrollTop=0
+    }
+    one('.shrines').onclick=e=>{if(!e.target.closest('a'))zoom.click()}
+    const audio=prayer.querySelector('audio')
+    const connection=()=>prayer.querySelector('.audio-off').hidden=navigator.onLine&&!audio.error
+    audio.addEventListener('error',connection)
+    addEventListener('offline',connection)
+    addEventListener('online',()=>{
+      if(audio.error)audio.load()
+      connection()
+    })
+    one('.warisa-open').onclick=()=>{
+      prayer.showModal()
+      connection()
+    }
+    prayer.addEventListener('close',()=>audio.pause())
+  }
   const previous=all('.go-prev'), next=all('.go-next')
   const finish=one('.finish')
   const sourceButtons=all('#imam-info,.mobile-sources')
@@ -92,6 +137,7 @@
     if(!entries[i])return
     current=i
     const active=entries[i]
+    if(imams)showSite(active.section)
     entries.forEach(({section,button},j)=>{
       section.hidden=i!==j
       button.setAttribute('aria-current',i===j?'step':'false')
@@ -111,7 +157,8 @@
     currentLabel.textContent=unit+' '+digits(i+1)+text(' of ',' / ')+digits(entries.length)
     if(navigate){
       history.replaceState(null,'','#'+active.section.id)
-      if(one('.reading').getBoundingClientRect().top<0)one('.reading').scrollIntoView({block:'start'})
+      if(imams)window.scrollTo({top:0,behavior:'instant'})
+      else if(one('.reading').getBoundingClientRect().top<0)one('.reading').scrollIntoView({block:'start'})
       if(document.activeElement===document.body)active.heading.focus({preventScroll:true})
     }
   }

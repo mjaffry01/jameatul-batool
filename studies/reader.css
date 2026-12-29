@@ -259,3 +259,99 @@ html[lang=ur] .timeline-info h2{font-family:Amiri,serif;line-height:1.7}
  .lecture-section,.imam-card{break-inside:avoid;margin-bottom:25px}
  .sources-dialog{position:static;max-height:none;width:100%}
 }
+
+/* Each Imam's location shares the existing header space. */
+@media screen{
+ .imamat .landscape{--panel:clamp(252px,23vw,360px);display:block;padding-bottom:48px;min-height:0}
+ .imamat .landscape:before,.imamat .landscape:after{display:none}
+ .imamat .hero-content{min-height:var(--panel);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;pointer-events:none;position:relative}
+ .imamat h1{font-size:clamp(40px,4.7vw,78px);line-height:1.07;margin:13px 0 21px;text-shadow:0 1px 7px #061a33}
+ html[lang=ur] .imamat h1{font:clamp(31px,3.8vw,55px)/1.75 Nastaliq,serif;letter-spacing:0;margin:7px 0 18px}
+ .imamat .overline{font-size:12px}
+ .shrines figure{position:absolute;inset:0;margin:0;background:#091e39}
+ .shrines img{position:absolute;inset-block:0 48px;inset-inline-end:0;width:58%;height:calc(100% - 48px);object-fit:cover;object-position:50% 45%}
+ .imamat.enhanced .imam-card{scroll-margin-top:100vh}
+ #site-najaf img{object-position:50% 2%}
+ #site-kadhimayn img{object-position:50% 47%}
+ #site-mashhad img{object-position:25% 29%}
+ #site-jamkaran img{object-position:50% 37%}
+ .shrines figure:after{position:absolute;content:'';inset:0 0 48px;background:linear-gradient(90deg,#091e39 42%,#091e39d6 47%,transparent 67%)}
+ [dir=rtl] .shrines figure:after{transform:scaleX(-1)}
+ .shrines figcaption,.shrines .credit{position:absolute;bottom:0;min-height:48px;display:flex;align-items:center;gap:8px}
+ .shrines figcaption{inset-inline-start:calc((100% - var(--width)) / 2);font-size:15px}
+ .shrines strong{color:#ffe1a6}
+ .place:before{content:'·';margin-inline-end:8px}
+ .shrines .credit{right:calc((100% - var(--width)) / 2)}
+ [dir=rtl] .shrines .credit{left:calc((100% - var(--width)) / 2);right:auto}
+ .credit{color:#e1e7ed;font:12px/1.5 'Segoe UI',sans-serif}
+ .credit a{text-decoration:underline;text-underline-offset:2px}
+ .shrines figcaption:lang(ur){font-size:20px}
+ .site-zoom{display:flex;position:absolute;inset-inline-end:4%;bottom:60px;min-height:44px;width:44px;color:white;border-radius:50%;background:#081831c9;border:1px solid #fffb}
+ .warisa-open{pointer-events:auto;min-height:45px;background:#f7dc9e;color:#14273d;border-radius:22px;padding:7px 17px;font-size:16px;font-weight:650}
+ .warisa-open:lang(ur){font:21px/1.5 Amiri,serif;padding-block:5px}
+ .warisa-open:hover{background:#fff0c7}
+ .site-view,.warisa{padding:0;border:none;border-radius:16px;color:#fff8ec;background:#091e39;width:min(920px,96vw);max-height:93dvh;overscroll-behavior:contain}
+ body:has(:is(.site-view,.warisa)[open]){overflow:hidden}
+ :is(.site-view,.warisa)::backdrop{background:#031327de}
+ .site-view>img{display:block;width:100%;object-fit:contain;max-height:62dvh;background:#03101e}
+ .site-details{padding:17px 22px}
+ .site-details h2{font:600 27px/1.3 Reading,serif;color:#ffe5ad}
+ .site-details h2:lang(ur){font:24px/1.6 Amiri,serif}
+ .site-details p{margin:5px 0 10px}
+ .site-details p:lang(ur){font-size:21px}
+ .site-details small{color:#c4ceda}
+ .site-details .credit{font-size:14px;margin:6px 0;overflow-wrap:anywhere}
+ .close-view{position:absolute;top:9px;inset-inline-end:10px;font:30px/1 system-ui;background:#081831db;color:#fffefa;border:1px solid #fff6;width:44px;border-radius:50%}
+ .warisa{width:min(680px,96vw);background:var(--ivory);color:var(--ink)}
+ .warisa[open]{display:flex;flex-direction:column;max-height:94dvh}
+ .warisa-top{position:relative;background:#0a2443;color:#fff7e7;padding:12px 20px 10px;flex-shrink:0}
+ .warisa-top h2{font:600 31px/1.18 Reading,Georgia,serif;color:#ffe2a5}
+ .warisa-top h2:lang(ur){font:24px/1.9 Nastaliq,serif}
+ .warisa-top audio{display:block;width:100%;height:42px;margin-block:9px}
+ .warisa-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+ .warisa-links:lang(ur){font-size:17px}
+ .audio-off{color:#ffe9bc;font-size:14px;margin-block:7px}
+ .warisa-text{overflow:auto;text-align:center;padding:16px clamp(15px,4vw,38px);overscroll-behavior:contain}
+ .warisa-text h3{font-size:16px;color:var(--gold);margin:10px auto 6px;border-block:1px solid var(--line);padding-block:9px}
+ .warisa-text h3:lang(ur){font-size:22px}
+ .warisa-text p{font:clamp(25px,4.7vw,32px)/2.05 Amiri,serif;margin:4px 0;text-wrap:balance}
+ .large .warisa-text p{font-size:34px}
+ @media(max-width:1020px){
+  .imamat .landscape{padding-bottom:68px}
+  .shrines img{height:calc(100% - 68px);bottom:68px}
+  .shrines figure:after{bottom:68px}
+  .shrines .credit,[dir=rtl] .shrines .credit{inset-inline:0;bottom:6px;min-height:20px;justify-content:center;gap:4px;flex-wrap:wrap}
+  .shrines figcaption{inset-inline:0;bottom:26px;min-height:40px;justify-content:center}
+  .site-zoom{bottom:78px}
+ }
+ @media(max-width:760px){
+  .imamat .landscape{--panel:clamp(161px,40vw,233px)}
+  .imamat h1{font-size:clamp(23px,6.8vw,40px);margin:10px 0 15px}
+  html[lang=ur] .imamat h1{font-size:28px}
+  .imamat .hero-content{padding-block:12px}
+  .imamat .overline{font-size:10px}
+  .shrines img{width:61%}
+  .shrines figure:after{background:linear-gradient(90deg,#091e39 39%,#091e39cc 47%,transparent 66%)}
+  .shrines figcaption{font-size:14px;gap:5px}
+  .shrines figcaption:lang(ur){font-size:18px}
+  .site-zoom{bottom:73px;inset-inline-end:6px}
+  .warisa-open{font-size:14px;padding-inline:13px;gap:6px}
+  .shrines .credit{font-size:11px}
+  .warisa-top{padding-inline:12px}
+  .warisa-links{font-size:13px}
+ }
+ @media(max-width:385px){
+  .imamat h1{font-size:22px}
+  .shrines figcaption{font-size:13px}
+  .shrines .credit{font-size:10px}
+  .warisa-links{font-size:12px}
+ }
+ @media(max-height:490px){
+  .warisa-top h2{font-size:22px}
+  .warisa-top h2+div{display:none}
+  .warisa-top{padding-block:4px}
+  .warisa-top audio{width:84%;margin-block:4px}
+  .warisa-top h2:lang(ur){font-size:18px}
+ }
+}
+@media print{.shrines,.warisa,.site-view,.warisa-open,.site-zoom{display:none!important}}
