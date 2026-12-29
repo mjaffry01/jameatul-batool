@@ -112,8 +112,6 @@
   const qr=element('button','jb-qr',actions)
   qr.setAttribute('aria-haspopup','dialog')
   qr.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2 2h8v8H2zm2 2v4h4V4zm10-2h8v8h-8zm2 2v4h4V4zM2 14h8v8H2zm2 2v4h4v-4z"/><path d="M13 13h4v4h-4zm6 0h3v6h-3zm-6 6h3v3h-3zm5 1h4v2h-4z"/></svg><span></span>'
-  const manage=element('button','jb-manage',actions)
-  manage.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-14-3L3 10m0-6v6h6m-5 4a8 8 0 0 0 14 3l3-3m0 6v-6h-6"/></svg><span></span>'
 
   function prepareShare(){
     const link='https://mjaffry01.github.io/jameatul-batool/'
@@ -162,8 +160,6 @@
     install.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>'+txt('Install app','انسٹال کریں')
     install.setAttribute('aria-label',txt('Install app','ایپ انسٹال کریں'))
     prepareShare()
-    manage.querySelector('span').textContent=txt('Updates','اپ ڈیٹس')
-    manage.setAttribute('aria-label',txt('App updates','ایپ اپ ڈیٹس'))
     qr.querySelector('span').textContent=txt('Install QR','کیو آر کوڈ')
     qr.title=txt('Show install QR code','ایپ انسٹال کرنے کا کیو آر کوڈ دکھائیں')
     qr.setAttribute('aria-label',qr.title)
@@ -223,7 +219,6 @@
   })
   standalone.addEventListener('change',render)
   install.onclick=find('confirm').onclick=promptInstall
-  manage.onclick=()=>open(false)
   find('check').onclick=async()=>{
     find('check').disabled=true
     status.textContent=txt('Checking…','چیک ہو رہا ہے…')
