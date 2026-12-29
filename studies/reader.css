@@ -93,7 +93,15 @@ html[lang=ur] .reflection p{line-height:1.8}
 .imam-card p{margin-block:16px 23px;line-height:1.66}
 .imam-card dl{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin-top:12px}
 .imam-card dl>div{padding:12px 0;border-top:1px solid var(--line)}
-.imam-card dl>div:first-child{grid-column:1/-1}
+.imam-card .honorific{display:inline-block;white-space:nowrap;font-size:.68em;letter-spacing:0;color:var(--gold)}
+.imam-card .name-script .honorific{font-size:.85em}
+.imam-card dl>div{min-width:0;overflow-wrap:break-word}
+.imamat .entry-name{text-wrap:pretty}
+@media(min-width:901px){
+ .imamat .reader{grid-template-columns:clamp(275px,26vw,355px) minmax(0,1fr)}
+ .imamat .index button{font-size:15px;padding-inline:10px;gap:10px}
+ .imamat .index:before{inset-inline-start:25px}
+}
 .imam-card dt{letter-spacing:.09em}
 .imam-card dd{line-height:1.43;font-size:.92em;margin-top:5px}
 .sources-link{width:100%;justify-content:flex-start;border-top:1px solid var(--line);margin-top:12px;padding:10px 14px;font-weight:600}
