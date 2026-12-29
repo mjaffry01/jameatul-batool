@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id), KEY='jameatul-batool-language'
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}}
 let lang=store.get(KEY)==='ur'?1:0, at=-1, tab=0
-const UI={back:['Jameatul Batool','جامعۃ البتول'],title:['Ziyarat Album','البمِ زیارات'],sub:['The places Shia Muslims love to visit. Find one on the map or in the list, read its history and recite its ziyarat or dua.','وہ مقامات جن کی زیارت کی شیعہ مسلمان آرزو کرتے ہیں۔ نقشے یا فہرست میں مقام چنیں، اس کی تاریخ پڑھیں اور زیارت یا دعا پڑھیں۔'],
+const UI={wait:['Loading…','لوڈ ہو رہا ہے…'],fail:['This could not be loaded. Check the internet and open the place again.','یہ لوڈ نہ ہو سکا۔ انٹرنیٹ دیکھیں اور مقام دوبارہ کھولیں۔'],back:['Jameatul Batool','جامعۃ البتول'],title:['Ziyarat Album','البمِ زیارات'],sub:['The places Shia Muslims love to visit. Find one on the map or in the list, read its history and recite its ziyarat or dua.','وہ مقامات جن کی زیارت کی شیعہ مسلمان آرزو کرتے ہیں۔ نقشے یا فہرست میں مقام چنیں، اس کی تاریخ پڑھیں اور زیارت یا دعا پڑھیں۔'],
  more:['More places here','یہاں کے مزید مقامات'],find:['Search a place or a name','مقام یا نام تلاش کریں'],all:['All','سب'],mas:['The 14 Masumeen','چودہ معصومینؑ'],none:['Nothing found. Try another spelling, or choose All.','کچھ نہیں ملا۔ دوسرے ہجے لکھیں یا سب چنیں۔'],show:['Show on map','نقشے پر دیکھیں'],dir:['Directions','راستہ'],tour:['360° virtual tour','۳۶۰° ورچوئل زیارت'],read:['Read and recite','پڑھیں'],ap:['Approximate position','اندازاً مقام'],whole:['Whole map','پورا نقشہ'],full:['Larger map','بڑا نقشہ'],small:['Close map','نقشہ بند کریں'],
  about3:['A pin marked approximate shows the area and not the exact spot. Map streets by OpenStreetMap, coastline by Natural Earth. The large map is drawn without political borders. The 360° tours open on other websites.','جس نشان پر اندازاً لکھا ہے وہ علاقہ بتاتا ہے، عین جگہ نہیں۔ گلیوں کا نقشہ OpenStreetMap اور ساحلی خط Natural Earth سے ہے۔ بڑے نقشے میں سیاسی سرحدیں نہیں بنائی گئیں۔ ۳۶۰° زیارت دوسری ویب سائٹوں پر کھلتی ہے۔'],
  namesH:['The martyrs by name','شہداء کے نام'],fam:['From the family of the Prophet','اہلِ بیتؑ اور بنی ہاشم'],comp:['The companions','اصحابِ امام حسینؑ'],
@@ -22,6 +22,13 @@ const WAITS=[900,2600,6000,12000,24000]
 function show(img,g,w,alt){ let n=0; clearTimeout(img._t); img.className=''; img.alt=alt||''; if(!g){img.className='off';img.removeAttribute('src');img.onerror=null;return}
   const key=img._k=g.f+w; img.onload=()=>img.className=''; img.onerror=()=>{ img.className='off'; if(g.s||n>=WAITS.length)return; const at=WAITS[n]*(1+Math.random()*.5); n++; img._t=setTimeout(()=>{ if(img._k===key){ if(n<WAITS.length)img.className=''; img.src=photo(g,w,n%2?'upload':'thumb')+(n>1?'?r='+n:'') } },at) }; img.src=photo(g,w) }
 const picture=(img,p,w)=>show(img,p.g,w,p.n[lang])
+// phones get smaller photographs
+const PHONE=innerWidth<800, CARD=PHONE?330:500
+// The map and the recitations are fetched after the album is on the screen
+const got={}, need=src=>got[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete got[src];s.remove();no()};document.body.append(s)})
+let shown=null, asked=null, MAP={draw(){},size(){},hot(){},only(s){shown=s},show(id){asked=id;loadMap()}}
+const loadMap=()=>got.map??=(async()=>{ const c=document.createElement('link');c.rel='stylesheet';c.href='leaflet/leaflet.css'; const css=new Promise(r=>{c.onload=c.onerror=r}); document.querySelector('link[href^="style.css"]').before(c)
+  await Promise.all([css,need('leaflet/leaflet.js'),need('land.js?v=2')]); await need('map.js?v=4'); MAP=ALBUM_MAP; MAP.only(shown); MAP.draw(); if(asked)MAP.show(asked) })().catch(()=>{delete got.map;setTimeout(loadMap,5000)})
 function credit(g){ const s=el('span','cr'),a=el('a','',g.by),b=el('a','',g.l); a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(g.f); b.href=g.u; for(const x of [a,b]){x.target='_blank';x.rel='noopener'} s.append(t('photo')+': ',a,', ',b); return s }
 function home(){
   document.documentElement.lang=lang?'ur':'en'; document.documentElement.dir=lang?'rtl':'ltr'; document.title=t('title')+' | '+t('back')
@@ -30,9 +37,9 @@ function home(){
   $('count').textContent=lang?`${PLACES.length} مقامات تاریخ اور دعاؤں کے ساتھ، اور ${MORE.length} مزید مقامات`:`${PLACES.length} places with history and prayers, and ${MORE.length} more`
   $('lands').replaceChildren(...[['all',...UI.all],['mas',...UI.mas],...LANDS].map(l=>{const b=el('button','',l[1+lang]);b.type='button';b.dataset.c=l[0];b.onclick=()=>{land=l[0];filter(true);const y=$('tools').offsetTop;if(scrollY>y)scrollTo({top:y,behavior:'instant'})};return b}))
   $('album').replaceChildren(...LANDS.map(l=>{ const s=el('section','land'),g=el('div','prints'); s.dataset.c=l[0]; s.append(el('h2','',l[1+lang]),g)
-    PLACES.forEach((p,i)=>{ if(p.c!==l[0])return; const box=el('div','print'),b=el('button','open'),d=el('div','pic'),m=el('img'),k=pinBtn(p.id); b.type='button'; m.loading='lazy'; m.decoding='async'; motif(d,p); picture(m,p,500); m.alt=''; d.append(m); b.append(d,el('b','',p.n[lang]),el('small','',p.w[lang])); b.onclick=()=>{location.hash=p.id}
+    PLACES.forEach((p,i)=>{ if(p.c!==l[0])return; const box=el('div','print'),b=el('button','open'),d=el('div','pic'),m=el('img'),k=pinBtn(p.id); b.type='button'; m.loading='lazy'; m.decoding='async'; motif(d,p); picture(m,p,CARD); m.alt=''; d.append(m); b.append(d,el('b','',p.n[lang]),el('small','',p.w[lang])); b.onclick=()=>{location.hash=p.id}
       box.dataset.id=p.id; box.onmouseenter=()=>MAP.hot(p.id); box.onmouseleave=()=>MAP.hot(); box.append(b,k); g.append(box) })
-    const h=el('h3','mh',t('more')), u=el('div','prints mores'); MORE.forEach((m,i)=>{ if(m[0]!==l[0])return; const box=el('div','print more'),b=el('button','open'),d=el('div','pic'),x=el('img'),id='m'+i; b.type='button'; x.loading='lazy'; x.decoding='async'; motif(d,{ic:m[8]?'':MIC[i]||'gate'}); show(x,m[8],500); d.append(x); b.append(d,el('b','',m[1+lang]),el('span','say',m[3+lang])); b.onclick=()=>toMap(id); box.dataset.id=id; box.onmouseenter=()=>MAP.hot(id); box.onmouseleave=()=>MAP.hot(); box.append(b,pinBtn(id)); if(m[8])box.append(credit(m[8])); u.append(box) }); s.append(h,u); return s }))
+    const h=el('h3','mh',t('more')), u=el('div','prints mores'); MORE.forEach((m,i)=>{ if(m[0]!==l[0])return; const box=el('div','print more'),b=el('button','open'),d=el('div','pic'),x=el('img'),id='m'+i; b.type='button'; x.loading='lazy'; x.decoding='async'; motif(d,{ic:m[8]?'':MIC[i]||'gate'}); show(x,m[8],CARD); d.append(x); b.append(d,el('b','',m[1+lang]),el('span','say',m[3+lang])); b.onclick=()=>toMap(id); box.dataset.id=id; box.onmouseenter=()=>MAP.hot(id); box.onmouseleave=()=>MAP.hot(); box.append(b,pinBtn(id)); if(m[8])box.append(credit(m[8])); u.append(box) }); s.append(h,u); return s }))
   MAP.draw(); filter() }
 const MIC={}
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5C7.6 16.6 5 13 5 9.6a7 7 0 0 1 14 0c0 3.4-2.6 7-7 11.9z"/><circle cx="12" cy="9.6" r="2.4"/></svg>'
@@ -57,17 +64,18 @@ const wayTo=(la,lo,ap,name)=>'https://www.google.com/maps/search/?api=1&query='+
 function open_(i,k=0){ at=i; tab=k; const p=PLACES[i], D=$('page'); $('pos').textContent=`${i+1} / ${PLACES.length}`
   for(const [id,s] of [['prev','‹'],['next','›']]){$(id).textContent=lang?(s==='‹'?'›':'‹'):s;$(id).setAttribute('aria-label',t(id));$(id).title=t(id)} $('close').setAttribute('aria-label',t('close')); $('big').setAttribute('aria-label',t('big')); $('big').title=t('big')
   const shots=[p.g,...(p.gs||[])].filter(Boolean), im=D.querySelector('figure img'), c=D.querySelector('figcaption'), strip=$('strip'); let sh=0
-  const pick=n=>{ sh=(n+shots.length)%shots.length; const g=shots[sh]; show(im,g,960,g.cap?.[lang]||p.n[lang]); c.replaceChildren(); if(g.cap)c.append(el('b','',g.cap[lang])); c.append(credit(g)); [...strip.children].forEach((x,i)=>x.setAttribute('aria-pressed',i===sh)) }
-  strip.hidden=shots.length<2; $('more1').hidden=$('more0').hidden=shots.length<2; strip.replaceChildren(...(shots.length<2?[]:shots.map((g,i)=>{const b=el('button'),x=el('img');b.type='button';b.setAttribute('aria-label',g.cap?.[lang]||`${t('photo')} ${i+1}`);show(x,g,500);b.append(x);b.onclick=()=>pick(i);return b})))
+  const pick=n=>{ sh=(n+shots.length)%shots.length; const g=shots[sh]; im.parentNode.style.backgroundImage=g===p.g?`url("${photo(g,CARD)}")`:''; im.parentNode.style.backgroundSize=g===p.g?'cover':''; show(im,g,960,g.cap?.[lang]||p.n[lang]); c.replaceChildren(); if(g.cap)c.append(el('b','',g.cap[lang])); c.append(credit(g)); [...strip.children].forEach((x,i)=>x.setAttribute('aria-pressed',i===sh)) }
+  strip.hidden=shots.length<2; $('more1').hidden=$('more0').hidden=shots.length<2; strip.replaceChildren(...(shots.length<2?[]:shots.map((g,i)=>{const b=el('button'),x=el('img');b.type='button';b.setAttribute('aria-label',g.cap?.[lang]||`${t('photo')} ${i+1}`);show(x,g,250);b.append(x);b.onclick=()=>pick(i);return b})))
   $('more0').onclick=()=>pick(sh-1); $('more1').onclick=()=>pick(sh+1); $('more0').setAttribute('aria-label',t('photo')+' ‹'); $('more1').setAttribute('aria-label',t('photo')+' ›')
-  if(shots.length)pick(0); else{show(im);c.replaceChildren()}
+  if(shots.length)pick(0); else{im.parentNode.style.backgroundImage='';show(im);c.replaceChildren()}
   $('tour').hidden=!p.vt; if(p.vt){$('tour').href=p.vt;$('tour').textContent=t('tour')}
   $('pName').textContent=p.n[lang]; $('pWhere').textContent=p.w[lang]; $('pHist').textContent=p.h[lang]; motif(D.querySelector('figure .pic'),p)
   $('onMap').innerHTML=PIN; $('onMap').append(t('show')); $('onMap').onclick=()=>toMap(p.id); $('route').textContent=t('dir'); $('route').href=wayTo(...p.at,p.ap,p.n[0]+', '+p.w[0])
   $('names').replaceChildren(); if(p.names){ $('names').append(el('h3','',t('namesH'))); MARTYRS.forEach((L,i)=>{const o=el('ol');L.forEach(n=>o.append(el('li','',n[lang])));$('names').append(el('h4','',`${t(i?'comp':'fam')} (${L.length})`),o)}); $('names').append(el('p','src',t('namesN'))) }
   $('tabs').hidden=p.pr.length<2; $('tabs').replaceChildren(...p.pr.map((x,j)=>{const b=el('button','',x.t[lang]);b.type='button';b.setAttribute('aria-pressed',j===k);b.onclick=()=>{tab=j;[...$('tabs').children].forEach((y,n)=>y.setAttribute('aria-pressed',n===j));prayer(p.pr[j])};return b}))
   prayer(p.pr[k]); if(!D.open)D.showModal(); D.querySelector('.text').scrollTop=0; D.querySelector('article').scrollTop=0 }
-function prayer(x){ const box=$('prayer'); box.querySelector('audio')?.pause(); box.replaceChildren(el('h3','',x.t[lang])); const z=x.i!=null?imamZiyarat[x.i]:null, rows=z?z.rows:x.r, lines=[]
+function prayer(x){ const box=$('prayer'); box.querySelector('audio')?.pause(); box.replaceChildren(el('h3','',x.t[lang])); if(x.i!=null&&typeof imamZiyarat==='undefined'){ const m=box.firstChild; box.append(el('p','',t('wait'))); need('../studies/ziyarat.js').then(()=>{if(m.isConnected)prayer(x)},()=>{if(m.isConnected)m.nextSibling.textContent=t('fail')}); return }
+  const z=x.i!=null?imamZiyarat[x.i]:null, rows=z?z.rows:x.r, lines=[]
   if(z?.audio){ const a=el('audio'); a.controls=true; a.preload='none'; a.src=z.audio; a.onerror=()=>a.remove(); a.ontimeupdate=()=>{ if(z.until&&a.currentTime>=z.until){a.pause();a.currentTime=0} let n=-1; rows.forEach((r,i)=>{if(r[3]!=null&&r[3]<=a.currentTime)n=i}); lines.forEach((l,i)=>l.classList.toggle('on',i===n&&!a.paused)) }; box.append(a) }
   rows.forEach(r=>{ const d=el('div','ln'),a=el('p','ar',r[0]); a.lang='ar'; a.dir='rtl'; d.append(a,el('p','',r[1+lang])); lines.push(d); box.append(d) })
   const s=el('p','src'); if(z){ const a=el('a','',z.label); a.href=z.href; a.target='_blank'; a.rel='noopener'; s.append(t('rec')+': ',a) } else s.textContent=(x.n?t('n'+x.n)+' ':'')+t('s'+x.s)+(x.s==='q'?' · '+x.r.map(r=>r[3]).join(', '):''); box.append(s) }
@@ -81,3 +89,4 @@ $('big').onclick=()=>{ const on=$('page').classList.toggle('large'); $('big').se
 if(store.get('ziyarat-large')){$('page').classList.add('large');$('big').setAttribute('aria-pressed','true')}
 $('lang').onclick=()=>{ lang=lang?0:1; store.set(KEY,lang?'ur':'en'); home() }
 addEventListener('hashchange',route); home(); route()
+requestAnimationFrame(()=>setTimeout(loadMap,PHONE?700:60))

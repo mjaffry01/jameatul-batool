@@ -21,8 +21,8 @@ async function stored(name,url,request){
  if(response.status===200&&cache)await cache.put(url,response.clone()).catch(()=>{});
  return response
 }
-async function ayah(request){
- const response=await stored(media,request.url,new Request(request.url,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}));
+async function ayah(request,local){
+ const response=await stored(media,request.url,local?new Request(request.url):new Request(request.url,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}));
  const range=request.headers.get('Range')?.match(/^bytes=(\d*)-(\d*)$/);
  if(!range||!response.ok)return response;
  const bytes=await response.arrayBuffer(),n=bytes.byteLength;
@@ -31,7 +31,7 @@ async function ayah(request){
  if(start>end||start>=n)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
  return new Response(bytes.slice(start,end+1),{status:206,headers:{
   'Content-Range':'bytes '+start+'-'+end+'/'+n,'Accept-Ranges':'bytes','Content-Length':String(end-start+1),
-  'Content-Type':'audio/mpeg','Access-Control-Allow-Origin':'*'
+  'Content-Type':response.headers.get('Content-Type')||'audio/mpeg','Access-Control-Allow-Origin':'*'
  }})
 }
 self.addEventListener('fetch',event=>{
@@ -42,8 +42,11 @@ self.addEventListener('fetch',event=>{
   event.respondWith(ayah(req));return
  }
  const clean=url.origin+url.pathname;
+ if(clean.startsWith(scope+'media/')&&!clean.endsWith('.json')){event.respondWith(ayah(req,true));return}
  if(req.mode==='navigate'&&(clean===scope||clean===scope+'index.html')){
-  appResource(event,current,scope);return
+  appResource(event,current,scope);
+  // The course's own sounds are saved for offline use after the page has opened.
+  fillCache(event,media,async()=>(await (await fetch(scope+'media/list.json')).json()).map(n=>scope+'media/'+n));return
  }
  if(['../app-bridge.js','../app-ui.css','../manifest.webmanifest','../icons/app-192.png','../icons/app-180.png'].some(p=>new URL(p,scope).href===req.url)){
   appResource(event,current,req.url);return

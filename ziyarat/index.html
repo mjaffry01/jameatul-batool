@@ -7,12 +7,12 @@
 <link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/app-180.png"><link rel="icon" type="image/png" href="../icons/app-192.png">
 <meta name="apple-mobile-web-app-title" content="Jameatul Batool"><meta name="theme-color" content="#123a33">
 <link rel="stylesheet" href="../app-ui.css"><script src="../app-bridge.js" defer></script>
-<link rel="stylesheet" href="leaflet/leaflet.css"><link rel="stylesheet" href="style.css?v=4">
+<link rel="preconnect" href="https://thumb.wikimedia.org"><link rel="stylesheet" href="style.css?v=5">
 <script src="../share.js?v=2" defer data-en="Ziyarat Album" data-ur="البمِ زیارات" data-about-en="Shia places of pilgrimage, with their history and duas in Arabic, English and Urdu." data-about-ur="شیعہ زیارت گاہیں، ان کی تاریخ اور دعائیں، عربی، اردو اور انگریزی میں۔"></script>
 </head><body>
 <header><a class="back" href="../"><span aria-hidden="true">‹</span> <span data-t="back"></span></a><button id="lang" type="button"></button></header>
 <main>
- <section class="cover"><div><h1 data-t="title"></h1><p data-t="sub"></p><p id="count"></p></div></section>
+ <section class="cover"><div><h1 data-t="title">Ziyarat Album</h1><p data-t="sub">The places Shia Muslims love to visit. Find one on the map or in the list, read its history and recite its ziyarat or dua.</p><p id="count"></p></div></section>
  <div id="tools"><div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" autocomplete="off"></div><div id="lands" role="group"></div></div>
  <div id="split"><div id="mapBox"><div id="map" dir="ltr"></div><button id="whole" type="button"></button><button id="full" type="button" aria-pressed="false"></button></div>
  <div id="list"><div id="album"></div><p id="none" role="status" hidden></p>
@@ -21,5 +21,5 @@
 <dialog id="page" aria-labelledby="pName"><div class="bar"><button id="prev" type="button"></button><span id="pos"></span><button id="next" type="button"></button><button id="big" type="button" aria-pressed="false">A+</button><button id="close" type="button">×</button></div>
  <article><figure><div class="pic"><img alt=""><button id="more0" type="button">‹</button><button id="more1" type="button">›</button></div><div id="strip" role="group"></div><figcaption></figcaption></figure>
  <div class="text"><h2 id="pName"></h2><p id="pWhere"></p><p id="pHist"></p><div class="go"><button id="onMap" type="button"></button><a id="route" target="_blank" rel="noopener"></a><a id="tour" target="_blank" rel="noopener"></a></div><div id="tabs" role="group"></div><section id="prayer"></section><section id="names"></section></div></article></dialog>
-<script src="../studies/ziyarat.js"></script><script src="leaflet/leaflet.js"></script><script src="land.js"></script><script src="places.js?v=7"></script><script src="map.js?v=3"></script><script src="app.js?v=4"></script>
+<script src="places.js?v=7"></script><script src="app.js?v=5"></script>
 </body></html>

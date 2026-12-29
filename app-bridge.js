@@ -13,8 +13,10 @@
   }
   let registration
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    navigator.serviceWorker.register(new URL('sw.js',base),{scope:base.href,updateViaCache:'none'})
-      .then(reg=>{registration=reg}).catch(()=>{})
+    // Let the page finish opening before preparing the offline copy.
+    const prepare=()=>setTimeout(()=>navigator.serviceWorker.register(new URL('sw.js',base),{scope:base.href,updateViaCache:'none'})
+      .then(reg=>{registration=reg}).catch(()=>{}),3000)
+    document.readyState==='complete' ? prepare() : addEventListener('load',prepare,{once:true})
   }
 
   // GitHub Pages stamps the manifest on each deployment. Compare within this

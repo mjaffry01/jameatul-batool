@@ -1,5 +1,5 @@
 // The map: pins that gather into groups by city, on a land outline of our own, with OpenStreetMap streets when close
-const MAP=(()=>{
+const ALBUM_MAP=(()=>{
   const CITY=[['Mecca','مکہ',21.42,39.83],['Medina','مدینہ',24.47,39.61],['Karbala','کربلا',32.61,44.03],['Najaf and Kufa','نجف اور کوفہ',32.01,44.35],['Baghdad','بغداد',33.33,44.4],['Samarra','سامرہ',34.2,43.87],['Qom','قم',34.64,50.88],['Tehran','تہران',35.65,51.42],['Mashhad','مشہد',36.29,59.61],['Shiraz','شیراز',29.61,52.54],['Damascus','دمشق',33.5,36.31],['Aleppo','حلب',36.2,37.14],['Jerusalem','بیت المقدس',31.77,35.23],['Cairo','قاہرہ',30.05,31.25],['Hyderabad','حیدرآباد',17.42,78.5],['Lucknow','لکھنؤ',26.86,80.93],['Lahore','لاہور',31.56,74.34]]
   const LANDN={sa:['Saudi Arabia','سعودی عرب'],iq:['Iraq','عراق'],kb:['Iraq','عراق'],ir:['Iran','ایران'],sy:['Syria','شام']}
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -26,7 +26,7 @@ const MAP=(()=>{
       k.on('click',()=>one?pop(p):zoom(m)); marks.push({m,k,d}) }) }
   function zoom(m,cap=19){ map.closePopup(); const b=L.latLngBounds(m.map(p=>[p.la,p.lo])), o={padding:[60,60],maxZoom:cap,animate:!still,duration:1.1}; if(!b.isValid())return; const d=Math.max(b.getNorth()-b.getSouth(),b.getEast()-b.getWest()); if(d<.0002)o.maxZoom=19; still?map.fitBounds(b,o):map.flyToBounds(b,o) }
   function pop(p){ openId=p.id; const E=document.createElement('div'); E.className='pop'; E.dir=lang?'rtl':'ltr'; E.lang=lang?'ur':'en'
-    const P=p.main?PLACES[p.i]:null; if(P||p.g){const d=el('div','pic'),m=el('img');motif(d,P||{});show(m,P?P.g:p.g,500);d.append(m);E.append(d)}
+    const P=p.main?PLACES[p.i]:null; if(P||p.g){const d=el('div','pic'),m=el('img');motif(d,P||{});show(m,P?P.g:p.g,CARD);d.append(m);E.append(d)}
     E.append(el('b','',p.n[lang]),el('small','',P?P.w[lang]:p.s[lang])); if(p.ap)E.append(el('small','apx',t('ap')))
     const g=el('div','go'); if(P){const b=el('button','',t('read'));b.type='button';b.onclick=()=>{location.hash=p.id};g.append(b)} const a=el('a','',t('dir')); a.href=wayTo(p.la,p.lo,p.ap,p.n[0]+(P?', '+P.w[0]:'')); a.target='_blank'; a.rel='noopener'; g.append(a); E.append(g)
     L.popup({offset:[0,-28],maxWidth:260,minWidth:236,autoPanPadding:[14,14],autoPanPaddingTopLeft:[14,60]}).setLatLng([p.la,p.lo]).setContent(E).openOn(map); draw() }
