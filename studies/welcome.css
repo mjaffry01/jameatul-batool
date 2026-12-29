@@ -122,8 +122,13 @@ html[lang=ur] main .topics :is(strong,p,a){font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.directory a:before{transition:none}}
 /* Ghusl and Prayer times share one row, stacked on narrow screens */
-.directory .ghusl-entry{--ink:#043832}
-.directory .ghusl-entry:before{background:linear-gradient(90deg,#043832f5 30%,#04383255 75%,transparent),var(--art) right 44%/cover no-repeat}
+.directory .ghusl-entry{--ink:#07183e;--art:url(ghusl.webp)}
+.directory a.ghusl-entry[data-scene]:before{background:linear-gradient(90deg,#07183e 5%,#07183edb 48%,transparent 75%,transparent 90%,#061330b3),var(--art) right 43%/auto 128% no-repeat}
+.directory .ghusl-entry:after{text-shadow:0 1px 4px #07183e}
+@media(max-width:389px),(min-width:781px) and (max-width:960px){
+ .directory .ghusl-entry>span{max-width:46%;text-wrap:balance}
+ .directory a.ghusl-entry[data-scene]:before{background-size:auto,auto 108%}
+}
 @media(min-width:781px){
  main .directory a[data-scene].pr-entry{grid-column:span 2!important}
  .directory .pr-entry>span{display:block!important}
