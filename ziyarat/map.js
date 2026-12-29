@@ -31,9 +31,10 @@ const MAP=(()=>{
     const g=el('div','go'); if(P){const b=el('button','',t('read'));b.type='button';b.onclick=()=>{location.hash=p.id};g.append(b)} const a=el('a','',t('dir')); a.href=wayTo(p.la,p.lo,p.ap,p.n[0]+(P?', '+P.w[0]:'')); a.target='_blank'; a.rel='noopener'; g.append(a); E.append(g)
     L.popup({offset:[0,-28],maxWidth:260,minWidth:236,autoPanPadding:[14,14],autoPanPaddingTopLeft:[14,60]}).setLatLng([p.la,p.lo]).setContent(E).openOn(map); draw() }
   map.on('popupclose',()=>{openId=null;setTimeout(draw)}); map.on('zoomend resize',draw); map.on('dragend',draw)
-  map.fitBounds(WHOLE,{animate:false})
+  const whole=()=>({paddingBottomRight:[0,innerWidth<900?0:Math.round(map.getSize().y*.3)]})
+  map.fitBounds(WHOLE,{animate:false,...whole()})
   return { draw:()=>{ready=true;map.closePopup();draw()}, size:()=>setTimeout(()=>map.invalidateSize(),40),
     hot:id=>{hotId=id||null; marks.forEach(x=>x.d.classList.toggle('hot',x.m.some(p=>p.id===hotId||p.id===openId)))},
-    only:(s,move)=>{on=s; draw(); if(move)s.size===pts.length?(map.closePopup(),still?map.fitBounds(WHOLE):map.flyToBounds(WHOLE,{duration:1.1})):zoom((a=>a.some(p=>p.main)?a.filter(p=>p.main):a)(pts.filter(p=>s.has(p.id))),16)},
-    show:id=>{const p=pts.find(x=>x.id===id); if(!on.has(id)){land='all';$('q').value='';filter()} map.invalidateSize(); const near=pts.some(x=>x!==p&&Math.hypot(x.la-p.la,x.lo-p.lo)<.0006); map.once('moveend',()=>pop(p)); map.setView([p.la,p.lo],near?19:p.ap?14:16,{animate:false}); draw() }, map }
+    only:(s,move)=>{on=s; draw(); if(move)s.size===pts.length?(map.closePopup(),still?map.fitBounds(WHOLE,whole()):map.flyToBounds(WHOLE,{duration:1.1,...whole()})):zoom((a=>a.some(p=>p.main)?a.filter(p=>p.main):a)(pts.filter(p=>s.has(p.id))),16)},
+    show:id=>{const p=pts.find(x=>x.id===id); if(!on.has(id)){land='all';$('q').value='';filter()} map.invalidateSize(); const near=pts.some(x=>x!==p&&Math.hypot(x.la-p.la,x.lo-p.lo)<.0012); map.once('moveend',()=>pop(p)); map.setView([p.la,p.lo],near?19:p.ap?14:16,{animate:false}); draw() }, map }
 })()
